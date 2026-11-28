@@ -3849,52 +3849,43 @@ var HS_COL={young:"#1FC7A4",stable:"var(--ink3)",old:"#FFA31A"};
 var HS_WORD={young:"Younger",stable:"Stable",old:"Older"};
 var HSPAN=[["3M",13],["6M",26],["1Y",52]];
 var HS_WEEKS=13;
-/* Zones 2–3, Zones 4–5 and Strength pages show each day's minutes and compare
-   this period with the two before it (weeks, months, or 13-week blocks) */
-var ZSPAN=[["1W","w"],["1M","m"],["3M","q"]],ZS_DAYS="w";
+/* Zones 2–3 and 4–5 pages show each day's minutes, not rolling weekly averages */
+var ZSPAN=[["1W",7],["1M",30],["3M",91]],ZS_DAYS=30;
 function isZoneK(k){return k==="z13"||k==="z45";}
 function isDayK(k){return isZoneK(k)||k==="str";}
+// one day's minutes: zones from heart rate, strength from watch workouts or ones logged here
+function dayMin(k,ds){
+  if(isZoneK(k))return zoneDayMin(entryFor(ds),k);
+  if(!S.entries.length||ds<S.entries[0].date||ds>today())return null;
+  return strengthMinDay(entryFor(ds)).min;
+}
 function zoneBounds(){var mx=maxHR();return {mx:mx,L1:0.6*mx,L4:0.8*mx};}
 function zoneDayMin(e,k){
   if(!e||(!e.hb&&!e.zoneMin))return null;
   var z=zoneBounds(),a1=minAbove(e,z.L1),a4=minAbove(e,z.L4);
   return k==="z13"?Math.max(0,a1-a4):a4;
 }
-function dayMin(k,ds){
-  if(isZoneK(k))return zoneDayMin(entryFor(ds),k);
-  if(!S.entries.length||ds<S.entries[0].date)return null;
-  return strengthMinDay(entryFor(ds)).min;
+function zoneDaySeries(k,end,days){
+  var out=[];for(var i=days-1;i>=0;i--){var d=addDays(end,-i);out.push({date:d,v:dayMin(k,d)});}
+  return out;
 }
-function monthStart(ds,back){var d=pday(ds);d=new Date(d.getFullYear(),d.getMonth()-back,1);
-  return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-01";}
-function monthLen(ms){var d=pday(ms);return new Date(d.getFullYear(),d.getMonth()+1,0).getDate();}
-// three periods ending with the one that holds `end`: [current, previous, the one before]
-function dayPeriods(mode,end){
-  var ws=addDays(end,-pday(end).getDay()),P;
-  if(mode==="w")P=[0,1,2].map(function(i){return {start:addDays(ws,-7*i),len:7};});
-  else if(mode==="m")P=[0,1,2].map(function(i){var st=monthStart(end,i);return {start:st,len:monthLen(st)};});
-  else P=[0,1,2].map(function(i){return {start:addDays(ws,-84-91*i),len:91};});
-  var lab={w:["This week","Last week","2 weeks ago"],m:["This month","Last month","2 months ago"],
-    q:["Last 3 months","3 months before","6 months before"]}[mode];
-  P.forEach(function(p,i){p.label=lab[i];});
-  return P;
+// 7-day blocks ending on the last day: each point is that week's average per day
+function weekAvgSeries(days){
+  var out=[];
+  for(var e=days.length;e>0;e-=7){var blk=days.slice(Math.max(0,e-7),e),v=blk.filter(function(d){return d.v!==null;});
+    out.unshift({date:blk[blk.length-1].date,from:blk[0].date,v:v.length?mean(v.map(function(d){return d.v;})):null});}
+  return out;
 }
-// each period's days: the day's minutes and the running total (null after `end`)
-function dayPeriodSeries(k,mode,end){
-  return dayPeriods(mode,end).map(function(p){
-    var days=[],run=0,any=false;
-    for(var i=0;i<p.len;i++){var d=addDays(p.start,i);
-      if(d>end){days.push({date:d,v:null,cum:null});continue;}
-      var v=dayMin(k,d);if(v!==null)any=true;run+=v||0;days.push({date:d,v:v,cum:run});}
-    p.days=days;p.any=any;p.total=run;return p;
-  });
-}
+function dayLab(p){if(!p.from)return dlong(p.date);
+  var sm=p.from.slice(0,7)===p.date.slice(0,7);
+  return "Daily avg · "+dshort(p.from)+"–"+(sm?String(pday(p.date).getDate()):dshort(p.date));}
 function zoneCap(k){
-  var z=zoneBounds(),a=Math.round(z.L1),c=Math.round(z.L4),ln=" Each line adds up the minutes through its period, so you can compare it with the two before.";
-  if(k==="str")return "Minutes of strength or core workouts each day, from your watch or logged here. Biological Age uses your weekly total."+ln;
-  return (k==="z13"?"Minutes each day with your heart rate at "+a+"–"+c+" bpm (60–80% of your max, "+z.mx+")."
-    :"Minutes each day with your heart rate above "+c+" bpm (over 80% of your max, "+z.mx+").")+
-    " Every awake minute counts, workout or not. Biological Age uses your weekly total."+ln;
+  var z=zoneBounds(),a=Math.round(z.L1),c=Math.round(z.L4);
+  var wk=ZS_DAYS>31?" On 3M, each point is one week's average per day.":"";
+  if(k==="str")return "Each point is one day: how long you spent in strength or core workouts, from your watch or logged here with +. Rest days show 0. The years on the right come from your weekly total."+wk;
+  return "Each point is one day: how long your heart rate was "+(k==="z13"?"between "+a+" and "+c+" bpm (60–80% of your max, "+z.mx+")"
+    :"above "+c+" bpm (over 80% of your max, "+z.mx+")")+
+    ". Every awake minute counts, workout or not. The years on the right come from your weekly total."+wk;
 }
 var HS_SPAN={sleepH:0.75,sleepC:8,z13:30,z45:8,str:12,steps:1500,vo2:3,rhr:5,lean:3};
 var HS_ZERO={z13:1,z45:1,str:1};
@@ -4084,18 +4075,18 @@ function renderHsMetric(){
   L.appendChild(val);L.appendChild(dt);R.appendChild(yr);R.appendChild(y6);top.appendChild(L);top.appendChild(R);host.appendChild(top);
   // right side: the years this metric adds to your age, which comes from your 6-month average
   if(rw.x){yr.textContent=(Math.abs(rw.years)<0.05?"±0.0":(rw.years>0?"+":"−")+Math.abs(rw.years).toFixed(1))+" years";yr.style.color=HS_COL[cls];
-    var b6=I.big(rw.x.v);y6.textContent="6-month avg "+b6[0]+b6[1]+(isDayK(k)?" a week":"");}
+    var b6=I.big(rw.x.v);y6.textContent=isDayK(k)?"6-mo avg "+b6[0]+"/wk":"6-month avg "+b6[0]+b6[1];}
   function show(v,label){
     val.innerHTML="";dt.textContent=label;
     if(v===null||v===undefined){val.textContent="—";val.style.color="var(--ink4)";return;}
     val.style.color="";var bg=I.big(v);val.appendChild(document.createTextNode(bg[0]));if(bg[1])val.appendChild(el("span","u",bg[1]));
   }
-  var zk=isDayK(k),ser0,def6,defLab,per=null;
+  var zk=isDayK(k),ser0,def6,defLab;
   if(zk){
-    per=dayPeriodSeries(k,ZS_DAYS,b.end);
-    var lp=null;for(var zi=0;zi<14&&!lp;zi++){var zd=addDays(b.end,-zi),zv=dayMin(k,zd);if(zv!==null)lp={date:zd,v:zv};}
-    def6=lp?lp.v:null;defLab=lp?dlong(lp.date):"No data in the last 2 weeks";
-    ser0=[];
+    ser0=zoneDaySeries(k,b.end,ZS_DAYS);
+    if(ZS_DAYS>31)ser0=weekAvgSeries(ser0);   // 3 months: one point per week, so it isn't crowded
+    var lp=null;for(var zi=ser0.length-1;zi>=0;zi--)if(ser0[zi].v!==null){lp=ser0[zi];break;}
+    def6=lp?lp.v:null;defLab=lp?dayLab(lp):"No data in this period";
   }else{
     ser0=hsSeries(k,b.end,HS_WEEKS);var lastV=ser0[ser0.length-1].v;
     def6=lastV!==null?lastV:rw.x?rw.x.v:null;defLab=lastV!==null?"28-day average · "+dshort(b.end):"6-month average · "+dshort(b.end);
@@ -4113,8 +4104,8 @@ function renderHsMetric(){
   // the chart
   var ser=ser0,pts=ser.filter(function(p){return p.v!==null;});
   var chd=el("div","tv-chart");host.appendChild(chd);
-  if(zk&&per.some(function(p){return p.any;}))drawPeriodLines(chd,per,ZS_DAYS,col,function(d){if(!d)show(def6,defLab);else show(d.v,dlong(d.date));});
-  else if(zk)chd.appendChild(el("div","empty","No "+m.n+" data in this period."));
+  if(zk&&pts.length)drawHsChart(chd,ser,{ax:hsMin,big:function(v){return [hsMin(v)+"/day",""];}},col,
+    function(p){if(!p)show(def6,defLab);else show(p.v,dayLab(p));},k,true);
   else if(!zk&&pts.length>=2)drawHsChart(chd,ser,I,col,function(p){if(!p)show(def6,defLab);else show(p.v,"28 days to "+dlong(p.date));},k);
   else chd.appendChild(el("div","empty","Not enough "+m.n+" data in this period."));
 
@@ -4220,7 +4211,7 @@ function hsGauge(m,I,ivs,v,cls,std){
 }
 
 // Bevel's line chart: hollow points, a glowing last point, a dotted average with its label
-function drawHsChart(host,ser,I,col,onPick,k){
+function drawHsChart(host,ser,I,col,onPick,k,daily){
   var W=360,H=270,x0=8,x1=W-54,y0=16,y1=H-38,iw=x1-x0,ih=y1-y0,n=ser.length;
   var pts=[];ser.forEach(function(p,i){if(p.v!==null)pts.push({i:i,v:p.v,date:p.date});});
   var vals=pts.map(function(p){return p.v;}),lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);
@@ -4228,13 +4219,15 @@ function drawHsChart(host,ser,I,col,onPick,k){
   if(hi-lo<need){var mid=(hi+lo)/2;lo=mid-need/2;hi=mid+need/2;}
   var sp=hi-lo;lo-=sp*0.18;hi+=sp*0.28;
   if(HS_ZERO[k]||lo<0)lo=Math.max(0,HS_ZERO[k]?0:lo);
+  if(daily)lo=0;
   var X=function(i){return x0+iw*i/Math.max(1,n-1);},Y=function(v){return y0+ih*(1-(v-lo)/(hi-lo));};
   var s=sv("svg",{viewBox:"0 0 "+W+" "+H,class:"tv-svg"});
   for(var g=0;g<4;g++){var yv=hi-(hi-lo)*g/3,yy=Y(yv);
     s.appendChild(sv("line",{x1:0,x2:W,y1:yy,y2:yy,class:g===3?"tv-axis":"tv-grid"}));
     var tl=sv("text",{x:W-4,y:yy-7,"text-anchor":"end",class:"tv-ylab"});tl.textContent=I.ax(yv);s.appendChild(tl);}
-  for(var q=0;q<5;q++){var ii=Math.round((n-1)*q/4),xl=sv("text",{x:clamp(X(ii),22,W-70),y:H-12,"text-anchor":"middle",class:"tv-xlab"});
-    xl.textContent=dshort(ser[ii].date);s.appendChild(xl);}
+  var wk=daily&&n<=7,nq=wk?n:5;   // a week of days: label each one by weekday
+  for(var q=0;q<nq;q++){var ii=wk?q:Math.round((n-1)*q/4),xl=sv("text",{x:clamp(X(ii),22,W-70),y:H-12,"text-anchor":"middle",class:"tv-xlab"});
+    xl.textContent=wk?pday(ser[ii].date).toLocaleDateString(undefined,{weekday:"short"}):dshort(ser[ii].date);s.appendChild(xl);}
   var gid="hsg"+(++gradSeq),defs=sv("defs"),lg=sv("linearGradient",{id:gid,x1:0,x2:0,y1:0,y2:1});
   lg.appendChild(sv("stop",{offset:0,"stop-color":col,"stop-opacity":.22}));lg.appendChild(sv("stop",{offset:1,"stop-color":col,"stop-opacity":0}));
   defs.appendChild(lg);s.appendChild(defs);
@@ -4243,6 +4236,7 @@ function drawHsChart(host,ser,I,col,onPick,k){
   s.appendChild(sv("path",{d:"M"+line.join(" L"),fill:"none",stroke:col,"stroke-width":3,"stroke-linejoin":"round","stroke-linecap":"round"}));
   // points
   pts.forEach(function(p,j){var last=j===pts.length-1;
+    if(daily&&n>31&&!last)return;   // 3 months of days: too many dots, the line says it
     if(last)s.appendChild(sv("circle",{cx:X(p.i),cy:Y(p.v),r:12,fill:col,opacity:.22}));
     s.appendChild(sv("circle",{cx:X(p.i),cy:Y(p.v),r:last?7:5.5,fill:last?col:"var(--sheet)",stroke:last?"var(--sheet)":col,"stroke-width":last?2.5:2.4}));});
   // average
@@ -4262,63 +4256,6 @@ function drawHsChart(host,ser,I,col,onPick,k){
   s.addEventListener("pointerup",function(e){if(e.pointerType!=="mouse")rel();});
   s.addEventListener("pointerleave",rel);
   host.appendChild(s);
-}
-
-/* ---- the comparison chart: one running-total line per period, tap a day to see it ---- */
-function drawPeriodLines(host,per,mode,col,onPick){
-  var W=360,H=250,x0=6,x1=W-54,y0=16,y1=H-34,iw=x1-x0,ih=y1-y0;
-  var L=mode==="m"?31:per[0].len;
-  var hi=Math.max(30,Math.max.apply(null,per.map(function(p){return p.total;})))*1.12;
-  var steps=[10,15,20,30,40,60,90,120,180,240,360,480,600,900,1200,1800,2400,3600],st=steps[steps.length-1];
-  for(var si=0;si<steps.length;si++)if(steps[si]*3>=hi){st=steps[si];break;}hi=st*3;
-  var X=function(i){return x0+iw*i/Math.max(1,L-1);},Y=function(v){return y0+ih*(1-v/hi);};
-  col=HS_COL.young;   // same color on every page, so "this period" always looks the same
-  var STY=[{c:col,w:3.2,o:1,d:null},{c:col,w:2.4,o:.45,d:null},{c:"var(--ink3)",w:2.2,o:.7,d:"2 6"}];
-  var s=sv("svg",{viewBox:"0 0 "+W+" "+H,class:"tv-svg"});
-  for(var g=0;g<4;g++){var yv=hi-hi*g/3,yy=Y(yv);
-    s.appendChild(sv("line",{x1:0,x2:W,y1:yy,y2:yy,class:g===3?"tv-axis":"tv-grid"}));
-    var tl=sv("text",{x:W-4,y:yy-7,"text-anchor":"end",class:"tv-ylab"});tl.textContent=hsMin(yv);s.appendChild(tl);}
-  var ticks=mode==="w"?[0,1,2,3,4,5,6]:mode==="m"?[0,7,14,21,28]:[0,21,42,63,84];
-  ticks.forEach(function(i){var t=sv("text",{x:clamp(X(i),14,W-66),y:H-10,"text-anchor":"middle",class:"tv-xlab"});
-    t.textContent=mode==="w"?pday(per[0].days[i].date).toLocaleDateString(undefined,{weekday:"short"}):mode==="m"?"Day "+(i+1):"Week "+(i/7+1);
-    s.appendChild(t);});
-  // older periods first so this period sits on top
-  var dots=[];
-  [2,1,0].forEach(function(j){var p=per[j],y=STY[j];if(!p.any)return;
-    var pts=[];p.days.forEach(function(d,i){if(d.cum!==null)pts.push(X(i).toFixed(1)+","+Y(d.cum).toFixed(1));});
-    if(pts.length===1)pts.push(pts[0]);
-    var at={d:"M"+pts.join(" L"),fill:"none",stroke:y.c,"stroke-width":y.w,opacity:y.o,"stroke-linejoin":"round","stroke-linecap":"round"};
-    if(y.d)at["stroke-dasharray"]=y.d;s.appendChild(sv("path",at));
-    var dt=sv("circle",{r:j?4.5:6,fill:j?"var(--sheet)":y.c,stroke:j?y.c:"var(--sheet)","stroke-width":2.4,opacity:j?y.o:1,style:"display:none"});
-    s.appendChild(dt);dots[j]=dt;});
-  // end dot on this period
-  var cur=per[0],ci=-1;cur.days.forEach(function(d,i){if(d.cum!==null)ci=i;});
-  if(ci>=0)s.appendChild(sv("circle",{cx:X(ci),cy:Y(cur.days[ci].cum),r:6,fill:col,stroke:"var(--sheet)","stroke-width":2.5}));
-  var guide=sv("line",{y1:y0,y2:y1,class:"tv-guide",style:"display:none"});s.appendChild(guide);
-  host.appendChild(s);
-  // legend: each period's total, or its running total at the day you're touching
-  var lg=el("div");lg.style.cssText="display:flex;justify-content:space-between;gap:8px;margin:6px 4px 0;font-size:13px;color:var(--ink3)";
-  var cells=per.map(function(p,j){var c=el("div");c.style.cssText="flex:1;min-width:0";
-    var t=el("div");t.style.cssText="display:flex;align-items:center;gap:6px;white-space:nowrap";
-    var sw=el("span");sw.style.cssText="display:inline-block;width:14px;height:0;border-top:3px "+(STY[j].d?"dotted":"solid")+" "+STY[j].c+";opacity:"+STY[j].o;
-    t.appendChild(sw);t.appendChild(document.createTextNode(p.label));c.appendChild(t);
-    var v=el("b");v.style.cssText="display:block;font-size:16px;color:var(--ink);margin-top:2px";c.appendChild(v);
-    lg.appendChild(c);return v;});
-  function setLeg(i){per.forEach(function(p,j){var d=i===null?null:p.days[Math.min(i,p.days.length-1)];
-    var v=!p.any?null:i===null?p.total:(i<p.days.length&&d.cum!==null?d.cum:null);
-    cells[j].textContent=v===null?"—":hsMin(v);});}
-  setLeg(null);host.appendChild(lg);
-  function pick(cx){var r=s.getBoundingClientRect(),x=(cx-r.left)/r.width*W,i=clamp(Math.round((x-x0)/iw*(L-1)),0,L-1);
-    if(ci>=0&&i>ci)i=ci;
-    guide.setAttribute("x1",X(i));guide.setAttribute("x2",X(i));guide.style.display="";
-    per.forEach(function(p,j){var dt=dots[j];if(!dt)return;var d=p.days[i];
-      if(d&&d.cum!==null){dt.setAttribute("cx",X(i));dt.setAttribute("cy",Y(d.cum));dt.style.display="";}else dt.style.display="none";});
-    setLeg(i);var d0=cur.days[i];onPick(d0&&d0.cum!==null?{date:d0.date,v:d0.v}:null);}
-  function rel(){guide.style.display="none";dots.forEach(function(d){if(d)d.style.display="none";});setLeg(null);onPick(null);}
-  s.addEventListener("pointerdown",function(e){pick(e.clientX);});
-  s.addEventListener("pointermove",function(e){if(e.buttons||e.pointerType==="mouse")pick(e.clientX);});
-  s.addEventListener("pointerup",function(e){if(e.pointerType!=="mouse")rel();});
-  s.addEventListener("pointerleave",rel);
 }
 
 /* ---- log a strength workout by hand ---- */
