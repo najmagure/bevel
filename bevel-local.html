@@ -3849,6 +3849,25 @@ var HS_COL={young:"#1FC7A4",stable:"var(--ink3)",old:"#FFA31A"};
 var HS_WORD={young:"Younger",stable:"Stable",old:"Older"};
 var HSPAN=[["3M",13],["6M",26],["1Y",52]];
 var HS_WEEKS=13;
+/* Zones 2–3 and 4–5 pages show each day's minutes, not rolling weekly averages */
+var ZSPAN=[["1W",7],["1M",30],["3M",91]],ZS_DAYS=30;
+function isZoneK(k){return k==="z13"||k==="z45";}
+function zoneBounds(){var mx=maxHR();return {mx:mx,L1:0.6*mx,L4:0.8*mx};}
+function zoneDayMin(e,k){
+  if(!e||(!e.hb&&!e.zoneMin))return null;
+  var z=zoneBounds(),a1=minAbove(e,z.L1),a4=minAbove(e,z.L4);
+  return k==="z13"?Math.max(0,a1-a4):a4;
+}
+function zoneDaySeries(k,end,days){
+  var out=[];for(var i=days-1;i>=0;i--){var d=addDays(end,-i);out.push({date:d,v:zoneDayMin(entryFor(d),k)});}
+  return out;
+}
+function zoneCap(k){
+  var z=zoneBounds(),a=Math.round(z.L1),c=Math.round(z.L4);
+  return (k==="z13"?"Minutes each day with your heart rate at "+a+"–"+c+" bpm (60–80% of your max, "+z.mx+")."
+    :"Minutes each day with your heart rate above "+c+" bpm (over 80% of your max, "+z.mx+").")+
+    " Every awake minute counts, workout or not. Biological Age uses your weekly total.";
+}
 var HS_SPAN={sleepH:0.75,sleepC:8,z13:30,z45:8,str:12,steps:1500,vo2:3,rhr:5,lean:3};
 var HS_ZERO={z13:1,z45:1,str:1};
 function hsCls(y){return y<-0.05?"young":y>0.05?"old":"stable";}
@@ -4037,14 +4056,21 @@ function renderHsMetric(){
   L.appendChild(val);L.appendChild(dt);R.appendChild(yr);R.appendChild(y6);top.appendChild(L);top.appendChild(R);host.appendChild(top);
   // right side: the years this metric adds to your age, which comes from your 6-month average
   if(rw.x){yr.textContent=(Math.abs(rw.years)<0.05?"±0.0":(rw.years>0?"+":"−")+Math.abs(rw.years).toFixed(1))+" years";yr.style.color=HS_COL[cls];
-    var b6=I.big(rw.x.v);y6.textContent="6-month avg "+b6[0]+b6[1];}
+    var b6=I.big(rw.x.v);y6.textContent="6-month avg "+b6[0]+b6[1]+(isZoneK(k)?" a week":"");}
   function show(v,label){
     val.innerHTML="";dt.textContent=label;
     if(v===null||v===undefined){val.textContent="—";val.style.color="var(--ink4)";return;}
     val.style.color="";var bg=I.big(v);val.appendChild(document.createTextNode(bg[0]));if(bg[1])val.appendChild(el("span","u",bg[1]));
   }
-  var ser0=hsSeries(k,b.end,HS_WEEKS),lastV=ser0[ser0.length-1].v;
-  var def6=lastV!==null?lastV:rw.x?rw.x.v:null,defLab=lastV!==null?"28-day average · "+dshort(b.end):"6-month average · "+dshort(b.end);
+  var zk=isZoneK(k),ser0,def6,defLab;
+  if(zk){
+    ser0=zoneDaySeries(k,b.end,ZS_DAYS);
+    var lp=null;for(var zi=ser0.length-1;zi>=0;zi--)if(ser0[zi].v!==null){lp=ser0[zi];break;}
+    def6=lp?lp.v:null;defLab=lp?dlong(lp.date):"No heart-rate data in this period";
+  }else{
+    ser0=hsSeries(k,b.end,HS_WEEKS);var lastV=ser0[ser0.length-1].v;
+    def6=lastV!==null?lastV:rw.x?rw.x.v:null;defLab=lastV!==null?"28-day average · "+dshort(b.end):"6-month average · "+dshort(b.end);
+  }
   show(def6,defLab);
 
   // the other metrics in this group
@@ -4058,19 +4084,21 @@ function renderHsMetric(){
   // the chart
   var ser=ser0,pts=ser.filter(function(p){return p.v!==null;});
   var chd=el("div","tv-chart");host.appendChild(chd);
-  if(pts.length>=2)drawHsChart(chd,ser,I,col,function(p){if(!p)show(def6,defLab);else show(p.v,"28 days to "+dlong(p.date));},k);
+  if(zk&&pts.length)drawZoneBars(chd,ser,col,function(p){if(!p)show(def6,defLab);else show(p.v,dlong(p.date));});
+  else if(!zk&&pts.length>=2)drawHsChart(chd,ser,I,col,function(p){if(!p)show(def6,defLab);else show(p.v,"28 days to "+dlong(p.date));},k);
   else chd.appendChild(el("div","empty","Not enough "+m.n+" data in this period."));
 
   var pb=el("div","tv-per"),seg=el("div","seg");
-  HSPAN.forEach(function(sp,i){var bt=el("button",sp[1]===HS_WEEKS?"on":"",sp[0]);bt.type="button";
-    bt.addEventListener("click",function(){HS_WEEKS=sp[1];renderHsMetric();});seg.appendChild(bt);
-    if(i<HSPAN.length-1){var sep=el("i",null,"");if(sp[1]===HS_WEEKS||HSPAN[i+1][1]===HS_WEEKS)sep.style.visibility="hidden";seg.appendChild(sep);}});
+  var SP=zk?ZSPAN:HSPAN,cur=zk?ZS_DAYS:HS_WEEKS;
+  SP.forEach(function(sp,i){var bt=el("button",sp[1]===cur?"on":"",sp[0]);bt.type="button";
+    bt.addEventListener("click",function(){if(zk)ZS_DAYS=sp[1];else HS_WEEKS=sp[1];renderHsMetric();});seg.appendChild(bt);
+    if(i<SP.length-1){var sep=el("i",null,"");if(sp[1]===cur||SP[i+1][1]===cur)sep.style.visibility="hidden";seg.appendChild(sep);}});
   pb.appendChild(seg);host.appendChild(pb);
   var std=hsStd(k,b.age);
   if(std!=="all ages and genders"){var rf=el("div","hs-ref");rf.innerHTML=ICO2.info;
     rf.appendChild(document.createTextNode("Reference range: "));rf.appendChild(el("b",null,std));
     rf.appendChild(document.createTextNode(" as of "+dshort(b.end)));host.appendChild(rf);}
-  host.appendChild(el("div","hs-cap",I.cap));
+  host.appendChild(el("div","hs-cap",zk?zoneCap(k):I.cap));
 
   // lower part
   var low=el("div","tv-low");host.appendChild(low);
@@ -4199,6 +4227,46 @@ function drawHsChart(host,ser,I,col,onPick,k){
     if(!best)return;guide.setAttribute("x1",X(best.i));guide.setAttribute("x2",X(best.i));guide.style.display="";
     ring.setAttribute("cx",X(best.i));ring.setAttribute("cy",Y(best.v));ring.style.display="";onPick(best);}
   function rel(){guide.style.display="none";ring.style.display="none";onPick(null);}
+  s.addEventListener("pointerdown",function(e){pick(e.clientX);});
+  s.addEventListener("pointermove",function(e){if(e.buttons||e.pointerType==="mouse")pick(e.clientX);});
+  s.addEventListener("pointerup",function(e){if(e.pointerType!=="mouse")rel();});
+  s.addEventListener("pointerleave",rel);
+  host.appendChild(s);
+}
+
+/* ---- daily bars for the zone pages: one bar per day, tap a bar to see that day ---- */
+function drawZoneBars(host,ser,col,onPick){
+  var W=360,H=270,x0=4,x1=W-54,y0=16,y1=H-38,iw=x1-x0,ih=y1-y0,n=ser.length;
+  var vals=ser.filter(function(p){return p.v!==null;}).map(function(p){return p.v;});
+  var avg=mean(vals),hi=Math.max(30,Math.max.apply(null,vals))*1.25;
+  var steps=[10,15,20,30,40,60,90,120,180],st=steps[steps.length-1];
+  for(var si=0;si<steps.length;si++)if(steps[si]*3>=hi){st=steps[si];break;}hi=st*3;
+  var slot=iw/n,bw=Math.max(1.5,Math.min(26,slot*0.62));
+  var X=function(i){return x0+slot*(i+0.5);},Y=function(v){return y0+ih*(1-v/hi);};
+  var s=sv("svg",{viewBox:"0 0 "+W+" "+H,class:"tv-svg"});
+  for(var g=0;g<4;g++){var yv=hi-hi*g/3,yy=Y(yv);
+    s.appendChild(sv("line",{x1:0,x2:W,y1:yy,y2:yy,class:g===3?"tv-axis":"tv-grid"}));
+    var tl=sv("text",{x:W-4,y:yy-7,"text-anchor":"end",class:"tv-ylab"});tl.textContent=hsMin(yv);s.appendChild(tl);}
+  var nl=Math.min(n,n<=7?7:5);
+  for(var q=0;q<nl;q++){var ii=Math.round((n-1)*q/Math.max(1,nl-1)),xl=sv("text",{x:clamp(X(ii),18,W-70),y:H-12,"text-anchor":"middle",class:"tv-xlab"});
+    xl.textContent=n<=7?pday(ser[ii].date).toLocaleDateString(undefined,{weekday:"short"}):dshort(ser[ii].date);s.appendChild(xl);}
+  var bars=[];
+  ser.forEach(function(p,i){if(p.v===null){bars.push(null);return;}
+    var h=Math.max(p.v>0?2:0,y1-Y(p.v)),r=sv("rect",{x:X(i)-bw/2,y:y1-h,width:bw,height:h,rx:Math.min(4,bw/2),fill:col,opacity:i===n-1?1:.75});
+    s.appendChild(r);bars.push(r);});
+  var ay=Y(avg);s.appendChild(sv("line",{x1:0,x2:x1,y1:ay,y2:ay,stroke:col,"stroke-width":2,"stroke-dasharray":"1.5 5","stroke-linecap":"round"}));
+  var at="Avg. "+hsMin(avg)+"/day",aw=at.length*7.6+22;
+  s.appendChild(sv("rect",{x:W/2-aw/2,y:Math.max(2,ay-36),width:aw,height:26,rx:13,fill:col}));
+  var tt=sv("text",{x:W/2,y:Math.max(2,ay-36)+18,"text-anchor":"middle",fill:"#fff","font-size":13.5,"font-weight":650});tt.textContent=at;s.appendChild(tt);
+  var guide=sv("line",{y1:y0,y2:y1,class:"tv-guide",style:"display:none"});s.appendChild(guide);
+  var sel=null;
+  function pick(cx){var r=s.getBoundingClientRect(),x=(cx-r.left)/r.width*W,best=null;
+    ser.forEach(function(p,i){if(p.v!==null&&(best===null||Math.abs(X(i)-x)<Math.abs(X(best)-x)))best=i;});
+    if(best===null)return;
+    if(sel!==null&&bars[sel])bars[sel].setAttribute("opacity",sel===n-1?1:.75);
+    sel=best;bars[best].setAttribute("opacity",1);
+    guide.setAttribute("x1",X(best));guide.setAttribute("x2",X(best));guide.style.display="";onPick(ser[best]);}
+  function rel(){guide.style.display="none";if(sel!==null&&bars[sel])bars[sel].setAttribute("opacity",sel===n-1?1:.75);sel=null;onPick(null);}
   s.addEventListener("pointerdown",function(e){pick(e.clientX);});
   s.addEventListener("pointermove",function(e){if(e.buttons||e.pointerType==="mouse")pick(e.clientX);});
   s.addEventListener("pointerup",function(e){if(e.pointerType!=="mouse")rel();});
