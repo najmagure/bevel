@@ -3879,6 +3879,12 @@ function weekAvgSeries(days){
 function dayLab(p){if(!p.from)return dlong(p.date);
   var sm=p.from.slice(0,7)===p.date.slice(0,7);
   return "Daily avg · "+dshort(p.from)+"–"+(sm?String(pday(p.date).getDate()):dshort(p.date));}
+// one slot per day; only days with a VO₂ max reading have a value, so points sit on their real dates
+function vo2Readings(end,days){
+  var out=[];for(var i=days-1;i>=0;i--){var d=addDays(end,-i),e=entryFor(d);
+    out.push({date:d,v:e&&has(e.vo2max)?Number(e.vo2max):null});}
+  return out;
+}
 function zoneCap(k){
   var z=zoneBounds(),a=Math.round(z.L1),c=Math.round(z.L4);
   var wk=ZS_DAYS>31?" On 3M, each point is one week's average per day.":"";
@@ -3947,7 +3953,7 @@ var HSI={
       ["flame","Take the stairs","Small choices add up across a day."],
       ["heart","Walk while you talk","Take phone calls on your feet."]],
     fast:"Your count changes within days. The health benefit builds over months."},
-  vo2:{g:[15,65],cap:"Average of your readings over the last 28 days.",
+  vo2:{g:[15,65],cap:"Each point is one VO₂ max reading from your watch, which records one after an outdoor walk, run or hike. The years on the right use the average of your readings from the last 28 days.",
     big:function(v){return [v.toFixed(1),""];},ax:function(v){return v.toFixed(1);},bd:function(v){return v.toFixed(1);},
     what:"The most oxygen your body can take in, carry and use during hard exercise. It's a direct measure of cardio fitness.",
     imp:"Higher VO₂ max is one of the strongest predictors of long-term health. As fitness rises, the risk of early death falls, and the fittest people have the lowest risk.",
@@ -4041,7 +4047,7 @@ function renderHealthspan(b){
       row.appendChild(ic);
       var bd=el("div","hs-b");bd.appendChild(el("div","hs-t",m.n));
       var s=el("div","hs-s");
-      if(rw.x){var I=HSI[m.k],bg=I.big(rw.x.v);s.appendChild(document.createTextNode(bg[0]+bg[1]));
+      if(rw.x){var I=HSI[m.k],lv=m.k==="vo2"?latestWithin("vo2max",b.end,365):null,bg=I.big(lv?lv.v:rw.x.v);s.appendChild(document.createTextNode(bg[0]+bg[1]));
         var c2=ch[m.k];if(c2&&!c2.missing){var w=chgWord(c2);if(w[0]!=="Steady"){var t=el("span",null,(w[0]==="Improving"?" ▲ ":" ▼ ")+w[0].toLowerCase());t.style.color=w[1];s.appendChild(t);}}}
       else s.textContent=m.k==="lean"?"Add your body fat %":"Not enough data yet";
       bd.appendChild(s);row.appendChild(bd);
@@ -4090,6 +4096,10 @@ function renderHsMetric(){
   }else{
     ser0=hsSeries(k,b.end,HS_WEEKS);var lastV=ser0[ser0.length-1].v;
     def6=lastV!==null?lastV:rw.x?rw.x.v:null;defLab=lastV!==null?"28-day average · "+dshort(b.end):"6-month average · "+dshort(b.end);
+    if(k==="vo2"){   // VO₂ max: show each actual reading from the watch, not the 28-day average
+      ser0=vo2Readings(b.end,HS_WEEKS*7);var lr=latestWithin("vo2max",b.end,365);
+      def6=lr?lr.v:null;defLab=lr?dlong(lr.date):"No readings yet";
+    }
   }
   show(def6,defLab);
 
@@ -4106,7 +4116,7 @@ function renderHsMetric(){
   var chd=el("div","tv-chart");host.appendChild(chd);
   if(zk&&pts.length)drawHsChart(chd,ser,{ax:hsMin,big:function(v){return [hsMin(v)+"/day",""];}},col,
     function(p){if(!p)show(def6,defLab);else show(p.v,dayLab(p));},k,true);
-  else if(!zk&&pts.length>=2)drawHsChart(chd,ser,I,col,function(p){if(!p)show(def6,defLab);else show(p.v,"28 days to "+dlong(p.date));},k);
+  else if(!zk&&pts.length>=2)drawHsChart(chd,ser,I,col,function(p){if(!p)show(def6,defLab);else show(p.v,k==="vo2"?dlong(p.date):"28 days to "+dlong(p.date));},k);
   else chd.appendChild(el("div","empty","Not enough "+m.n+" data in this period."));
 
   var pb=el("div","tv-per"),seg=el("div","seg");
