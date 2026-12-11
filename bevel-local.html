@@ -807,11 +807,14 @@ function sessionFeats(s){
   var deepP=staged?(s.deep||0)/s.asleep*100:15, remP=staged?(s.rem||0)/s.asleep*100:20;
   var eff=s.asleep/Math.max(spanOf(s),s.asleep);
   var dur=Math.min(1,s.asleep/need);
-  return {dur:dur,deepP:deepP,remP:remP,eff:eff,staged:staged,x:[1,dur,deepP,remP,eff]};
+  // short nights bottom out (Bevel rarely goes below ~25), and sleeping well past your need costs a little
+  var shortN=Math.max(0,0.5-dur),over=Math.max(0,s.asleep/need-1);
+  return {dur:dur,deepP:deepP,remP:remP,eff:eff,staged:staged,x:[1,dur,deepP,remP,eff,shortN,over]};
 }
 // fitted to 71 of your Bevel Sleep Scores (Jul 31 – Oct 29): typically within 3 points.
 // Days you calibrate (menu → Calibrate to Bevel) adjust these in your browser.
-var SLP0=[-121.615,110.267,1.167,0.879,62.687];
+// Re-fitted Dec 10 to 31 of your Bevel Sleep Scores: typically within ~3 points on nights left out of the fit.
+var SLP0=[-143.416,130.71,1.0116,0.5306,81.01,134.5,-17.8];
 function sleepW(){return SLP0;}
 function dot(w,x){var t=0;for(var i=0;i<w.length;i++)t+=w[i]*x[i];return t;}
 function sessionScore(s){
@@ -910,10 +913,16 @@ function recFeats(e){
     var sl=sleepScore(e),sv2=sl?sl.value:null;
     if(sv2===null){var sb=[];for(var k=1;k<=30;k++){var x=entryFor(addDays(e.date,-k)),q=x?sleepScore(x):null;if(q)sb.push(q.value);}sv2=sb.length?mean(sb):60;}
     var ph=ncdf(zh),pr=zr===null?0.5:ncdf(-zr),pq=zq===null?0.5:ncdf(-zq);
-    return {exact:exact,hf:hf,hv:hv,zr:zr,zq:zq,ph:ph,pr:pr,pq:pq,sv:sv2,x:[1,ph,pr,pq,sv2]};
+    // Heartbeat-based HRV days: each percentile is stretched (log-odds, capped at ±3) so unusually good
+    // or bad nights move the score more, the way Bevel does. Shortcut-only days keep the plain version.
+    function lo(p){p=clamp(p,1e-4,1-1e-4);return clamp(Math.log(p/(1-p)),-3,3);}
+    var xz=[1,lo(ph),lo(pr),lo(pq),sv2];
+    return {exact:exact,hf:hf,hv:hv,zh:zh,zr:zr,zq:zq,ph:ph,pr:pr,pq:pq,sv:sv2,x:exact?xz:[1,ph,pr,pq,sv2],xz:xz};
   });
 }
-function recW(exact){var W=exact?RC:RCS;return [W.c,W.h,W.r,W.q,W.s];}
+// Re-fitted Dec 10 to 31 of your Bevel Recovery scores: typically within ~2.5 points on days left out of the fit.
+var RCZ={c:38.94,h:7.2,r:4.4,q:1.8,s:0.24};
+function recW(exact){var W=exact?RCZ:RCS;return [W.c,W.h,W.r,W.q,W.s];}
 function recoveryScore(e){
   if(!e)return null;
   return memo("rc|"+e.date,function(){
@@ -991,7 +1000,8 @@ function calLinFit(k){
 }
 function calLimit(k,r,v){var m=M[k];
   if(k==="recoveryScore")return clamp(r,1,99);
-  if(k==="strainScore"||(m&&unitOf(m)==="%"))return clamp(r,0,100);
+  if(k==="strainScore")return Math.max(0,r);
+  if(m&&unitOf(m)==="%")return clamp(r,0,100);
   if(v>=0&&k!=="sleepBank")return Math.max(0,r);return r;}
 function calApply(k,v){var f=calLinFit(k);return f?calLimit(k,f.a+f.b*v,v):v;}
 function calSlope(k){var f=calLinFit(k);return f?f.b:1;}
@@ -999,27 +1009,39 @@ function calSlope(k){var f=calLinFit(k);return f?f.b:1;}
 function swP(){return {a:SW.a,b:SW.b};}
 
 /* ---- Energy Bank: re-fit how fast sleep charges it and waking hours drain it ---- */
+var EFIT={key:null,val:null};
 function energyFit(){
   return memo("cal|energy",function(){
-    var src=S.calib.energy,ds=Object.keys(src).filter(function(d){return entryFor(d)&&isFinite(Number(src[d].v));}).sort();
-    if(!ds.length)return null;
-    var from=addDays(ds[0],-14),td=dnum(today());
-    function pred(kc,kd){var T=energyTracks({kc:kc,kd:kd,from:from});
-      return ds.map(function(d){var tr=T[d];if(!tr)return null;var v=tr.series[Math.min(95,Math.floor((src[d].min||0)/15))];
-        return v===null||v===undefined?tr.end:v;});}
-    function loss(p,kc,kd){var L=Math.pow((kc-1)/0.3,2)+Math.pow((kd-1)/0.3,2);
-      ds.forEach(function(d,i){if(p[i]===null)return;L+=Math.pow(0.5,Math.max(0,td-dnum(d))/120)*Math.pow((p[i]-Number(src[d].v))/6,2);});return L;}
-    var best=null;
-    for(var kc=0.5;kc<=1.81;kc+=0.1)for(var kd=0.5;kd<=1.81;kd+=0.1){var L=loss(pred(kc,kd),kc,kd);if(!best||L<best.L)best={L:L,kc:kc,kd:kd};}
-    var c0=best.kc,d0=best.kd;
-    for(kc=c0-0.08;kc<=c0+0.081;kc+=0.04)for(kd=d0-0.08;kd<=d0+0.081;kd+=0.04){L=loss(pred(kc,kd),kc,kd);if(L<best.L)best={L:L,kc:kc,kd:kd};}
-    var p0=pred(1,1),p1=pred(best.kc,best.kd),bef=[],aft=[];
-    ds.forEach(function(d,i){if(p0[i]===null)return;bef.push(Math.abs(Math.round(p0[i])-Number(src[d].v)));aft.push(Math.abs(Math.round(p1[i])-Number(src[d].v)));});
-    if(!bef.length)return null;
-    return {kc:best.kc,kd:best.kd,n:bef.length,before:mean(bef),after:mean(aft)};
+    var L0=S.entries.length?S.entries[S.entries.length-1]:null;
+    var ek=JSON.stringify(S.calib.energy)+"|"+JSON.stringify(S.calib.sleep)+JSON.stringify(S.calib.rec)+"|"+S.entries.length+"|"+(L0?L0.date+(L0.syncAt||""):"");
+    if(EFIT.key===ek)return EFIT.val;EFIT.key=ek;EFIT.val=energyFitRun();return EFIT.val;
   });
 }
-function energyParams(){var f=energyFit();return f?{kc:f.kc,kd:f.kd}:{kc:1,kd:1};}
+// kc: how much sleep charges · kd: the drain you always have while awake · ks: the extra drain
+// from stress · act: 1 counts workouts as stress, 0 leaves them out. Searched together, widely.
+function energyFitRun(){
+  var src=S.calib.energy,ds=Object.keys(src).filter(function(d){return entryFor(d)&&isFinite(Number(src[d].v));}).sort();
+  if(!ds.length)return null;
+  var from=addDays(ds[0],-14),td=dnum(today());
+  function pred(P){var T=energyTracks({kc:P.kc,kd:P.kd,ks:P.ks,act:P.act,from:from});
+    return ds.map(function(d){var tr=T[d];if(!tr)return null;var v=tr.series[Math.min(95,Math.floor((src[d].min||0)/15))];
+      return v===null||v===undefined?tr.end:v;});}
+  function loss(P){var p=pred(P),L=0.3*(Math.pow(Math.log(P.kc),2)+Math.pow(Math.log(P.kd),2)+Math.pow(Math.log(P.ks),2));
+    ds.forEach(function(d,i){if(p[i]===null)return;var r=(p[i]-Number(src[d].v))/6;
+      L+=Math.pow(0.5,Math.max(0,td-dnum(d))/120)*(Math.abs(r)<2?r*r:4*Math.abs(r)-4);});   // big misses count less (typos)
+    return L;}
+  var best=null,grid=[0.5,0.7,0.85,1,1.2,1.4,2];
+  [1,0].forEach(function(act){grid.forEach(function(kc){[1].forEach(function(kd){[0.4,0.6,0.8,1,1.25,1.6,2].forEach(function(ks){
+    var P={kc:kc,kd:kd,ks:ks,act:act},L=loss(P);if(!best||L<best.L)best={L:L,P:P};});});});});
+  for(var pass=0;pass<3;pass++)["kc","ks"].forEach(function(k){
+    [0.8,0.9,0.95,1.05,1.1,1.25].forEach(function(f){var Q=Object.assign({},best.P);Q[k]=Math.max(0.03,Math.round(best.P[k]*f*1000)/1000);
+      var L=loss(Q);if(L<best.L)best={L:L,P:Q};});});
+  var p0=pred({kc:1,kd:1,ks:1,act:1}),p1=pred(best.P),bef=[],aft=[];
+  ds.forEach(function(d,i){if(p0[i]===null||p1[i]===null)return;bef.push(Math.abs(Math.round(p0[i])-Number(src[d].v)));aft.push(Math.abs(Math.round(p1[i])-Number(src[d].v)));});
+  if(!bef.length)return null;
+  return {kc:best.P.kc,kd:best.P.kd,ks:best.P.ks,act:best.P.act,n:bef.length,before:mean(bef),after:mean(aft)};
+}
+function energyParams(){var f=energyFit();return f?{kc:f.kc,kd:f.kd,ks:f.ks,act:f.act}:{kc:1,kd:1,ks:1,act:1};}
 
 /* ---- the Calibrate sheet ---- */
 // Only numbers this site works out with a formula. Things read straight from Apple Health (time asleep,
@@ -1220,12 +1242,31 @@ function trimpOf(e){
   else return null;
   return {T:T,min:mins,R:R,thr:thr};
 }
-function strainFromTrimp(T){return Math.min(100,ST.A*Math.log(1+T/ST.k));}
+function strainFromTrimp(T){return ST.A*Math.log(1+T/ST.k);}   // no ceiling: Bevel lets Strain pass 100%
+// Strain before today's target is applied (also what the 14-day target is built from).
+function strainBase(e){
+  if(!e||(!e.zoneMin&&!e.hb))return null;
+  return memo("sb|"+e.date,function(){var t=trimpOf(e);if(!t)return null;
+    return {raw:calApply("strainScore",strainFromTrimp(t.T)),trimp:t};});
+}
+/* Progressively harder: below today's target, Strain rises as normal. Inside the target band
+   each extra point takes more effort, rising steadily to 2x at the top of the band; above the
+   band it stays at 2x — the cap that keeps any target reachable. Covering the whole band takes
+   1.5x the heart-rate load it otherwise would. */
+var ST_CAP=2;
+function strainHarder(raw,z){
+  if(!z||raw<=z[0])return raw;
+  var t0=z[0],w=Math.max(1,z[1]-z[0]),x=raw-t0,band=w*(1+ST_CAP)/2;
+  // within the band: x = y + (ST_CAP-1)*y^2/(2w), solved for y
+  if(x<=band){var a=(ST_CAP-1)/(2*w);return t0+(-1+Math.sqrt(1+4*a*x))/(2*a);}
+  return z[1]+(x-band)/ST_CAP;
+}
 function strainScore(e){
   if(!e||(!e.zoneMin&&!e.hb))return null;
   return memo("sn|"+e.date,function(){
-    var t=trimpOf(e);if(!t)return null;
-    var raw=calApply("strainScore",strainFromTrimp(t.T)),parts=[];
+    var b=strainBase(e);if(!b)return null;var t=b.trimp,z=targetStrain(e);
+    var raw=strainHarder(b.raw,z),parts=[];
+    if(z&&b.raw>z[0])parts.push({k:"Before the target made it harder",v:Math.round(b.raw)+"%"});
     parts.push({k:"Resting HR used",v:Math.round(t.R)+" bpm (overnight low, 30 days)"});
     parts.push({k:"Counts from",v:Math.round(t.thr)+" bpm (30% of your reserve)"});
     parts.push({k:"Time above that",v:hm(t.min)||"0m"});
@@ -1238,7 +1279,7 @@ function targetStrain(e){
   if(!e)return null;
   return memo("ts|"+e.date,function(){
     var v=[];
-    for(var k=1;k<=14;k++){var x=entryFor(addDays(e.date,-k)),s=x?strainScore(x):null;if(s)v.push(s.raw);}
+    for(var k=1;k<=14;k++){var x=entryFor(addDays(e.date,-k)),s=x?strainBase(x):null;if(s)v.push(s.raw);}
     if(v.length<4)return null;
     var rc=recoveryScore(e),f=0.75+0.5*((rc?rc.value:50)/100);
     var mid=clamp(mean(v)*f,13,87);
@@ -1378,10 +1419,15 @@ function stressWord(v){return v<25?"Low":v<50?"Moderate":v<75?"High":"Very high"
 /* ---- ENERGY BANK: carries over from yesterday; sleep charges it, waking hours drain it ---- */
 // Fitted to your Bevel readings: light sleep charges ~7%/h, Deep+REM ~15%/h, both scaled by
 // that morning's Recovery (better recovered = more charge). Awake drains 0.7–1.9% per 15 min.
-var EB={rc:0.117,rr:0.247,g:0.718,b0:2.872,b1:4.618};
+// Re-fitted Dec 10 to 25 of your Bevel Energy readings (typically within ~5 points, tested on days left
+// out of the fit): every minute asleep charges the same (Deep/REM no extra), scaled more gently by Recovery;
+// charging slows as the bank fills; awake hours drain by stress, so calm hours barely drain.
+var EB={rc:0.1287,rr:0.1287,g:0.5,b0:0,b1:12.0,sat:60};
 function sessionCharge(s,date){var rest=(s.deep||0)+(s.rem||0);
   var rc=recoveryScore(entryFor(date)),r=rc?rc.value:50;
   return (EB.rc*Math.max(0,(s.asleep||0)-rest)+EB.rr*rest)*Math.pow(r/55,EB.g);}
+// Charging slows as the bank fills (sat = how many points of charge close about 63% of the gap to 100).
+function chargeTo(E,a,P){var sat=has(P.sat)?P.sat:EB.sat;return sat?E+(100-E)*(1-Math.exp(-a/sat)):Math.min(100,E+a);}
 function energyTracks(P){
   var custom=!!P;
   if(!custom&&CACHE.energy)return CACHE.energy;
@@ -1403,19 +1449,21 @@ function energyTracks(P){
   var E=50,shownPrev=50;
   for(var dn=dnum(first);dn<=dnum(lastD);dn++){
     var d=dstrN(dn),e=entryFor(d),m=sleepMask(d),sd=e?stressDay(e):null;
-    var avg=sd?sd.avg:20,stop=d===td?nowSlot():95;
+    var avg=sd?sd.avg:20,stop=d===td?nowSlot():95,ks=has(P.ks)?P.ks:1,wm={};
+    if(P.act===0&&e&&e.workouts)e.workouts.forEach(function(w){if(!has(w.sw)||!has(w.dur))return;
+      for(var q=Math.floor(w.sw/15);q<=Math.floor((w.sw+w.dur)/15)&&q<96;q++)wm[q]=1;});
     var tr={start:E,shownStart:shownPrev,charged:0,drained:0,series:[],charges:[]};
     for(var j=0;j<=95;j++){
       if(j>stop){tr.series.push(null);continue;}
       var cs=ends[dn*96+j];
-      if(cs)cs.forEach(function(c){var a=sessionCharge(c.s,c.d)*P.kc,b=Math.min(100,E+a);
+      if(cs)cs.forEach(function(c){var a=sessionCharge(c.s,c.d)*P.kc,b=chargeTo(E,a,P);
         tr.charged+=b-E;tr.charges.push({s:c.s,amt:b-E});E=b;});
-      if(!m[j]){var x=sd&&sd.slots[j]!==null?sd.slots[j]:avg;
-        var dr=0.25*(EB.b0+EB.b1*x/100)*P.kd,b2=Math.max(0,E-dr);tr.drained+=E-b2;E=b2;}
+      if(!m[j]){var x=wm[j]?Math.min(avg,30):sd&&sd.slots[j]!==null?sd.slots[j]:avg;
+        var dr=0.25*(EB.b0*P.kd+EB.b1*ks*x/100),b2=Math.max(0,E-dr);tr.drained+=E-b2;E=b2;}
       // on the chart, a session's charge fills in gradually across the night
       var cv=cover[dn*96+j],shown=E;
       if(cv){if(cv.amt===undefined)cv.amt=sessionCharge(cv.s,cv.d)*P.kc;
-        shown=Math.min(100,E+cv.amt*(dn*96+j-cv.k0+1)/(cv.k1-cv.k0+1));}
+        shown=chargeTo(E,cv.amt*(dn*96+j-cv.k0+1)/(cv.k1-cv.k0+1),P);}
       tr.series.push(shown);shownPrev=shown;
     }
     tr.end=E;T[d]=tr;
@@ -2232,11 +2280,14 @@ function renderHome(){
   $("statusPill").querySelector(".ic").style.background=eb?energyColor(eb.value):"var(--ink4)";
 
   var row=$("ringRow");row.innerHTML="";
+  // Before today's first sync the newest day is yesterday: its Strain belongs to yesterday,
+  // so a new day starts at 0 instead of carrying yesterday's total over.
+  var newDay=!S.viewDate&&e&&e.date<today();
   RINGS.forEach(function(d){
-    var sc=d.fn(e);
+    var sc=newDay&&d.k==="strain"?{value:0}:d.fn(e);
     var cell=el("button","rcell");cell.type="button";
     var opts={};
-    if(d.k==="strain"){var z=targetStrain(e);if(z){opts.hatch=true;opts.zone=z;}}
+    if(d.k==="strain"&&!newDay){var z=targetStrain(e);if(z){opts.hatch=true;opts.zone=z;}}
     opts.stops=RSTOPS[d.k];
     cell.appendChild(ringSvg(sc?sc.value:null,d.c1,d.c2,opts));
     cell.appendChild(el("div","rname",d.n));
@@ -4508,6 +4559,7 @@ $("menuBtn").addEventListener("click",function(){
     menuItem(h,"heart","Import Apple Health",openImport);
     menuItem(h,"wave","AI Coach",openCoach);
     menuItem(h,"bed","Log an entry",openLog);
+    menuItem(h,"up","Top 10 days",openTopDays);
     menuItem(h,"sprout","Calibrate to Bevel",function(){openCalibrate();});
     menuItem(h,"gauge","Settings",openSettings);
     menuItem(h,"bank","Backup & privacy",openBackup);
@@ -4947,7 +4999,7 @@ function openCoach(){
 }
 
 /* ======================= SETTINGS / BACKUP ======================= */
-var APP_BUILD=8,APP_VER="Nov 6 · build 8";
+var APP_BUILD=9,APP_VER="Dec 10 · build 9";
 /* Self-update: phones keep an old copy of this page (Safari tabs, the browser cache). On every open,
    fetch the live file from GitHub, skipping all caches; if it has a newer build number, reload into it.
    Your data lives in this browser's storage, not in the page, so nothing is lost. */
@@ -4961,6 +5013,46 @@ function checkForUpdate(){
     location.replace(location.pathname+"?v="+m[1]+(location.hash||""));
   }).catch(function(){});
 }
+/* ======================= TOP 10 DAYS ======================= */
+var TOPV={m:"sleep",span:0};
+function topDays(m,span){
+  var from=span?addDays(today(),-span+1):"0000",out=[];
+  S.entries.forEach(function(e){if(e.date<from)return;
+    var sc=m==="sleep"?sleepScore(e):m==="recovery"?recoveryScore(e):strainScore(e);
+    if(sc&&isFinite(sc.value))out.push({e:e,v:sc.value});});
+  out.sort(function(a,b){return b.v-a.v||(a.e.date<b.e.date?1:-1);});
+  return out.slice(0,10);
+}
+function topSeg(host,opts,cur,fn){
+  var seg=el("div");seg.style.cssText="display:flex;background:var(--seg-bg);border-radius:999px;padding:3px;margin:0 0 10px";
+  opts.forEach(function(o){var on=o[0]===cur,b=el("button",null,o[1]);b.type="button";
+    b.style.cssText="flex:1;border:none;border-radius:999px;padding:9px 0;font-size:15px;font-weight:600;cursor:pointer;"+
+      (on?"background:var(--seg-on);color:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.12)":"background:none;color:var(--ink3)");
+    b.addEventListener("click",function(){fn(o[0]);});seg.appendChild(b);});
+  host.appendChild(seg);
+}
+function openTopDays(){
+  openSheet(function(h){
+    sheetTitle(h,"Top 10 days","Your best nights of sleep, best-recovered mornings and hardest days, each ranked on its own. Tap a day to open it.");
+    topSeg(h,[["sleep","Sleep"],["recovery","Recovery"],["strain","Strain"]],TOPV.m,function(v){TOPV.m=v;openTopDays();});
+    topSeg(h,[[0,"All time"],[90,"90 days"],[30,"30 days"]],TOPV.span,function(v){TOPV.span=v;openTopDays();});
+    var col=TOPV.m==="sleep"?"var(--sleep)":TOPV.m==="recovery"?"var(--recovery)":"var(--strain)";
+    var list=topDays(TOPV.m,TOPV.span),kv=el("div","kv");
+    if(!list.length){var r0=el("div","r");r0.appendChild(el("div","k","No days with this score yet."));kv.appendChild(r0);}
+    list.forEach(function(x,i){var e=x.e,r=el("div","r");r.style.cssText="align-items:center;cursor:pointer";
+      var n=el("div",null,String(i+1));n.style.cssText="width:22px;color:var(--ink3);font-weight:650";
+      var k=el("div","k");k.appendChild(el("div",null,ldate(e.date)));
+      var sub=TOPV.m==="sleep"?(hm(e.asleepMin)?hm(e.asleepMin)+" asleep":""):TOPV.m==="recovery"?(has(e.hrvSleep)?"HRV "+Math.round(e.hrvSleep)+" ms":""):
+        (e.workouts&&e.workouts.length?e.workouts.length+" workout"+(e.workouts.length===1?"":"s"):"");
+      if(sub){var sd=el("div",null,sub);sd.style.cssText="font-size:12.5px;color:var(--ink3);margin-top:1px";k.appendChild(sd);}
+      var v=el("div","v",x.v+"%");v.style.color=col;v.style.fontSize="17px";
+      r.appendChild(n);r.appendChild(k);r.appendChild(v);
+      r.addEventListener("click",function(){S.viewDate=e.date===today()?null:e.date;closeSheet();renderAll();go("home");});
+      kv.appendChild(r);});
+    h.appendChild(kv);closeBtn(h);
+  });
+}
+
 function openSettings(){
   openSheet(function(h){
     sheetTitle(h,"Settings");
