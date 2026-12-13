@@ -1,23 +1,16 @@
 <!DOCTYPE html>
-<script type="application/json" id="cowork-artifact-meta">
-{
-  "name": "Bevel Local",
-  "schemaVersion": 1,
-  "description": "Bevel Local — a private health tracker mirroring the Bevel app's interface. Home shows Strain/Recovery/Sleep rings, coaching, a stress gauge, an energy battery and the Health Monitor grid; each opens a full detail page with timeline, coaching and trends. Biology shows estimated Biological Age and biomarker baselines. Imports your Apple Health export, splitting primary sleep from naps and measuring HRV and heart rate inside your actual sleep windows. All data stays in your browser.",
-  "mcpTools": [],
-  "mcpServerNames": []
-}
-</script>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'" />
+<meta name="referrer" content="no-referrer" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes" />
 <title>Bevel Local</title>
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Bevel Local" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="theme-color" content="#F5F5F9" />
+<meta name="theme-color" content="#F6F6FA" />
 <link rel="apple-touch-icon" id="appIcon" href="data:image/png;base64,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" />
 <style>
   :root{
@@ -62,18 +55,6 @@
   .avatar{width:40px;height:40px;border-radius:50%;border:none;background:#BFD9E8;color:#4A6272;
     font-size:13px;font-weight:650;cursor:pointer;letter-spacing:.02em}
 
-  /* ---------- status pills ---------- */
-  .pills{display:flex;gap:10px;margin-bottom:12px}
-  .pill{display:flex;align-items:center;gap:9px;background:var(--card);border-radius:999px;
-    padding:7px 14px 7px 7px;box-shadow:var(--sh);min-width:0;cursor:pointer;border:none;color:inherit;text-align:left}
-  .pill.grow{flex:1}
-  .pill .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
-  .pill .ic svg{width:17px;height:17px}
-  .pill .tx{min-width:0}
-  .pill .t1{font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
-  .pill .t2{font-size:12px;color:var(--ink3);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .pill .chev{width:14px;height:14px;color:var(--ink4);flex-shrink:0;margin-left:auto}
-
   /* ---------- cards ---------- */
   .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:12px}
   .sec{font-size:21px;font-weight:700;letter-spacing:-.03em;margin:26px 2px 12px}
@@ -94,9 +75,6 @@
   .rcell svg{overflow:visible}
   .bigring svg{overflow:visible}
   .rempty{font-size:22px;fill:var(--ink4);font-weight:600}
-
-  /* ---------- coaching ---------- */
-  .coach-b{font-size:16.5px;line-height:1.42;letter-spacing:-.015em;margin:7px 0 0}
 
   /* ---------- energy battery bar ---------- */
   .ebar{display:flex;align-items:center;gap:11px}
@@ -302,19 +280,6 @@
   .scrollx{overflow-x:auto}
   details.tbl summary{cursor:pointer;font-size:14px;color:var(--ink2);padding:4px 0}
 
-  /* chat */
-  .chat{display:flex;flex-direction:column;gap:10px;min-height:260px;max-height:50vh;overflow-y:auto;padding:4px 2px 8px}
-  .bub{max-width:84%;padding:11px 15px;border-radius:19px;font-size:15.5px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
-  .bub.user{align-self:flex-end;background:var(--sleep);color:#fff;border-bottom-right-radius:6px}
-  .bub.assistant{align-self:flex-start;background:var(--card2);border:1px solid var(--hair);border-bottom-left-radius:6px}
-  .bub.error{align-self:flex-start;background:rgba(255,59,48,.1);border:1px solid var(--bad);font-size:14px}
-  .comp{display:flex;gap:8px;align-items:flex-end;margin-top:12px}
-  .comp textarea{flex:1;background:var(--card2);border:1px solid var(--hair);border-radius:17px;padding:12px 15px;
-    font-size:16px;color:var(--ink);resize:none;min-height:48px;max-height:130px;line-height:1.4}
-  .sendb{width:48px;height:48px;border-radius:50%;border:none;background:var(--ink);color:var(--card);cursor:pointer;
-    display:grid;place-items:center;flex-shrink:0}
-  .sendb svg{width:19px;height:19px} .sendb:disabled{opacity:.35}
-  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
   .bio-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .bio-tile{border:none;background:var(--card2);border-radius:18px;padding:12px 14px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink)}
   .bio-tile .l{font-size:13px;color:var(--ink3);font-weight:550}
@@ -354,13 +319,6 @@
   .hs-chg:last-child{border-bottom:none}
   .hs-ct{font-size:16px;font-weight:600}.hs-cs{font-size:13px;color:var(--ink3);margin-top:3px;font-variant-numeric:tabular-nums}
   .hs-cr{text-align:right;flex-shrink:0}.hs-cw{font-size:15.5px;font-weight:650}
-  .chip{border:1px solid var(--hair);background:var(--card2);color:var(--ink2);border-radius:999px;padding:8px 14px;
-    font-size:13.5px;cursor:pointer}
-  .typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink3);margin-right:3px;
-    animation:blink 1.3s infinite}
-  .typing span:nth-child(2){animation-delay:.18s}.typing span:nth-child(3){animation-delay:.36s}
-  @keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
-
   /* sheet */
   .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);backdrop-filter:blur(3px);display:none;
     align-items:flex-end;justify-content:center;z-index:90}
@@ -537,7 +495,64 @@
   .tv-dh svg{width:23px;height:23px}
   .tv-def p{font-size:17px;line-height:1.55;color:var(--ink3);margin:0 0 18px}
   .tv-def p b{color:var(--ink2);font-weight:600}
-  body.noscroll{overflow:hidden}
+  html.noscroll,body.noscroll,.page.covered,#trendScroll.covered{overflow:hidden}
+  .page,.sheet{overscroll-behavior:contain}
+  body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  body>.wrap{padding-top:env(safe-area-inset-top)}
+  .pnav{padding-top:calc(8px + env(safe-area-inset-top));-webkit-backdrop-filter:blur(18px)}
+  .pnav button,.hdr .dt,.tabs button{min-height:44px}
+  .pnav button{min-width:44px}
+  .hdr .dt{font-size:clamp(20px,6.2vw,26px);min-width:0;text-align:left}
+  #hdrDateText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hdr .dt svg{flex:none}
+  .hdr-acts{flex:none}
+  #detailBody{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .sheet{max-height:88dvh;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .grab,.tv-nav .ttl{touch-action:none;user-select:none;-webkit-user-select:none}
+  .grab{position:relative;cursor:grab}
+  .grab::after{content:"";position:absolute;inset:-10px -50px -13px}
+  .tv-nav{touch-action:none}
+  .tabs,.fab{-webkit-backdrop-filter:blur(20px) saturate(1.7)}
+  .tabs button{border-radius:999px;transition:background-color .17s ease,color .17s ease}
+  .tabs button.on{background:var(--hair)}
+  .tabs{padding:5px}
+  #s-home .card,#s-home .hmc,.rcell,.sqbtn,.avatar,.fab,.trow,.btn{
+    transition:transform .18s ease,opacity .18s ease}
+  button{touch-action:manipulation}
+  button:focus-visible{outline:2px solid var(--info);outline-offset:3px}
+  button.card{color:var(--ink)}
+  button.rcell:active,button.hmc:active,.sqbtn:active,.avatar:active,.fab:active,.btn:active{
+    transform:scale(.965);opacity:.78;transition-duration:65ms}
+  button.card:active,.trow:active{transform:scale(.985);opacity:.8;transition-duration:65ms}
+  .rv,.rp,.ebar .pc,.hmc .v,.sg-mid .n{font-variant-numeric:tabular-nums}
+  .rings{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hm{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rcell,.hmc,.calf input{min-width:0}
+  .toast{pointer-events:none;bottom:calc(96px + env(safe-area-inset-bottom));width:max-content}
+  @media(max-width:390px){
+    .stress-card{gap:8px;padding:14px 12px}
+    .stress-gauge{width:88px;height:88px}
+    .stress-3 div+div{padding-left:7px}
+    .stress-3 .l{font-size:12px}
+    .hmc{gap:5px;padding:12px 10px}
+    .hmc .v{font-size:24px}
+    .hmc .st{font-size:13px}
+  }
+  @media(max-width:359px){
+    .hdr-acts{gap:5px}
+    .stress-card>.arrow{display:none}
+    .stress-gauge{width:76px;height:76px}
+    .stress-3 .l{font-size:11px}
+    .rname{font-size:14px}
+    .hmc .v{font-size:21px}
+    .hmc .gauge{width:18px}
+    .tv-val{font-size:36px}
+    .tv-val .u{font-size:22px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    button:active,.trow:active{transform:none!important}
+  }
   .tv-st{display:flex;align-items:center;gap:8px;justify-content:flex-end}
   .tv-sti{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;flex-shrink:0}
   .tv-sti svg{width:14px;height:14px}
@@ -556,14 +571,124 @@
   details.calmore{margin:4px 0 12px;border-top:1px solid var(--hair);padding-top:10px}
   details.calmore summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--ink2);padding:6px 0}
   .calf.hl input{border-color:var(--st-good);box-shadow:0 0 0 3px rgba(105,154,248,.18)}
+  /* Compact phone layout */
+  :root[data-theme="dark"]{
+    color-scheme:dark;--bg:#1c1d21;--card:#2d2e34;--card2:#35363e;--card3:#24252a;--track:#202125;
+    --ink:#f8f8fb;--ink2:#d4d4db;--ink3:#9b9ba5;--ink4:#787982;--sheet:#28292f;--sheet2:#1c1d21;
+    --sh:inset 0 0 0 1px #ffffff05;--sh2:0 3px 18px #0003;--r:18px;--st-good:#6095fc;--st-ok:#6ece97;
+    --pill-bg:#303136;--pill-on-bg:#60616d;--seg-bg:#303136;--seg-on:#60616d;--tv-grid:#38393e;--tv-axis:#43444b
+  }
+  :root[data-theme="dark"] .plate{fill:#303137;stroke:#fff2;stroke-width:1;filter:none}
+  :root[data-theme="dark"] .plate.in{fill:#2a2b30;stroke:none}
+  :root[data-theme="dark"] .trend[data-cat="stress"]{--acc:#60c1b2;--band:#3a5155}
+  :root[data-theme="dark"] .trend[data-cat="strain"]{--acc:#fc8c53;--band:#543426}
+  :root[data-theme="dark"] .trend[data-cat="recovery"]{--acc:#5cdf49;--band:#294a32}
+  .hdr,.pnav{position:sticky;top:0;z-index:12;background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg) 66%,transparent));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  body>.wrap{padding-top:0}
+  .hdr{margin:0 -16px;padding:calc(7px + env(safe-area-inset-top)) 16px 8px}
+  .hdr .dt{font-size:17px;letter-spacing:-.015em;gap:6px;align-items:flex-end;padding-bottom:4px!important}
+  #relativeDate{display:block;font-size:12px;font-weight:500;color:var(--ink3);margin-bottom:1px}
+  .hdr .dt svg{margin-bottom:2px}
+  .hdr-acts{gap:0;border:1px solid var(--hair);border-radius:30px;background:var(--card3);padding:2px 4px}
+  .sqbtn,.avatar{width:37px;height:37px;box-shadow:none;background:none;border-radius:50%;font-size:12px}
+  .sqbtn{color:#32c598}.avatar{color:#7a9eff;background:#6888ff13}
+  .greeting{font-size:23px;font-weight:650;letter-spacing:-.035em;margin:12px 0 20px}
+  .rings{padding:0;gap:8px;margin-bottom:33px}.rcell{padding:0;gap:5px}
+  .rcell+.rcell:before{display:none}.rname{font-size:15px;color:var(--ink3)}
+  .rv{font-size:28px}.rp{font-size:19px}
+  .sec,.shead .sdate{font-size:17px;font-weight:620;letter-spacing:-.015em}
+  .sec{margin:38px 0 14px}
+  .rings+.sec{margin-top:24px}
+  .stress-card{position:relative;padding:15px 14px;gap:6px;min-height:118px}
+  .stress-card>.arrow{position:absolute;right:12px;top:12px;width:15px}
+  .stress-ttl{font-size:15px}.stress-sub{font-size:12px}.stress-3 .n{font-size:22px}.stress-3 div+div{padding-left:4px}
+  .stress-gauge{width:86px;height:86px;background:var(--card2);border-radius:100%;box-shadow:0 5px 14px #0003}
+  .sg-mid .n{font-size:22px}.sg-mid .l{font-size:12px}
+  .ebar{padding:13px 12px;gap:6px;border-radius:22px}.ebar .bolt{width:17px;height:18px}.ebar .ticks{height:15px;gap:3px}.ebar .pc{font-size:15px;min-width:40px}
+  .hmc{min-height:105px;padding:12px 13px}.hmc .v{font-size:24px}.hmc .v.nd{font-size:23px;line-height:1.18}.hmc .st.nd{display:none}
+  .gauge{width:22px}.gauge i{left:7px;right:7px}.gauge b{width:9px;height:9px}
+  .hmc .top span{color:var(--ink3)}.hmc .st{padding-top:5px}
+  .nav{z-index:76;bottom:0;padding:20px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg))}
+  .nav .in{align-items:center;gap:9px;max-width:390px;position:relative}
+  .nav button{cursor:pointer}
+  .nav .tabs,.nav .fab,.ask{border:1px solid var(--hair2);box-shadow:0 3px 12px #0002;background:color-mix(in srgb,var(--card3) 87%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+  .nav .tabs{flex:0 0 49px;height:49px;padding:0}
+  .nav .tabs button{color:var(--ink);font-size:0;gap:0;background:none}
+  .nav .tabs button:not(.on){display:none}
+  .nav .tabs svg{width:23px;height:23px}
+  .nav .fab{width:49px;height:49px}
+  .ask{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0;height:49px;color:var(--ink3);
+    border-radius:30px;font-size:16px;pointer-events:auto;white-space:nowrap}
+  .nav.expanded .in{padding-top:56px}.nav.expanded .tabs{flex:1;padding:3px;height:60px}
+  .nav.expanded .tabs button{display:flex;font-size:11px;gap:3px}.nav.expanded .tabs button.on{background:var(--hair2)}
+  .nav.expanded .ask{position:absolute;inset:0 0 auto;width:100%;justify-content:flex-start;padding-left:14px}
+  .page{--scene:transparent;--haze:transparent}
+  :root[data-theme="dark"] .page[data-metric="strain"]{--scene:#28203b;--haze:#835668}
+  :root[data-theme="dark"] .page[data-metric="recovery"]{--scene:#261d36;--haze:#a2677e}
+  :root[data-theme="dark"] .page[data-metric="sleep"]{--scene:#0d1234;--haze:#374a9a;--card:#21253c;--card2:#2a2e49;--bg:#191b29}
+  :root[data-theme="dark"] .page[data-metric="stress"]{--scene:#20203e;--haze:#a75464}
+  :root[data-theme="dark"] .page[data-metric="energy"]{--scene:#382a21;--haze:#322721}
+  .page{background:var(--bg)}
+  .page .pnav{max-width:540px;margin:auto;padding:calc(6px + env(safe-area-inset-top)) 16px 6px;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .pnav .ttl{opacity:0;transition:opacity .18s}
+  .page.scrolled .pnav{background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .page.scrolled .ttl{opacity:1}
+  .pnav button{border-radius:50%;border:1px solid var(--hair2);background:#8882;font-size:20px}
+  .scenery{position:absolute;top:0;left:0;right:0;margin:auto;max-width:560px;height:422px;overflow:hidden;pointer-events:none;background:linear-gradient(var(--scene),var(--haze) 51%,var(--bg) 96%)}
+  .scenery:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,var(--bg) 98%)}
+  .scenery svg{width:100%;height:100%}.scenery .sky{display:none}
+  :root[data-theme="dark"] .scenery .sky{display:block}
+  .phero{padding:6px 0 16px}.phero h1{font-size:23px;font-weight:630}
+  .phero button.sub{padding:3px;background:none;color:var(--ink2);font-size:16px;border:0;cursor:pointer}
+  .bigring{width:185px;height:185px;margin:15px auto 0}.br-mid .n,.br-mid .n .p{color:var(--ink)!important;font-size:38px;font-weight:600}
+  .br-mid .n .p{font-size:24px}.br-mid .l,.phero .target{font-size:14px}
+  .phero .target{margin:10px 0 0}
+  #detailBody{position:relative;padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+  .duo .b{padding:0;overflow:hidden;color:inherit;border:none;text-align:left;cursor:pointer}
+  .duo .b .k{font-size:13px;padding:8px 13px;background:var(--hair);margin:0}
+  .duo .b .v{padding:16px 13px;font-size:24px;margin:0;font-weight:600}
+  .duo .b .v .u{font-size:18px;font-weight:480}
+  .duo.changes .b{display:flex;flex-direction:column-reverse;align-items:center;padding:12px}
+  .duo.changes .b .v,.duo.changes .b .k{padding:2px;background:none;font-size:15px;color:inherit}
+  .duo.changes .k svg{display:none}.duo.changes .b .v,.duo.changes .v .u{font-size:22px;color:#61d958}
+  .duo.changes .b+.b .v,.duo.changes .b+.b .u{color:#ff3247}
+  .cellPower{width:178px;height:92px;margin:23px auto 18px;position:relative;border-radius:19px;border:3px solid #ffffff4d;
+    box-shadow:0 0 0 5px #ffffff14,0 0 42px color-mix(in srgb,var(--level) 30%,transparent);background:repeating-linear-gradient(135deg,#fff1 0 1px,transparent 1px 5px),#8884}
+  .cellPower i{display:block;height:100%;background:linear-gradient(#fff8,transparent 24%,#fff1 88%,#fff6),var(--level);border-radius:14px 0 0 14px}
+  .cellPower b{position:absolute;inset:0;display:grid;place-items:center;font-size:36px;color:#fff;text-shadow:0 1px 6px #0006}
+  .cellPower:after{content:"";position:absolute;top:31%;right:-10px;width:6px;height:38%;background:#aaa7;border-radius:0 9px 9px 0}
+  .dial{width:180px;height:180px;margin:17px auto 0;border:1px solid #9997}
+  .dial .n{font-size:36px}.dial .l{font-size:15px}
+  .eventCount{margin:-10px 0 20px;color:var(--ink3);font-size:14px}
+  .events{padding:12px 15px 15px}
+  .evt,.showAll{width:100%;border:0;cursor:pointer;color:var(--ink);font-size:15px;text-align:left;font-weight:560}
+  .evt{padding:8px 0 14px;display:flex;align-items:center;gap:12px;background:none}
+  .evt .ic{border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--sleep);width:41px;height:41px}
+  .evt svg{width:21px;height:21px}.evt div{flex:1}.evt small{display:block;color:var(--ink3);font-size:13px;margin:3px 0}
+  .showAll{padding:12px;border-radius:22px;background:var(--card2);text-align:center}
+  .zrow,.sband{padding:12px 14px;border-radius:14px;font-size:14px;gap:7px}.zrow .t{gap:5px}.zrow .r{font-size:13px}
+  .sband .n,.sband .p b,.sband .p span{font-size:14px}.sband .bar{height:8px}
+  .trow{padding:10px 14px 13px;min-height:106px}.trow .sp{width:42%;align-self:flex-end}
+  .trow .k{font-size:14px;white-space:nowrap}.trow .v{font-size:26px;font-weight:590;margin-top:11px}
+  .trow .arrow{top:9px}.trow .s{font-size:14px}
+  .tv-val{font-size:38px;font-weight:600}.tv-val .u{font-size:25px}.tv-st,.tv-rng,.tv-date{font-size:15px}
+  .tv-nav .x{background:var(--card);border:1px solid var(--hair2);box-shadow:none}
+  .dayPlot{position:relative;padding-top:27px}.dayPlot svg{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .readout{position:absolute;top:0;pointer-events:none;padding:8px 10px;color:var(--ink);border-radius:10px;background:var(--card2);box-shadow:var(--sh2);font-size:14px;font-variant-numeric:tabular-nums}
+  .readout small{display:block;font-size:12px;margin-top:4px;color:var(--ink3)}
+  .dayPlot:focus-visible{outline:2px solid var(--info)}
+  .dayPlot .schart{overflow:visible}.dayPlot .sline{height:auto}
+  @media(max-width:360px){.ask{font-size:14px}.zrow{padding:12px 7px;font-size:12px}.zrow .r{font-size:11px}.stress-gauge:not(.dial){width:74px;height:74px}.hmc{padding:10px}.trow .k{font-size:13px}.trow .s{font-size:12px}.duo .b .v{font-size:20px}}
+
 </style>
 </head>
 <body>
 
+<div id="storageWarning" role="alert" hidden style="position:relative;z-index:97;padding:18px;background:var(--bad);color:white">This browser could not save a change. Export a backup before closing the page.</div>
 <div class="wrap">
   <div class="hdr">
     <button class="dt" id="hdrDate" style="background:none;border:none;padding:0;color:inherit;cursor:pointer">
-      <span id="hdrDateText">Today, August 13</span>
+      <span><span id="relativeDate">Today</span><span id="hdrDateText"></span></span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
     </button>
     <div class="hdr-acts">
@@ -577,23 +702,8 @@
   <!-- ============ HOME ============ -->
   <section class="screen on" id="s-home">
     <div id="viewBanner"></div>
-    <div class="pills">
-      <button class="pill grow" id="statusPill">
-        <div class="ic" style="background:linear-gradient(160deg,#5FD97B,#34C759)">
-          <svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5 2 6 13h4.6l-1 9L18 10.5h-5.2z"/></svg>
-        </div>
-        <div class="tx"><div class="t1" id="statusT1">Active</div><div class="t2" id="statusT2">Until changed</div></div>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-    </div>
-
-    <div class="card"><div class="rings" id="ringRow"></div></div>
-
-    <div class="card">
-      <div class="eyebrow">COACHING</div>
-      <p class="coach-b" id="coachLine">Import your Health export to get started.</p>
-    </div>
-
+    <div class="greeting" id="greeting"></div>
+    <div class="rings" id="ringRow"></div>
     <div class="sec">Stress &amp; Energy</div>
     <button class="card stress-card" id="stressCard" style="width:100%;border:none;text-align:left;cursor:pointer">
       <div class="stress-l">
@@ -616,6 +726,8 @@
 
     <div class="sec">Health Monitor</div>
     <div class="hm" id="hmGrid"></div>
+    <div id="homeTimeline"></div>
+    <button id="categories" class="showAll" style="text-align:center;margin-top:22px">View All Categories</button>
 
     <p class="disc">Bevel Local is a personal tracking tool, not a medical device. Scores are estimates from your own data — see any score's explanation for exactly how it's worked out.</p>
   </section>
@@ -650,7 +762,7 @@
 
     <div class="card">
       <details class="tbl">
-        <summary>Show every value as a table</summary>
+        <summary>Show the latest 400 entries</summary>
         <div class="scrollx"><table id="dataTable">
           <thead><tr><th>Date</th><th>Asleep</th><th>REM</th><th>Deep</th><th>Weight</th><th>Steps</th><th>RHR</th><th>HRV</th><th>RR</th></tr></thead>
           <tbody></tbody></table></div>
@@ -660,19 +772,21 @@
 </div>
 
 <!-- detail pages get injected here -->
-<div class="page" id="detailPage"><div class="pnav">
+<div class="page" id="detailPage"><div id="scenery" class="scenery" aria-hidden="true"></div><div class="pnav">
   <button id="detailBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="ttl" id="detailTitle"></div>
-  <button style="visibility:hidden"><svg viewBox="0 0 24 24"></svg></button>
+  <button id="detailInfo" aria-label="How this score works">ⓘ</button>
 </div><div class="wrap" id="detailBody"></div></div>
 
-<nav class="nav"><div class="in">
+<nav class="nav" id="dock"><div class="in">
   <div class="tabs" id="tabs">
-    <button data-tab="home" class="on">
+    <button data-tab="home" class="on" aria-label="Home and tabs">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 3 10.6V21h6v-6h6v6h6V10.6z"/></svg>Home</button>
-    <button data-tab="bio">
+    <button data-tab="fitness" aria-label="Fitness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="16" cy="4" r="1.5"/><path d="M4 11l4-4 5 2 3 4 4-1M13 9l-4 6 6 2 1 4M9 15l-3 5H2"/></svg>Fitness</button>
+    <button data-tab="bio" aria-label="Biology">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8.5-5.3-8.5-11A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 20.5 10c0 5.7-8.5 11-8.5 11z"/></svg>Biology</button>
   </div>
+  <button class="ask" id="askLocal" aria-label="Browse metrics on this device"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>Browse metrics</button>
   <button class="fab" id="fab" aria-label="Log an entry">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
   </button>
@@ -703,19 +817,33 @@ var K={entries:"bevelLocal_entries_v3",settings:"bevelLocal_settings_v3",chat:"b
 var OLD=[{e:"bevelLocal_entries_v2",s:"bevelLocal_settings_v2",c:"bevelLocal_chat_v2"},
          {e:"bevelLocal_entries_v1",s:"bevelLocal_settings_v1",c:"bevelLocal_chat_v1"}];
 function ld(k,f){try{var r=localStorage.getItem(k);return r?JSON.parse(r):f;}catch(e){return f;}}
-function sd(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-var DEF={apiKey:"",model:"claude-sonnet-5-5",customModel:"",weightUnit:"lb",theme:"light",
+var unsaved={};
+function sd(k,v){
+  try{localStorage.setItem(k,JSON.stringify(v));delete unsaved[k];}
+  catch(e){unsaved[k]=true;}
+  var warning=$("storageWarning");
+  if(warning)warning.hidden=!Object.keys(unsaved).length;
+}
+var DEF={weightUnit:"lb",theme:"dark",
   sleepNeedMin:481,sleepGoalMin:450,stepGoal:10000,birthYear:null,maxHR:194,wakeTarget:"07:00",initials:"ME"};
-var S={entries:ld(K.entries,null),settings:Object.assign({},DEF,ld(K.settings,{})||{}),chat:ld(K.chat,[]),tab:"home",
+// Only bring in preferences used by this version, including when restoring an older backup.
+function preferences(source){
+  var out={};
+  Object.keys(DEF).concat(["dob","sex","importedAt","maxHRAtImport","lastSync","lastBackup","nagSnooze"]).forEach(function(k){
+    if(source&&Object.prototype.hasOwnProperty.call(source,k))out[k]=source[k];
+  });
+  return out;
+}
+var S={entries:ld(K.entries,null),settings:Object.assign({},DEF,preferences(ld(K.settings,{}))),tab:"home",
   viewDate:null,calMetric:"recovery",calMonth:null};
 if(S.entries===null){
   S.entries=[];
   for(var i=0;i<OLD.length;i++){var o=ld(OLD[i].e,null);
-    if(o&&o.length){S.entries=o;var os=ld(OLD[i].s,null);if(os)S.settings=Object.assign({},DEF,os);
-      var oc=ld(OLD[i].c,null);if(oc)S.chat=oc;break;}}
+    if(o&&o.length){S.entries=o;var os=ld(OLD[i].s,null);if(os)S.settings=Object.assign({},DEF,preferences(os));break;}}
   if(S.entries.length)sd(K.entries,S.entries);
 }
-function saveE(){bust();sd(K.entries,S.entries);}function saveS(){sd(K.settings,S.settings);}function saveC(){sd(K.chat,S.chat);}
+function saveE(){bust();sd(K.entries,S.entries);}
+function saveS(){sd(K.settings,S.settings);}
 
 function upsert(e){
   var i=S.entries.findIndex(function(x){return x.date===e.date;});
@@ -770,7 +898,7 @@ function entryFor(d){
 function viewEntry(){return S.viewDate?entryFor(S.viewDate):last();}
 function viewDateStr(){
   if(S.viewDate)return S.viewDate;
-  var e=last();return e?e.date:today();
+  var e=last();return !e||e.date<today()?today():e.date;
 }
 function lowerIdx(date){var lo=0,hi=S.entries.length;
   while(lo<hi){var m=(lo+hi)>>1;if(S.entries[m].date<date)lo=m+1;else hi=m;}return lo;}
@@ -907,17 +1035,20 @@ function recFeats(e){
   var exact=has(e.hrvSleep);
   if(!exact&&!has(e.hrvSDNN))return null;
   return memo("rf|"+e.date,function(){
-    var hf=exact?"hrvSleep":"hrvSDNN",hv=Number(e[hf]);
-    var zh=zOf(hf,e.date,hv);if(zh===null)return null;
+    var hf=exact?"hrvSleep":"hrvSDNN",hv=Number(e[hf]),zh=null,est=false;
+    // Shortcut-only days: estimate the heartbeat HRV from the Shortcut's HRV (learned from days that
+    // have both) and compare it with your heartbeat-HRV normal, so they use the same refitted formula.
+    if(!exact){var hv2=hrvOf(e),z2=hv2!==null?zOf("hrvSleep",e.date,hv2):null;if(z2!==null){hf="hrvSleep";hv=hv2;zh=z2;est=true;}}
+    if(zh===null)zh=zOf(hf,e.date,hv);if(zh===null)return null;
     var zr=has(e.hrSleep)?zOf("hrSleep",e.date,Number(e.hrSleep)):null,zq=has(e.respRate)?zOf("respRate",e.date,Number(e.respRate)):null;
     var sl=sleepScore(e),sv2=sl?sl.value:null;
     if(sv2===null){var sb=[];for(var k=1;k<=30;k++){var x=entryFor(addDays(e.date,-k)),q=x?sleepScore(x):null;if(q)sb.push(q.value);}sv2=sb.length?mean(sb):60;}
     var ph=ncdf(zh),pr=zr===null?0.5:ncdf(-zr),pq=zq===null?0.5:ncdf(-zq);
-    // Heartbeat-based HRV days: each percentile is stretched (log-odds, capped at ±3) so unusually good
-    // or bad nights move the score more, the way Bevel does. Shortcut-only days keep the plain version.
+    // Each percentile is stretched (log-odds, capped at ±3) so unusually good or bad nights move the
+    // score more, the way Bevel does. Days with no heartbeat-HRV history at all keep the plain version.
     function lo(p){p=clamp(p,1e-4,1-1e-4);return clamp(Math.log(p/(1-p)),-3,3);}
     var xz=[1,lo(ph),lo(pr),lo(pq),sv2];
-    return {exact:exact,hf:hf,hv:hv,zh:zh,zr:zr,zq:zq,ph:ph,pr:pr,pq:pq,sv:sv2,x:exact?xz:[1,ph,pr,pq,sv2],xz:xz};
+    return {exact:exact,z:exact||est,hf:hf,hv:hv,zh:zh,zr:zr,zq:zq,ph:ph,pr:pr,pq:pq,sv:sv2,x:exact||est?xz:[1,ph,pr,pq,sv2],xz:xz};
   });
 }
 // Re-fitted Dec 10 to 31 of your Bevel Recovery scores: typically within ~2.5 points on days left out of the fit.
@@ -927,7 +1058,7 @@ function recoveryScore(e){
   if(!e)return null;
   return memo("rc|"+e.date,function(){
     var f=recFeats(e);if(!f)return null;
-    var cal=calLinFit("recoveryScore"),v=calApply("recoveryScore",clamp(dot(recW(f.exact),f.x),1,99));
+    var cal=calLinFit("recoveryScore"),v=calApply("recoveryScore",clamp(dot(recW(f.z),f.x),1,99));
     var hb=baseTrim(f.hf,e.date),rb=baseTrim("hrSleep",e.date),qb=baseTrim("respRate",e.date);
     function pct(p){return Math.round(p*100)+"th percentile";}
     var parts=[{k:f.exact?"HRV vs your 60 days":"HRV (Apple's reading, from the Shortcut) vs your 60 days",v:f.hv.toFixed(1)+" vs "+hb.mean.toFixed(1)+" ms · "+pct(f.ph)}];
@@ -949,7 +1080,7 @@ function recoveryScore(e){
 K.calib="bevelLocal_calib_v1";
 S.calib=ld(K.calib,null)||{};
 ["rec","sleep","m","energy"].forEach(function(k){if(!S.calib[k]||typeof S.calib[k]!=="object")S.calib[k]={};});
-function saveC(){sd(K.calib,S.calib);}
+function saveCalibration(){sd(K.calib,S.calib);}
 var CAL_NOISE=3;   // how far a single Bevel day typically sits from any formula (points)
 function solve(A,b){   // Gaussian elimination with partial pivoting
   var n=b.length,M2=A.map(function(r,i){return r.concat([b[i]]);});
@@ -969,17 +1100,20 @@ var CAL_INTERNAL={recoveryScore:1,sleepScore:1,stressScore:1,strainScore:1};
 function rawVal(k,ds){
   var e=entryFor(ds);
   if(k==="strainScore"){if(!e)return null;var t=trimpOf(e);return t?strainFromTrimp(t.T):null;}
-  if(k==="recoveryScore"){var rf=e?recFeats(e):null;return rf?clamp(dot(recW(rf.exact),rf.x),1,99):null;}
+  if(k==="recoveryScore"){var rf=e?recFeats(e):null;return rf?clamp(dot(recW(rf.z),rf.x),1,99):null;}
   if(k==="sleepScore"){var sf=e?sleepFeatsOf(e):null;return sf?clamp(dot(SLP0,sf.x),1,100):null;}
   var m=M[k];if(!m)return null;
   if(m.rawAt){var a=m.rawAt(ds);return a===null||a===undefined||!isFinite(a)?null:Number(a);}
   if(!e)return null;var g=(m.rawGet||m.get)(e);return g===null||g===undefined||!isFinite(g)?null:Number(g);
 }
+function calSuspect(k,y,x){return (k==="sleepScore"||k==="recoveryScore")&&x!==null&&isFinite(y)&&Math.abs(x-y)>30;}
 function calLinFit(k){
   return memo("cl|"+k,function(){
     if(!calField(k))return null;
     var src=calStore(k);var rows=[],td=dnum(today());
-    Object.keys(src).forEach(function(d){var y=Number(src[d]),x=rawVal(k,d);if(x===null||!isFinite(y))return;rows.push({d:d,x:x,y:y});});
+    Object.keys(src).forEach(function(d){var y=Number(src[d]),x=rawVal(k,d);if(x===null||!isFinite(y))return;
+      // a Bevel score 30+ points from the site's own is almost always a typo (e.g. 1 for 87): leave it out
+      if(calSuspect(k,y,x))return;rows.push({d:d,x:x,y:y});});
     if(!rows.length)return null;
     // how far one Bevel day typically sits from the site, by kind of number
     var f0=calField(k)||{kind:"num"},kd=f0.kind,mu=mean(rows.map(function(r){return (Math.abs(r.x)+Math.abs(r.y))/2;}))||1;
@@ -1009,24 +1143,43 @@ function calSlope(k){var f=calLinFit(k);return f?f.b:1;}
 function swP(){return {a:SW.a,b:SW.b};}
 
 /* ---- Energy Bank: re-fit how fast sleep charges it and waking hours drain it ---- */
-var EFIT={key:null,val:null};
-function energyFit(){
-  return memo("cal|energy",function(){
-    var L0=S.entries.length?S.entries[S.entries.length-1]:null;
-    var ek=JSON.stringify(S.calib.energy)+"|"+JSON.stringify(S.calib.sleep)+JSON.stringify(S.calib.rec)+"|"+S.entries.length+"|"+(L0?L0.date+(L0.syncAt||""):"");
-    if(EFIT.key===ek)return EFIT.val;EFIT.key=ek;EFIT.val=energyFitRun();return EFIT.val;
-  });
+function energyFit(){return memo("cal|energy",energyFitRun);}
+// Trace the same slots the chart uses once per workout mode. Between two sleep
+// sessions, awake losses can be added together because they are nonnegative.
+function energySamples(ds,src,from,act){
+  var events=[],drain=0,check={},marks={},td=today(),slot=nowSlot();
+  ds.forEach(function(d,i){check[d]=i;marks[d]=Math.min(d===td?slot:95,Math.floor((src[d].min||0)/15));});
+  function flush(){if(drain>0){events.push(-drain);drain=0;}}
+  var trace={
+    charge:function(a){flush();events.push(a);},
+    drain:function(a){drain+=a;},
+    read:function(d,j,partial){
+      if(marks[d]!==j)return;
+      flush();events.push({i:check[d],partial:partial});
+    }
+  };
+  energyTracks({kc:1,kd:1,ks:1,act:act,from:from},trace);
+  return function(P){
+    var E=50,out=ds.map(function(){return null;});
+    for(var i=0;i<events.length;i++){
+      var x=events[i];
+      if(typeof x==="number")E=x<0?Math.max(0,E+x*P.ks):chargeTo(E,x*P.kc,P);
+      else out[x.i]=x.partial?chargeTo(E,x.partial*P.kc,P):E;
+    }
+    return out;
+  };
 }
-// kc: how much sleep charges · kd: the drain you always have while awake · ks: the extra drain
-// from stress · act: 1 counts workouts as stress, 0 leaves them out. Searched together, widely.
 function energyFitRun(){
-  var src=S.calib.energy,ds=Object.keys(src).filter(function(d){return entryFor(d)&&isFinite(Number(src[d].v));}).sort();
+  var src=S.calib.energy,ds=Object.keys(src).filter(function(d){return entryFor(d)&&src[d]&&isFinite(Number(src[d].v));}).sort();
   if(!ds.length)return null;
-  var from=addDays(ds[0],-14),td=dnum(today());
-  function pred(P){var T=energyTracks({kc:P.kc,kd:P.kd,ks:P.ks,act:P.act,from:from});
-    return ds.map(function(d){var tr=T[d];if(!tr)return null;var v=tr.series[Math.min(95,Math.floor((src[d].min||0)/15))];
-      return v===null||v===undefined?tr.end:v;});}
-  function loss(P){var p=pred(P),L=0.3*(Math.pow(Math.log(P.kc),2)+Math.pow(Math.log(P.kd),2)+Math.pow(Math.log(P.ks),2));
+  var from=addDays(ds[0],-14),td=dnum(today()),modes={};
+  function pred(P){
+    if(!modes[P.act])modes[P.act]=energySamples(ds,src,from,P.act);
+    return modes[P.act](P);
+  }
+  // A few readings near wake-up give little information about afternoon drain.
+  // Use a 10% log-scale prior for the multipliers until more evidence accumulates.
+  function loss(P){var p=pred(P),L=100*(Math.pow(Math.log(P.kc),2)+Math.pow(Math.log(P.kd),2)+Math.pow(Math.log(P.ks),2));
     ds.forEach(function(d,i){if(p[i]===null)return;var r=(p[i]-Number(src[d].v))/6;
       L+=Math.pow(0.5,Math.max(0,td-dnum(d))/120)*(Math.abs(r)<2?r*r:4*Math.abs(r)-4);});   // big misses count less (typos)
     return L;}
@@ -1145,7 +1298,9 @@ function openCalibrate(ds,focus){
     function tmMin(x){var p=String(x.tm.value||"").split(":");return p.length<2?0:Number(p[0])*60+Number(p[1]);}
     function hintFor(x){var d=di.value||today(),site=calSite(x.f,d,x.tm?tmMin(x):0);
       x.hint.textContent=site===null?"This site has no value for that day"+(x.tm?" and time":"")+".":"This site shows "+calFmt(x.f,site)+(x.tm?" at that time.":".");
-      x.hint.style.color="";}
+      x.hint.style.color="";
+      var sv=calSaved(x.f.k,d);
+      if(sv!==null&&!x.tm&&calSuspect(x.f.k,sv,rawVal(x.f.k,d))){x.hint.textContent+=" Not used: "+Math.round(sv)+" is 30+ points away, so it's probably a typo. Fix it or clear it.";x.hint.style.color="var(--bad)";}}
     function fill(){
       var d=di.value||today();
       inputs.forEach(function(x){
@@ -1172,7 +1327,7 @@ function openCalibrate(ds,focus){
         if(x.f.k==="energy"){store[d]={v:r.v,min:tmMin(x)};}
         else store[d]=r.v;n++;});
       Object.keys(S.calib.m).forEach(function(k){if(!calField(k)||!Object.keys(S.calib.m[k]).length)delete S.calib.m[k];});
-      saveC();bust();renderAll();
+      saveCalibration();renderAll();
       openCalibrate(d,focus);
       toast(n?"Saved "+n+" value"+(n===1?"":"s")+" for "+sdate(d)+".":"Cleared "+sdate(d)+".");
     });
@@ -1198,17 +1353,19 @@ function openCalibrate(ds,focus){
       ds2.slice(0,30).forEach(function(d){
         var r=el("div","r");r.style.alignItems="center";
         var k2=el("div","k",sdate(d));k2.style.cursor="pointer";k2.addEventListener("click",function(){openCalibrate(d);});r.appendChild(k2);
-        var vv=el("div","v",all[d]+" value"+(all[d]===1?"":"s"));vv.style.cursor="pointer";vv.addEventListener("click",function(){openCalibrate(d);});r.appendChild(vv);
+        var sus=["sleepScore","recoveryScore"].filter(function(k){var v=calSaved(k,d);return v!==null&&calSuspect(k,v,rawVal(k,d));});
+        var vv=el("div","v",sus.length?(sus.map(function(k){return k==="sleepScore"?"Sleep":"Recovery";}).join(" & ")+" looks like a typo"):all[d]+" value"+(all[d]===1?"":"s"));
+        if(sus.length)vv.style.color="var(--bad)";vv.style.cursor="pointer";vv.addEventListener("click",function(){openCalibrate(d);});r.appendChild(vv);
         var x=el("button",null,"×");x.setAttribute("aria-label","Remove this day");
         x.style.cssText="border:none;background:none;color:var(--ink3);font-size:20px;cursor:pointer;padding:0 0 0 10px";
-        x.addEventListener("click",function(){CAL_FIELDS.forEach(function(f){delete calStore(f.k)[d];});saveC();bust();renderAll();openCalibrate(ds);});
+        x.addEventListener("click",function(){CAL_FIELDS.forEach(function(f){delete calStore(f.k)[d];});saveCalibration();renderAll();openCalibrate(ds);});
         r.appendChild(x);kv2.appendChild(r);
       });
       h.appendChild(kv2);
       var rs=el("button","btn sec wide","Reset calibration");rs.style.color="var(--bad)";
       rs.addEventListener("click",function(){
         if(rs.dataset.sure!=="1"){rs.dataset.sure="1";rs.textContent="Tap again to remove all "+ds2.length+" days";return;}
-        S.calib={rec:{},sleep:{},m:{},energy:{}};saveC();bust();renderAll();openCalibrate(ds);toast("Calibration reset to the original formulas.");});
+        S.calib={rec:{},sleep:{},m:{},energy:{}};saveCalibration();renderAll();openCalibrate(ds);toast("Calibration reset to the original formulas.");});
       h.appendChild(rs);
     }
     closeBtn(h);
@@ -1414,21 +1571,17 @@ function stressScore(e){
     {k:"Non-activity stress",v:w.nonAct!==null?String(Math.round(w.nonAct)):"—"},
     {k:"Readings used",v:w.n+" × 5 min"}]};
 }
-function stressWord(v){return v<25?"Low":v<50?"Moderate":v<75?"High":"Very high";}
+function stressWord(v){return v<30?"Low":v<60?"Medium":"High";}
 
 /* ---- ENERGY BANK: carries over from yesterday; sleep charges it, waking hours drain it ---- */
-// Fitted to your Bevel readings: light sleep charges ~7%/h, Deep+REM ~15%/h, both scaled by
-// that morning's Recovery (better recovered = more charge). Awake drains 0.7–1.9% per 15 min.
-// Re-fitted Dec 10 to 25 of your Bevel Energy readings (typically within ~5 points, tested on days left
-// out of the fit): every minute asleep charges the same (Deep/REM no extra), scaled more gently by Recovery;
-// charging slows as the bank fills; awake hours drain by stress, so calm hours barely drain.
+// All sleep stages charge equally. Recovery scales the charge and stress drives awake drain.
 var EB={rc:0.1287,rr:0.1287,g:0.5,b0:0,b1:12.0,sat:60};
 function sessionCharge(s,date){var rest=(s.deep||0)+(s.rem||0);
   var rc=recoveryScore(entryFor(date)),r=rc?rc.value:50;
   return (EB.rc*Math.max(0,(s.asleep||0)-rest)+EB.rr*rest)*Math.pow(r/55,EB.g);}
 // Charging slows as the bank fills (sat = how many points of charge close about 63% of the gap to 100).
 function chargeTo(E,a,P){var sat=has(P.sat)?P.sat:EB.sat;return sat?E+(100-E)*(1-Math.exp(-a/sat)):Math.min(100,E+a);}
-function energyTracks(P){
+function energyTracks(P,trace){
   var custom=!!P;
   if(!custom&&CACHE.energy)return CACHE.energy;
   P=P||energyParams();
@@ -1457,13 +1610,16 @@ function energyTracks(P){
       if(j>stop){tr.series.push(null);continue;}
       var cs=ends[dn*96+j];
       if(cs)cs.forEach(function(c){var a=sessionCharge(c.s,c.d)*P.kc,b=chargeTo(E,a,P);
+        if(trace)trace.charge(a);
         tr.charged+=b-E;tr.charges.push({s:c.s,amt:b-E});E=b;});
       if(!m[j]){var x=wm[j]?Math.min(avg,30):sd&&sd.slots[j]!==null?sd.slots[j]:avg;
-        var dr=0.25*(EB.b0*P.kd+EB.b1*ks*x/100),b2=Math.max(0,E-dr);tr.drained+=E-b2;E=b2;}
+        var dr=0.25*(EB.b0*P.kd+EB.b1*ks*x/100),b2=Math.max(0,E-dr);if(trace)trace.drain(dr);
+        tr.drained+=E-b2;E=b2;}
       // on the chart, a session's charge fills in gradually across the night
-      var cv=cover[dn*96+j],shown=E;
+      var cv=cover[dn*96+j],shown=E,partial=0;
       if(cv){if(cv.amt===undefined)cv.amt=sessionCharge(cv.s,cv.d)*P.kc;
-        shown=chargeTo(E,cv.amt*(dn*96+j-cv.k0+1)/(cv.k1-cv.k0+1),P);}
+        partial=cv.amt*(dn*96+j-cv.k0+1)/(cv.k1-cv.k0+1);shown=chargeTo(E,partial,P);}
+      if(trace)trace.read(d,j,partial);
       tr.series.push(shown);shownPrev=shown;
     }
     tr.end=E;T[d]=tr;
@@ -1487,13 +1643,13 @@ var EXPLAIN={
   sleep:{t:"Sleep",s:"Scored on your main sleep of the night. Naps show up separately and charge your Energy Bank, but don't change this score.",
     f:"Time asleep against your sleep need (up to it, not beyond), the share of <b>Deep</b> and <b>REM</b> sleep, and efficiency — how much of the time between falling asleep and waking you were actually asleep. Deep sleep carries the most weight after duration."},
   recovery:{t:"Recovery",s:"How ready your body is to take on Strain today, judged against your own last 60 days rather than anyone else's.",
-    f:"Four things from last night are each ranked against your own previous 60 nights (leaving out the most unusual 10% at each end), the way a percentile works: where today's value falls on the bell curve of your recent normal. <b>HRV</b> counts most (about 40%): higher than usual is better. It's the RMSSD of your heartbeat data, using only the readings your watch took while you were actually asleep. <b>Resting heart rate</b> counts about 30%, and lower than usual is better. <b>Respiratory rate</b> counts about 10%, and lower than usual is better. Your <b>Sleep Score</b> adds the rest: about 3 points of Recovery for every 10 points of Sleep. A night that's average on everything lands near 55%, and the score runs from 1 to 99. The weights were fitted to 99 of your own Bevel scores, July through October, and keep adjusting to any days you enter under Calibrate to Bevel. Most days land within 2–3 points of Bevel. On days refreshed by the Shortcut, Apple only shares its own HRV number (SDNN), not the heartbeat data, so Recovery is about ±5 until your next full export."},
+    f:"<b>HRV</b>, <b>sleeping heart rate</b> and <b>breathing rate</b> are compared with your previous 60 days. The baseline excludes the highest and lowest 10% of readings. Higher HRV and lower heart and breathing rates raise Recovery. <b>Sleep Score</b> contributes about 2.4 points for each 10 points of Sleep when heartbeat data or an estimate is available. Shortcut syncs use an estimate from Apple’s SDNN until your next full export."},
   strain:{t:"Strain",s:"Cardiovascular load from your heart rate through the day, measured against your own heart-rate reserve, so everyday walking around doesn't fill it up.",
     f:"Every awake minute counts by how far your heart rate sat into your <b>heart-rate reserve</b>: the range from your resting heart rate (your overnight low, averaged over 30 days) to your max of "+"<b>194 bpm</b>. Below <b>30%</b> of that reserve counts nothing. Above it, each minute is weighted exponentially with intensity (Banister's TRIMP, women's constants), so a minute near your max counts about 10× a brisk-walk minute. The total goes on a <b>logarithmic</b> 0–100% scale set from WHOOP's published examples: an hour's walk ≈ 30%, an hour's run ≈ 57%, a marathon day ≈ 95%. Target Strain comes from your last 14 days of Strain, raised when you're well recovered and lowered when you're not."},
   stress:{t:"Stress",s:"How far your heart rate sat above your resting normal, every 5 minutes from when you fell asleep until the next night — sleep included, like Bevel's chart.",
     f:"Each 5 minutes gets a score from how far heart rate sat above your 60-day resting heart rate — at your resting rate it reads about <b>21</b>, and <b>75% above</b> it reads 100. <b>Stress Score</b> is the average over the whole window, <b>Sleep Stress</b> the average while asleep, and <b>Non-Activity Stress</b> the average while awake outside workouts. Low is under 30, Med 30–59, High 60 and up. Bevel also reads HRV, which Apple only gives a few times a night, so this works from heart rate alone and lands within about 4 points of your Bevel days."},
   energy:{t:"Energy Bank",s:"A battery for your body. It carries over from yesterday, sleep charges it, and waking hours drain it — faster when you're stressed or training.",
-    f:"Each sleep session charges it: about <b>7% an hour</b> of light sleep and <b>15% an hour</b> of Deep or REM sleep, scaled up on mornings you're well recovered and down when you're not. Every waking hour drains about <b>3%</b>, rising to about <b>7.5%</b> when your heart rate says stress is maxed out (hard training counts). It can't go above 100 or below 0."},
+    f:"Every minute asleep adds charge, including naps. All sleep stages count equally. Higher Recovery increases the charge, and the closer you get to 100%, the slower the bank fills. While you’re awake, the bank drains in 15-minute steps based on stress. Calibration adjusts both rates."},
   bioage:{t:"Biological Age",s:"Your biological age: nine everyday metrics from your last 6 months, turned into years older or younger than your actual age.",
     f:"WHOOP doesn't publish its exact formula, so this rebuilds it from their white paper and the studies it cites. WHOOP Age averages nine metrics over 6 months: hours of sleep, sleep consistency, time in heart-rate zones 1–3 and 4–5, strength training time, daily steps, VO₂ max, resting heart rate and lean body mass. Each one is compared with a target for your age and sex. The mortality risk that gap carries in large published studies becomes years: about 10 years per unit of log hazard ratio, since mortality roughly doubles every 7 years of age. Those years are added to your actual age. Metrics without enough data are left out rather than guessed. Steps, workouts and VO₂ max come from your full Health export, so redo it every 1–2 weeks. It's an estimate, not a diagnosis."}
 };
@@ -2228,45 +2384,24 @@ var RINGS=[
   {k:"recovery",n:"Recovery",c1:"var(--recovery)",c2:"var(--recovery-lo)",fn:recoveryScore},
   {k:"sleep",n:"Sleep",c1:"var(--sleep)",c2:"var(--sleep-lo)",fn:sleepScore}
 ];
-function coachLine(e){
-  var r=recoveryScore(e),s=sleepScore(e),st=strainScore(e);
-  if(!r&&!s)return "Import your Apple Health export from the menu to get started.";
-  var sw=s?(s.value>=80?"Great sleep quality":s.value>=60?"Decent sleep quality":s.value>=40?"Fair sleep quality":"Poor sleep quality"):null;
-  var rw=r?(r.value>=80?"strong recovery":r.value>=60?"good recovery":r.value>=40?"fair recovery":"low recovery"):null;
-  var lead=sw&&rw?sw+" and "+rw+".":sw?sw+".":rw?rw.charAt(0).toUpperCase()+rw.slice(1)+".":"";
-  var adv,rv=r?r.value:null,sv2=s?s.value:null,tv=st?st.value:null;
-  if(rv!==null&&rv>=67&&sv2!==null&&sv2<50)return "Despite poor sleep quality, your recovery is excellent! Keep up this positive trend by sleeping earlier tonight.";
-  var zz=targetStrain(e);
-  if(zz&&tv!==null&&tv>=zz[0]&&tv<=zz[1])adv="Target Strain level reached! Time to relax and enjoy some well-deserved rest.";
-  else if(rv!==null&&rv<45)adv=(tv!==null&&tv>55)?"You pushed hard on limited reserves — keep today easy and protect tonight's sleep.":"Focus on restful activities and ample sleep tonight.";
-  else if(sv2!==null&&sv2<50)adv="Your REM and deep sleep are what's holding this back. A consistent bedtime moves it more than extra hours.";
-  else if(rv!==null&&rv>=75&&(tv===null||tv<40))adv="You're well recovered and barely loaded — a good day to train hard.";
-  else if(tv!==null&&tv>=80)adv="Big day of load. Eat well and give tonight's sleep a real shot.";
-  else adv="Steady day. Keep the routine that produced it.";
-  return (lead+" "+adv).trim();
-}
-
 function renderHome(){
   var e=viewEntry();
   var vd=viewDateStr();
-  $("hdrDateText").textContent=(vd===today()?"Today, ":"")+
-    pday(vd).toLocaleDateString(undefined,{month:"long",day:"numeric"});
+  // Before today's first sync the newest day is yesterday. Show today as waiting instead of
+  // passing yesterday's numbers off as today's.
+  var newDay=waitingForSync(),yd=e;
+  if(newDay){vd=today();e=null;}
+  $("hdrDateText").textContent=sdate(vd);
+  $("relativeDate").textContent=vd===today()?"Today":vd===addDays(today(),-1)?"Yesterday":pday(vd).toLocaleDateString(undefined,{weekday:"long"});
+  var hr=new Date().getHours(),initial=S.settings.initials;
+  $("greeting").textContent="Good "+(hr<12?"morning":hr<18?"afternoon":"evening")+(initial&&initial!=="ME"?", "+initial.charAt(0):"")+"!";
   var vb=$("viewBanner");vb.innerHTML="";
-  if(S.viewDate&&S.viewDate!==today()){
-    var bn=el("div","viewing");
-    var tx=el("div");tx.innerHTML="Viewing <b>"+pday(S.viewDate).toLocaleDateString(undefined,
-      {weekday:"long",month:"long",day:"numeric"})+"</b>";
-    var back=el("button",null,"Back to today");
-    back.addEventListener("click",function(){S.viewDate=null;renderAll();});
-    bn.appendChild(tx);bn.appendChild(back);vb.appendChild(bn);
-  }
-  if(!S.viewDate&&S.settings.lastSync){
-    var up=el("div");up.style.cssText="font-size:12.5px;color:var(--ink3);margin:-4px 4px 10px";
-    var ago=(Date.now()-S.settings.lastSync)/3600000;
-    up.textContent="Updated from Apple Health "+(ago<20?"at "+new Date(S.settings.lastSync).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}):
-      new Date(S.settings.lastSync).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}))+
-      (ago>=3?" · open Bevel from its Shortcut icon to refresh":"");
-    vb.appendChild(up);
+  if(newDay){
+    var wb=el("div","viewing");
+    var wt=el("div");wt.innerHTML="<b>Waiting for today's data.</b> Open the Shortcut to sync.";
+    var wbtn=el("button",null,yd.date===addDays(today(),-1)?"See yesterday":"See "+sdate(yd.date));
+    wbtn.addEventListener("click",function(){S.viewDate=yd.date;S.calMonth=null;renderAll(true);});
+    wb.appendChild(wt);wb.appendChild(wbtn);vb.appendChild(wb);
   }
   if(needsReimport()){
     var rb2=el("div","viewing");rb2.style.background="rgba(255,149,0,.12)";
@@ -2274,18 +2409,12 @@ function renderHome(){
     var rbtn=el("button",null,"Import");rbtn.addEventListener("click",function(){openImport();});
     rb2.appendChild(rt);rb2.appendChild(rbtn);vb.appendChild(rb2);
   }
-  var eb=energyBank(e);
-  $("statusT1").textContent=eb?statusOf(eb.value):"No data";
-  $("statusT2").textContent=eb?"Energy "+eb.value+"%":"Import to begin";
-  $("statusPill").querySelector(".ic").style.background=eb?energyColor(eb.value):"var(--ink4)";
-
+  var eb=e?energyBank(e):null;
   var row=$("ringRow");row.innerHTML="";
-  // Before today's first sync the newest day is yesterday: its Strain belongs to yesterday,
-  // so a new day starts at 0 instead of carrying yesterday's total over.
-  var newDay=!S.viewDate&&e&&e.date<today();
   RINGS.forEach(function(d){
-    var sc=newDay&&d.k==="strain"?{value:0}:d.fn(e);
+    var sc=newDay?(d.k==="strain"?{value:0}:null):d.fn(e);
     var cell=el("button","rcell");cell.type="button";
+    cell.setAttribute("aria-label",d.n+(newDay?", waiting for sync":sc?", "+sc.value+"%":", no data"));
     var opts={};
     if(d.k==="strain"&&!newDay){var z=targetStrain(e);if(z){opts.hatch=true;opts.zone=z;}}
     opts.stops=RSTOPS[d.k];
@@ -2295,15 +2424,15 @@ function renderHome(){
     row.appendChild(cell);
   });
 
-  $("coachLine").textContent=coachLine(e);
-
+  var timeline=$("homeTimeline");timeline.innerHTML="";if(e)timeline.appendChild(dailyTimeline(e,"home"));
   // stress
-  var ss=stressScore(e);
-  $("stressSub").textContent=ss?("Last updated "+todLabel(Math.min(1439,ss.lastMin))):"Needs heart data";
-  $("stressDot").style.background=ss?(ss.value<25?"var(--ok)":ss.value<50?"var(--warn)":"var(--bad)"):"var(--ink4)";
+  var ss=e?stressScore(e):null;
+  $("stressCard").querySelector(".stress-ttl").textContent=vd===today()?"Today’s stress":"Stress";
+  $("stressSub").textContent=ss?("Last updated "+todLabel(Math.min(1439,ss.lastMin))):newDay?"Waiting for sync":"Needs heart data";
+  $("stressDot").style.background=ss?(ss.value<30?"var(--ok)":ss.value<60?"var(--warn)":"var(--bad)"):"var(--ink4)";
   var s3=$("stress3");s3.innerHTML="";
-  [["Highest",ss?ss.hi:null,"var(--warn)"],["Lowest",ss?ss.lo:null,"var(--recovery)"],
-   ["Average",ss?ss.value:null,"var(--recovery)"]].forEach(function(x){
+  [["Highest",ss?ss.hi:null,ss?stressColor(ss.hi):""],["Lowest",ss?ss.lo:null,ss?stressColor(ss.lo):""],
+   ["Average",ss?ss.value:null,ss?stressColor(ss.value):""]].forEach(function(x){
     var d=el("div");var n=el("div","n",x[1]===null||x[1]===undefined?"—":String(x[1]));
     n.style.color=(x[1]===null||x[1]===undefined)?"var(--ink4)":x[2];
     d.appendChild(n);d.appendChild(el("div","l",x[0]));s3.appendChild(d);
@@ -2319,16 +2448,14 @@ function renderHome(){
 
   renderHM(e);
 }
-function statusOf(v){return v>=75?"Charged":v>=50?"Active":v>=25?"Running low":"Depleted";}
-
-function renderStressGauge(v){
-  var host=$("stressGauge");host.innerHTML="";
+function renderStressGauge(v,host){
+  host=host||$("stressGauge");host.innerHTML="";
   var s=sv("svg",{viewBox:"0 0 120 120"});
   var cx=60,cy=60,r=48;
   for(var i=0;i<=54;i++){
     var frac=i/54, deg=135+frac*270;
     var a=deg*Math.PI/180;
-    var col=frac<0.33?"#8FD84F":frac<0.66?"#F5D34A":"#F0937E";
+    var col=stressColor(frac*100);
     var on=v!==null&&frac<=v/100;
     var x1=cx+Math.cos(a)*(r-7),y1=cy+Math.sin(a)*(r-7);
     var x2=cx+Math.cos(a)*r,y2=cy+Math.sin(a)*r;
@@ -2337,13 +2464,13 @@ function renderStressGauge(v){
   }
   if(v!==null){
     var ad=(135+v/100*270)*Math.PI/180;
-    s.appendChild(sv("circle",{cx:cx+Math.cos(ad)*(r-3.5),cy:cy+Math.sin(ad)*(r-3.5),r:4,fill:"#3FAE6A"}));
+    s.appendChild(sv("circle",{cx:cx+Math.cos(ad)*(r-3.5),cy:cy+Math.sin(ad)*(r-3.5),r:4,fill:stressColor(v)}));
   }
   host.appendChild(s);
   var mid=el("div","sg-mid");
   var n=el("div","n",v===null?"—":String(v));
   var l=el("div","l",v===null?"No data":stressWord(v));
-  l.style.color=v===null?"var(--ink4)":(v<25?"var(--ok)":v<50?"var(--warn)":"var(--bad)");
+  l.style.color=v===null?"var(--ink4)":stressColor(v);
   mid.appendChild(n);mid.appendChild(l);host.appendChild(mid);
 }
 
@@ -2394,16 +2521,21 @@ function renderHM(e){
     {icon:"lungs",label:"RR",field:"respRate",unit:"rpm",good:"low",base:B("respRate",0.3,{mean:15,sd:1.2}),
      fmt:function(v){return Number(v).toFixed(1);},onClick:function(){openTrend("respRate",DETAIL.recovery.trends);}},
     {icon:"heart",label:"RHR",field:"hrSleep",unit:"bpm",good:"low",base:B("hrSleep",2,{mean:65,sd:6}),
-     fmt:function(v){return Number(v).toFixed(1);},onClick:function(){openDetail("recovery");}},
+     fmt:function(v){return Number(v).toFixed(1);},onClick:function(){openTrend("hrSleep",DETAIL.recovery.trends);}},
     {icon:"wave",label:"HRV",field:"hrvSleep",unit:"ms",good:"high",base:B("hrvSleep",3,{mean:40,sd:12}),
-     fmt:function(v){return Number(v).toFixed(1);},onClick:function(){openDetail("recovery");}},
+     fmt:function(v){return Number(v).toFixed(1);},onClick:function(){openTrend("hrvSleep",DETAIL.recovery.trends);}},
+    {icon:"drop",label:"SpO₂",field:"spo2",unit:"%",good:"high",base:B("spo2",1,{mean:98,sd:1}),
+     fmt:function(v){return v.toFixed(1);},onClick:function(){openTrend("spo2",DETAIL.recovery.trends);}},
+    {icon:"temp",label:"Temp",field:"wristTemp",unit:"°C",good:"none",base:B("wristTemp",0.2,{mean:35,sd:1}),
+     fmt:function(v){return v.toFixed(1);},onClick:function(){openTrend("wristTemp",DETAIL.recovery.trends);}},
     {icon:"bed",label:"Sleep",field:"asleepMin",unit:"",good:"high",base:B("asleepMin",30,{mean:450,sd:60}),
-     fmt:function(v){return hm(v);},onClick:function(){openDetail("sleep");}}
+     fmt:function(v){return hm(v);},onClick:function(){openTrend("asleepMin",DETAIL.sleep.trends);}}
   ];
   cfg.forEach(function(c){
     var v=!e?null:c.field==="hrvSleep"?hrvOf(e):has(e[c.field])?Number(e[c.field]):null;
     if(v!==null){v=calApply(c.field,v);c.base={mean:calApply(c.field,c.base.mean),sd:c.base.sd*Math.abs(calSlope(c.field))};}
     c.value=v;c.display=v===null?"":c.fmt(v);
+    if(!e&&waitingForSync())c.onClick=syncHint;
     g.appendChild(hmTile(c));
   });
 }
@@ -2428,12 +2560,18 @@ function sleepBank(e){
 var M={
   strainScore:{n:"Strain Score",i:"gauge",c:"var(--strain)",better:"none",tgood:"high",
     get:function(e){var s=strainScore(e);return s?s.value:null;},fmt:function(v){return Math.round(v);},u:"%"},
+  inBedMin:{n:"Time in Bed",i:"bed",c:"var(--sleep)",better:"none",kind:"dur",get:function(e){return has(e.inBedMin)?e.inBedMin:null;},fmt:hm,u:""},
+  spo2:{n:"Oxygen Saturation",i:"drop",c:"var(--recovery)",better:"none",get:function(e){return has(e.spo2)?Number(e.spo2):null;},fmt:function(v){return v.toFixed(1);},u:"%"},
+  wristTemp:{n:"Wrist Temperature",i:"temp",c:"var(--recovery)",better:"none",get:function(e){return has(e.wristTemp)?Number(e.wristTemp):null;},fmt:function(v){return v.toFixed(1);},u:"°C"},
+  energyLevel:{n:"Energy Bank",i:"bank",c:"var(--battery)",better:"high",get:function(e){var v=e.hs&&energyBank(e);return v?v.value:null;},fmt:Math.round,u:"%"},
+  energyIn:{n:"Total Charged",i:"moon",c:"var(--battery)",better:"high",get:function(e){var v=e.hs&&energyBank(e);return v?v.charged:null;},fmt:Math.round,u:"%"},
+  energyOut:{n:"Total Drained",i:"flame",c:"var(--strain)",better:"none",get:function(e){var v=e.hs&&energyBank(e);return v?v.drained:null;},fmt:Math.round,u:"%"},
   exerciseMin:{n:"Exercise Duration",i:"timer",c:"var(--strain)",better:"high",kind:"dur",
     get:function(e){return has(e.exerciseMin)?e.exerciseMin:null;},fmt:function(v){return hm(v);},u:""},
   hrDay:{n:"Daytime HR",i:"heart",c:"var(--strain)",better:"low",
     get:function(e){return has(e.hrDay)?e.hrDay:null;},fmt:function(v){return Math.round(v);},u:"bpm"},
   totalKJ:{n:"Total Energy",i:"flame",c:"var(--strain)",better:"high",
-    get:function(e){return has(e.totalKJ)?Number(e.totalKJ)/4.184:null;},fmt:function(v){return Math.round(v).toLocaleString();},u:"kcal"},
+    get:function(e){return has(e.totalKJ)?Number(e.totalKJ):null;},fmt:function(v){return Math.round(v).toLocaleString();},u:"kJ"},
   steps:{n:"Step Count",i:"steps",c:"var(--strain)",better:"high",
     get:function(e){return has(e.steps)?e.steps:null;},fmt:function(v){return Math.round(v).toLocaleString();},u:""},
 
@@ -2478,83 +2616,58 @@ var M={
   bodyFat:{n:"Body Fat",i:"drop",c:"var(--strain)",better:"low",
     get:function(e){return has(e.bodyFat)?e.bodyFat:null;},fmt:function(v){return v.toFixed(1);},u:"%"}
 };
-// What each metric means, how this site works it out, and how to move it. Shown under every chart.
+// What each metric means, how this site works it out, and its units. Shown under every chart.
 var DEFS={
   strainScore:{d:"Strain Score is your total cardiovascular load for the day: how high your heart rate climbed and how long it stayed there, from when you woke up until bed.",
-    how:"Every awake minute is weighted by how far your heart rate sat into your heart-rate reserve, the range between your resting heart rate (measured during sleep) and your maximum. Minutes below 30% of your reserve, like sitting or a stroll, add nothing. Above that, the weight rises exponentially with intensity (Banister's TRIMP, the women's constants), so a minute near your maximum counts many times more than a brisk walk. The day's total goes on a logarithmic 0–100% scale, so each extra point takes more work than the last. An hour of walking lands around 30%, an hour's run around 57%, and a marathon day near 95%.",
-    imp:"To build Strain, spend time at a higher heart rate: intervals, runs, rides, hills. Too many high-Strain days without enough Recovery lead to overtraining, so aim for your Target Strain."},
+    how:"Every awake minute is weighted by how far your heart rate sat into your heart-rate reserve, the range between your resting heart rate (measured during sleep) and your maximum. Minutes below 30% of your reserve, like sitting or a stroll, add nothing. Above that, the weight rises exponentially with intensity (Banister's TRIMP, the women's constants), so a minute near your maximum counts many times more than a brisk walk. The day's total goes on a logarithmic 0–100% scale, so each extra point takes more work than the last. An hour of walking lands around 30%, an hour's run around 57%, and a marathon day near 95%."},
   exerciseMin:{d:"Exercise Duration is the total time of the workouts recorded today.",
-    how:"The sum of every workout saved to Apple Health that day, from your watch or other apps.",
-    imp:"Start a workout on your watch for walks, rides and gym sessions so they're counted."},
+    how:"The sum of every workout saved to Apple Health that day, from your watch or other apps."},
   hrDay:{d:"Daytime HR is your average heart rate through the day, leaving out sleep and workouts.",
-    how:"The average of every waking heart-rate reading outside your sleep and recorded workouts.",
-    imp:"It runs higher on days you're on your feet more, but stress, poor sleep, illness, caffeine and dehydration raise it too. Better aerobic fitness brings it down over weeks. It isn't the same as Resting HR, which is measured during sleep."},
+    how:"The average of every waking heart-rate reading outside your sleep and recorded workouts."},
   totalKJ:{d:"Total Energy is everything you burned today: resting (basal) energy, which keeps you alive, plus active energy from moving and exercising.",
-    how:"Resting energy plus active energy from Apple Health, in kilocalories (1 kcal = 4.184 kJ). Until the day is over it's the total so far.",
-    imp:"Active energy is the part you control. More steps, more workouts and more time on your feet all raise it."},
+    how:"Resting energy plus active energy from Apple Health, in kilojoules. Until the day is over it's the total so far."},
   steps:{d:"Step Count is the number of steps you took today, including steps during workouts.",
-    how:"Apple Health's daily step total, with watch and phone combined so steps aren't counted twice.",
-    imp:"Walk more through the day. Take the stairs, walk while you're on calls, park farther away. A 10-minute walk is about 1,000 steps."},
+    how:"Apple Health's daily step total, with watch and phone combined so steps aren't counted twice."},
   recoveryScore:{d:"Recovery Score shows how ready your body is to take on Strain today, judged against your own normal rather than anyone else's.",
-    how:"Last night's HRV (about 40% of the score), resting heart rate (about 30%) and breathing rate (about 10%) are each ranked against your previous 60 nights. HRV higher than your usual raises it; resting HR and breathing rate lower than usual raise it. Your Sleep Score adds about 3 points for every 10 points of sleep. Only HRV readings taken while you were asleep count. Fitted to 99 of your own Bevel scores, usually within 2–3 points.",
-    imp:"Recovery follows what you do the day and night before. Keep sleep and wake times regular, skip alcohol and late heavy meals, stay hydrated, and follow hard days with easy ones. Illness, stress and travel lower it, so a run of low scores is a cue to rest."},
+    how:"Last night's HRV (about 40% of the score), resting heart rate (about 30%) and breathing rate (about 10%) are each ranked against your previous 60 nights. HRV higher than your usual raises it; resting HR and breathing rate lower than usual raise it. Your Sleep Score adds about 3 points for every 10 points of sleep. Only HRV readings taken while you were asleep count. Fitted to 99 of your own Bevel scores, usually within 2–3 points."},
   hrvSleep:{d:"Resting HRV is the variation in time between your heartbeats while you sleep. Higher usually means your nervous system has recovered.",
-    how:"RMSSD from the beat-to-beat readings your Apple Watch takes during your main sleep, averaged. On days refreshed by the Shortcut, it's estimated from Apple's own HRV number until your next full export.",
-    imp:"A consistent sleep schedule, aerobic training, less alcohol, not eating late, and managing stress all raise it over time."},
+    how:"RMSSD from the beat-to-beat readings your Apple Watch takes during your main sleep, averaged. On days refreshed by the Shortcut, it's estimated from Apple's own HRV number until your next full export."},
   hrSleep:{d:"Resting HR is your average heart rate during your main sleep.",
-    how:"The average of all heart-rate readings while you were asleep in your main sleep.",
-    imp:"Aerobic fitness lowers it over weeks. Alcohol, late meals, a warm bedroom, illness and hard late workouts raise it for a night."},
+    how:"The average of all heart-rate readings while you were asleep in your main sleep."},
   respRate:{d:"Respiratory Rate is how many breaths you take per minute while you sleep.",
-    how:"Apple Watch's overnight breathing-rate readings, averaged across your main sleep.",
-    imp:"It's very stable from night to night. A jump of a breath a minute or more can be an early sign of illness or heavy strain."},
+    how:"Apple Watch's overnight breathing-rate readings, averaged across your main sleep."},
   sleepScore:{d:"Sleep Score rates the quality of your main sleep.",
-    how:"Time asleep against your sleep need, the share of deep and REM sleep, and efficiency: how much of the time between falling asleep and waking you were actually asleep.",
-    imp:"Keep a regular schedule, wind down away from screens, keep the room cool and dark, and avoid caffeine after midday."},
+    how:"Time asleep against your sleep need, the share of deep and REM sleep, and efficiency: how much of the time between falling asleep and waking you were actually asleep."},
   asleepMin:{d:"Time Asleep is the total time you slept, naps included.",
-    how:"Apple Watch's core, deep and REM sleep added up across every sleep session of the day.",
-    imp:"Go to bed earlier rather than sleeping in, and keep your timing consistent."},
+    how:"Apple Watch's core, deep and REM sleep added up across every sleep session of the day."},
   remMin:{d:"REM sleep is the dreaming stage. It matters for memory, learning and mood.",
-    how:"The minutes Apple Watch classified as REM.",
-    imp:"Most REM comes late in the night, so a full night matters most. Alcohol suppresses it."},
+    how:"The minutes Apple Watch classified as REM."},
   deepMin:{d:"Deep sleep is the most physically restorative stage of sleep.",
-    how:"The minutes Apple Watch classified as deep sleep.",
-    imp:"Exercise earlier in the day, keep the room cool, keep bedtimes regular, and avoid alcohol and heavy late meals."},
-  hrDip:{d:"Heart Rate Dip is how much lower your heart rate is while you sleep than while you're awake. A bigger dip is healthier.",
-    how:"(Average waking heart rate − average sleeping heart rate) ÷ average waking heart rate, using that day's waking readings without workouts. Early in the morning there's little waking data yet, so it starts near 0% and settles as the day goes on.",
-    imp:"Finish eating 2–3 hours before bed, skip alcohol, and avoid hard workouts late in the evening."},
+    how:"The minutes Apple Watch classified as deep sleep."},
+  hrDip:{d:"Heart Rate Dip is how much lower your heart rate is while you sleep than while you're awake.",
+    how:"(Average waking heart rate − average sleeping heart rate) ÷ average waking heart rate, using that day's waking readings without workouts. Early in the morning there's little waking data yet, so it starts near 0% and settles as the day goes on."},
   sleepBank:{d:"Sleep Bank tracks your recent sleep against your sleep goal, as a surplus or a debt.",
-    how:"Your last 7 nights (naps included) against your sleep goal, with recent nights counting most.",
-    imp:"Pay debt back with slightly earlier bedtimes over several nights rather than one long lie-in."},
+    how:"Your last 7 nights (naps included) against your sleep goal, with recent nights counting most."},
   sleepTime:{d:"Sleep Time is when you fell asleep for your main sleep.",
-    how:"The start of your main sleep session.",
-    imp:"Keep it within about 30 minutes from night to night."},
+    how:"The start of your main sleep session."},
   wakeTime:{d:"Wake Time is when you woke from your main sleep.",
-    how:"The end of your main sleep session.",
-    imp:"A fixed wake time, weekends included, anchors your body clock more than anything else."},
+    how:"The end of your main sleep session."},
   stressScore:{d:"Stress Score is how much load your nervous system was under, from last night's sleep until tonight's.",
-    how:"Every 5 minutes, your heart rate is compared with your resting baseline. The score is the average across the whole window, sleep included.",
-    imp:"Slow breathing, walks, time outside and enough sleep all bring it down."},
+    how:"Every 5 minutes, your heart rate is compared with your resting baseline. The score is the average across the whole window, sleep included."},
   nonActStress:{d:"Non-Activity Stress is your stress while you were awake and not working out.",
-    how:"The 5-minute stress readings while awake and outside workouts, averaged.",
-    imp:"If it's high on a calm day, look at sleep, caffeine, hydration and illness."},
+    how:"The 5-minute stress readings while awake and outside workouts, averaged."},
   sleepStress:{d:"Sleep Stress is your stress while asleep. Lower means your body could switch off and recover.",
-    how:"The 5-minute stress readings during sleep, averaged.",
-    imp:"Avoid alcohol, late meals and hard training close to bedtime."},
+    how:"The 5-minute stress readings during sleep, averaged."},
   hrvBase:{d:"HRV Baselines is your typical resting HRV lately: the average over the previous 30 days. It moves slowly, so it shows where your recovery is heading rather than how one night went.",
-    how:"The average of your nightly HRV (RMSSD while asleep) over the 30 days before each date.",
-    imp:"Regular sleep and wake times, aerobic training, less alcohol, not eating late, and managing stress raise it over weeks."},
+    how:"The average of your nightly HRV (RMSSD while asleep) over the 30 days before each date."},
   rhrBase:{d:"RHR Baselines is your typical resting heart rate lately: the average over the previous 30 days. Lower generally means a fitter, better-rested heart.",
-    how:"The average of your sleeping heart rate over the 30 days before each date, compared with Bevel's ranges for women your age.",
-    imp:"Steady aerobic exercise brings it down over weeks: brisk walks, cycling, swimming. Good sleep, hydration and less alcohol help too."},
+    how:"The average of your sleeping heart rate over the 30 days before each date, compared with Bevel's ranges for women your age."},
   sleepBase:{d:"Sleep Baselines is how much you've been sleeping lately: your average time asleep over the previous 30 days.",
-    how:"The average of your total time asleep, naps included, over the 30 days before each date.",
-    imp:"Earlier, regular bedtimes raise it more reliably than long lie-ins."},
+    how:"The average of your total time asleep, naps included, over the 30 days before each date."},
   weight:{d:"Your body weight from Apple Health or your own logs.",how:"The latest reading of each day."},
   vo2max:{d:"VO₂ Max estimates your cardiorespiratory fitness: the most oxygen your body can use during hard exercise.",
-    how:"Apple Watch's estimates from outdoor walks, runs and hikes.",
-    imp:"Intervals and longer aerobic sessions raise it. Record outdoor walks or runs so it keeps updating."},
-  bodyFat:{d:"Your body fat percentage.",how:"The readings you log with the + button.",
-    imp:"Strength training and enough protein keep lean mass while you lose fat."}
+    how:"Apple Watch's estimates from outdoor walks, runs and hikes."},
+  bodyFat:{d:"Your body fat percentage.",how:"The readings you log with the + button."}
 };
 /* ---- Biology: Bevel's "Baselines" are the average of the 30 days before each date
    (matches your Bevel RHR and HRV Baselines to 0.1 on Aug 30, Sep 29 and Oct 29) ---- */
@@ -2659,78 +2772,125 @@ function trendRow(key,group){
 }
 
 /* ======================= DETAIL PAGES ======================= */
+// Shared timeline for Home and the three daily scores.
+function dayEvents(e,k){
+  var a=[];
+  if(e&&k!=="strain")(e.sessions||[]).forEach(function(s){
+    var v=sessionScore(s);
+    a.push({slot:s.ew||0,name:s.primary?"Primary sleep":"Nap",icon:"moonstar",key:"asleepMin",s:s,
+      time:has(s.ew)?minLabel(s.ew):"",note:(v?v.value+"%  ·  ":"")+hm(s.asleep)});
+  });
+  if(e&&(k==="home"||k==="strain"))(e.workouts||[]).forEach(function(w){
+    a.push({slot:w.sw||0,name:prettyWorkout(w.type),icon:"flame",key:"exerciseMin",time:has(w.sw)?minLabel(w.sw):"",note:hm(w.dur||0)+(w.avgHR?"  ·  "+w.avgHR+" bpm":"")});
+  });
+  return a.sort(function(a,b){return b.slot-a.slot;});
+}
+function eventRow(q){
+  var b=el("button","evt"),ic=el("span","ic"),t=el("div");
+  ic.innerHTML=ICO[q.icon];b.appendChild(ic);
+  t.appendChild(el("small",null,q.time));t.appendChild(document.createTextNode(q.name));t.appendChild(el("small",null,q.note));
+  b.appendChild(t);b.appendChild(el("span",null,"→"));
+  b.addEventListener("click",function(){
+    if(!q.s){
+      openSheet(function(h){
+        sheetTitle(h,q.name,q.time+"  ·  "+q.note);
+        ["exerciseMin","hrDay","strainScore"].forEach(function(key){
+          var r=el("button","showAll",M[key].n+" trend  →");r.style.marginBottom="10px";
+          r.addEventListener("click",function(){closeSheet();openTrend(key,DETAIL.strain.trends);});h.appendChild(r);
+        });closeBtn(h);
+      });return;
+    }
+    var s=q.s;
+    openSheet(function(h){
+      sheetTitle(h,q.name,(has(s.sw)&&has(s.ew)?minLabel(s.sw)+" – "+minLabel(s.ew)+"  ·  ":"")+hm(s.asleep));
+      ["asleepMin","remMin","deepMin","sleepScore"].forEach(function(key,i){
+        var v=[s.asleep,s.rem,s.deep,null][i];
+        if((i===1||i===2)&&!(s.core||s.rem||s.deep))return;
+        var r=el("button","showAll",M[key].n+(v!=null?"  ·  "+hm(v):"")+"  →");
+        r.style.marginBottom="10px";r.addEventListener("click",function(){closeSheet();openTrend(key,DETAIL.sleep.trends);});h.appendChild(r);
+      });closeBtn(h);
+    });
+  });
+  return b;
+}
+function dailyTimeline(e,k){
+  var box=el("div"),items=dayEvents(e,k),card=el("div","card events");
+  box.appendChild(el("div","sec",(k==="home"?"":DETAIL[k].title+" ")+"Timeline"));
+  box.appendChild(el("div","eventCount",items.length+" event"+(items.length===1?"":"s")));
+  if(items.length)card.appendChild(eventRow(items[0]));else card.appendChild(el("div","empty","No events"));
+  var btn=el("button","showAll","View timeline");
+  btn.addEventListener("click",function(){
+    openSheet(function(h){
+      sheetTitle(h,"Timeline",dlong(viewDateStr()));
+      if(!items.length)h.appendChild(el("div","empty","No events recorded for this day."));
+      items.forEach(function(q){h.appendChild(eventRow(q));});
+      if(e&&e.sleepStart&&k!=="strain")h.appendChild(sleepClockCard(e));
+      closeBtn(h);
+    });
+  });
+  card.appendChild(btn);box.appendChild(card);return box;
+}
+function powerHero(sc){
+  var a=el("div","cellPower"),bar=el("i"),v=sc?sc.value:0;
+  a.style.setProperty("--level",energyColor(v));bar.style.width=v+"%";a.appendChild(bar);a.appendChild(el("b",null,sc?v+"%":"—"));return a;
+}
+function scene(k){
+  var bg=$("scenery");bg.innerHTML="";
+  if(k==="energy")return;
+  var landscape=sv("svg",{viewBox:"0 0 400 420",preserveAspectRatio:"none",class:"sky"});
+  var shapes=k==="sleep"?["M0 176L43 155 85 181 109 192 123 238 214 250 246 199 300 152 345 160 400 136","M0 110L35 132 51 210 94 230 149 295 210 297 291 255 329 210 381 204 400 196"]:
+    k==="stress"?["M0 265L206 267 263 256 321 217 385 154 400 145","M0 310L253 299 315 267 340 170 391 149 400 150"]:
+    k==="recovery"?["M0 199Q80 238 149 201T400 205","M0 225Q105 203 167 265T400 207"]:
+    ["M0 220L45 213 74 224 104 201 165 216 200 190 256 212 306 199 385 224 400 215","M0 250L52 247 155 267 262 233 328 251 400 218"];
+  shapes.forEach(function(d,i){landscape.appendChild(sv("path",{d:d+"V420H0Z",fill:i?"#101326":"#20233d",opacity:i ? 0.86 : 0.72}));});
+  bg.appendChild(landscape);
+}
+function metricPicker(){
+  openSheet(function(h){
+    sheetTitle(h,"Browse metrics","Select a measurement to see its history.");
+    var f=el("input"),list=el("div");f.type="search";f.placeholder="Search scores and metrics";f.setAttribute("aria-label","Search metrics");
+    f.style.cssText="font-size:16px;padding:13px;border-radius:15px;border:none;width:100%;background:var(--card);color:var(--ink);margin-bottom:12px";
+    h.appendChild(f);h.appendChild(list);
+    function fill(){
+      list.innerHTML="";var n=0;
+      ["strain","recovery","sleep","stress","energy"].forEach(function(k){
+        var keys=DETAIL[k].trends;
+        keys.forEach(function(t){
+          if((M[t].n+" "+k+" "+t).toLowerCase().indexOf(f.value.toLowerCase().trim())<0)return;
+          n++;var b=el("button","showAll",M[t].n+"  →");b.style.marginBottom="6px";
+          b.addEventListener("click",function(){closeSheet();openTrend(t,keys);});list.appendChild(b);
+        });
+      });
+      if(!n)list.appendChild(el("div","empty","No matching metrics"));
+    }
+    f.addEventListener("input",fill);fill();closeBtn(h);
+  });
+}
+$("askLocal").addEventListener("click",metricPicker);
+$("detailInfo").addEventListener("click",function(){explainSheet($("detailPage").dataset.metric);});
+$("detailPage").addEventListener("scroll",function(){this.classList.toggle("scrolled",this.scrollTop>58);},{passive:true});
+function navMode(expand){$("dock").classList.toggle("expanded",expand);}
+document.addEventListener("pointerdown",function(ev){if(!ev.target.closest("#dock"))navMode(false);});
+
+function selectTab(tab){
+  navMode(false);closeDetail();
+  if(tab==="fitness"){if(waitingForSync()){syncHint();return;}openDetail("strain");}
+  else go(tab);
+}
+
+$("categories").addEventListener("click",metricPicker);
 var DETAIL={
   strain:{title:"Strain",c1:"var(--strain)",c2:"var(--strain-lo)",label:"Strain",
     trends:["strainScore","exerciseMin","hrDay","totalKJ","steps"]},
   recovery:{title:"Recovery",c1:"var(--recovery)",c2:"var(--recovery-lo)",label:"Recovered",
-    trends:["recoveryScore","hrvSleep","hrSleep","respRate"]},
+    trends:["recoveryScore","hrvSleep","hrSleep","respRate","spo2","wristTemp"]},
   sleep:{title:"Sleep",c1:"var(--sleep)",c2:"var(--sleep-lo)",label:"Quality",
     trends:["sleepScore","asleepMin","remMin","deepMin","hrDip","sleepBank","sleepTime","wakeTime"]},
   stress:{title:"Stress",c1:"var(--recovery)",c2:"var(--recovery-lo)",label:"Stress",
     trends:["stressScore","nonActStress","sleepStress"]},
   energy:{title:"Energy Bank",c1:"var(--battery)",c2:"var(--battery-lo)",label:"Charged",
-    trends:["recoveryScore","sleepScore","strainScore"]}
+    trends:["energyLevel","energyIn","energyOut"]}
 };
-function detailCoaching(k,e){
-  var r=recoveryScore(e),s=sleepScore(e),st=strainScore(e),ss=stressScore(e),eb=energyBank(e);
-  if(k==="sleep"){
-    if(!s)return "No sleep recorded for this day.";
-    var bits=[];
-    if(s.value<50)bits.push("You had poor sleep last night.");
-    else if(s.value<70)bits.push("Your sleep was fair last night.");
-    else bits.push("You slept well last night.");
-    var rem=Number(e.remMin)||0,deep=Number(e.deepMin)||0;
-    var remB=recentAvg("remMin",28),deepB=recentAvg("deepMin",28);
-    if(remB&&rem<remB*0.85)bits.push("Your REM sleep is lacking.");
-    else if(deepB&&deep<deepB*0.85)bits.push("Your deep sleep is lacking.");
-    if(e.sessions&&e.sessions.length>1)bits.push("Your night was split into "+e.sessions.length+" sessions, which costs you quality.");
-    bits.push("Try to stick to a consistent sleep schedule and wind down properly.");
-    return bits.join(" ");
-  }
-  if(k==="recovery"){
-    if(!r)return "Not enough heart data for this day.";
-    var w=r.value>=75?"strong":r.value>=55?"good":r.value>=40?"fair":"low";
-    var hrB=baseAvg("hrSleep",e.date,60),out="Recovery is "+w+" today.";
-    if(has(e.hrSleep)&&hrB){
-      var d=e.hrSleep-hrB;
-      out+=" Your Resting HR ("+Number(e.hrSleep).toFixed(1)+" bpm) is "+
-        (Math.abs(d)<hrB*0.03?"near":d<0?"below":"above")+" its average of "+hrB.toFixed(1)+" bpm.";
-    }
-    var hrvB=baseAvg("hrvSleep",e.date,60);
-    var hv=hrvOf(e);
-    if(hv!==null&&hrvB&&hv<hrvB*0.9)out+=" HRV ("+hv.toFixed(1)+" ms) is under your 60-day normal of "+hrvB.toFixed(1)+" ms, which is what's holding this back.";
-    else if(hv!==null&&hrvB&&hv>hrvB*1.1)out+=" HRV ("+hv.toFixed(1)+" ms) is above your 60-day normal of "+hrvB.toFixed(1)+" ms.";
-    if(r.estimated)out+=" Today's HRV comes from the Shortcut, so this is a close estimate until your next full export.";
-    return out;
-  }
-  if(k==="strain"){
-    var z=targetStrain(e);
-    if(!st)return "No activity recorded for this day.";
-    if(z&&st.value>z[1])return "You've gone past your Target Strain. Eat well, hydrate and give tonight's sleep a real shot.";
-    if(z&&st.value>=z[0])return "Target Strain level reached! Time to relax and enjoy some well-deserved rest.";
-    var cap=r?(r.value>=70?"hard training":r.value>=45?"moderate training":"light activity only"):"moderate training";
-    return "Your body is capable of "+cap+" today."+(z?" Try to aim for "+z[0]+"% – "+z[1]+"% Strain.":"");
-  }
-  if(k==="stress"){
-    if(!ss)return "Not enough heart data to estimate stress.";
-    var hist=[];
-    for(var q=1;q<=30;q++){var px=entryFor(addDays(e.date,-q)),pv=px?stressScore(px):null;if(pv)hist.push(pv.value);}
-    var avg=hist.length>=5?mean(hist):null;
-    if(avg!==null&&ss.value<avg-3)return "Your Stress level is lower than usual. Keep up the great work! Low stress is vital for good Recovery and health functions.";
-    if(avg!==null&&ss.value>avg+3)return "Your Stress level is higher than usual. Build in some downtime — a walk, slow breathing or an early night all help.";
-    return ss.value<SW.low?"Your Stress level is low today. Low stress is vital for good Recovery and health functions."
-      :ss.value<SW.high?"Your Stress level is in its usual range today."
-      :"Your Stress level is elevated. Prioritise rest and easy activity today.";
-  }
-  if(k==="energy"){
-    if(!eb)return "Not enough data to fill your battery.";
-    var lvl=eb.value>=50?"You have energy to spare.":eb.value>=20?"You're running low — pace the rest of the day.":"You're close to empty — rest is the priority.";
-    return "Your Energy Bank started at "+Math.round(eb.track.start)+"%, charged "+eb.charged+"% from sleep and drained "+eb.drained+"% "+
-      (e.date===today()?"so far today":"over the day")+". "+lvl;
-  }
-  return "";
-}
-
 function bigRing(val,c1,c2,label,zone,stops){
   var box=el("div","bigring");
   var s=sv("svg",{viewBox:"0 0 200 200"});
@@ -2778,8 +2938,20 @@ function bigRing(val,c1,c2,label,zone,stops){
   return box;
 }
 
-function openDetail(k){
-  var cfg=DETAIL[k];if(!cfg)return;
+function waitingForSync(){
+  var e=!S.viewDate&&last();
+  return !!e&&e.date<today();
+}
+function syncHint(){
+  toast("Waiting for today’s sync. Choose a past day to see its scores.");
+}
+function openDetail(k,keepPosition){
+  if(!DETAIL[k])return;
+  if(waitingForSync()){syncHint();return;}
+  var page=$("detailPage"),position=keepPosition?page.scrollTop:0;
+  page.classList.toggle("scrolled",position>58);
+  page.dataset.metric=k;scene(k);navMode(false);
+  var cfg=DETAIL[k];
   var e=viewEntry();
   $("detailTitle").textContent=cfg.title;
   var b=$("detailBody");b.innerHTML="";
@@ -2787,13 +2959,21 @@ function openDetail(k){
   var hero=el("div","phero");
   hero.appendChild(Object.assign(el("h1"),{textContent:cfg.title}));
   var vds=viewDateStr();
-  hero.appendChild(el("div","sub",(vds===today()?"Today, ":"")+
-    pday(vds).toLocaleDateString(undefined,{month:"long",day:"numeric"})));
+  var dateButton=el("button","sub",dlong(vds)+"  ﹀");
+  dateButton.addEventListener("click",openCalendar);hero.appendChild(dateButton);
   var sc=k==="strain"?strainScore(e):k==="recovery"?recoveryScore(e):k==="sleep"?sleepScore(e)
     :k==="stress"?stressScore(e):energyBank(e);
   var zone=k==="strain"?targetStrain(e):null;
   var c1=cfg.c1,c2=cfg.c2;if(k==="energy"&&sc){c1=energyColor(sc.value);c2=c1;}
-  hero.appendChild(bigRing(sc?sc.value:null,c1,c2,cfg.label,zone,RSTOPS[k]));
+  if(k==="energy"){
+    hero.appendChild(powerHero(sc));
+    if(sc&&sc.track.charges.length){
+      var latest=sc.track.charges[sc.track.charges.length-1].s;
+      if(has(latest.ew))hero.appendChild(el("div","target","Last sleep ended at "+minLabel(latest.ew)));
+    }
+  }else if(k==="stress"){
+    var gauge=el("div","stress-gauge dial");renderStressGauge(sc?sc.value:null,gauge);hero.appendChild(gauge);
+  }else hero.appendChild(bigRing(sc?sc.value:null,c1,c2,cfg.label,zone,RSTOPS[k]));
   if(zone)hero.appendChild(el("div","target","Target Strain: "+zone[0]+" - "+zone[1]+"%"));
   b.appendChild(hero);
 
@@ -2804,15 +2984,18 @@ function openDetail(k){
   if(k==="recovery"&&e)duo=[["wave","Resting HRV",cv2("hrvSleep")!==null?cv2("hrvSleep").toFixed(1):"—","ms"],
                             ["heart","Resting HR",cv2("hrSleep")!==null?cv2("hrSleep").toFixed(1):"—","bpm"]];
   if(k==="strain"&&e)duo=[["timer","Duration",hm((e.workouts||[]).reduce(function(t,w){return t+(w.dur||0);},0))||"0m"],
-                          ["flame","Total Energy",cv2("totalKJ")!==null?Math.round(cv2("totalKJ")).toLocaleString():"—","kcal"]];
+                          ["flame","Total Energy",cv2("totalKJ")!==null?Math.round(cv2("totalKJ")).toLocaleString():"—","kJ"]];
   if(k==="stress"&&e)duo=[["wave","Overnight HRV",cv2("hrvSleep")!==null?Math.round(cv2("hrvSleep")):"—","ms"],
                           ["heart","Daytime HR",cv2("hrDay")!==null?Math.round(cv2("hrDay")):"—","bpm"]];
   if(k==="energy"&&e){var eb=energyBank(e);
     if(eb)duo=[["flame","Total Charged","+"+eb.charged,"%"],["flame","Total Drained","−"+eb.drained,"%"]];}
   if(duo){
-    var d=el("div","duo");
-    duo.forEach(function(x){
-      var c=el("div","b");
+    var d=el("div",k==="energy"?"duo changes":"duo");
+    var links={sleep:["inBedMin","asleepMin"],recovery:["hrvSleep","hrSleep"],strain:["exerciseMin","totalKJ"],stress:["hrvSleep","hrDay"],energy:["energyIn","energyOut"]};
+    duo.forEach(function(x,i){
+      var c=el("button","b"),key=links[k][i];
+      c.addEventListener("click",function(){var group=DETAIL[k].trends;
+        openTrend(key,group.indexOf(key)>=0?group:[key].concat(group));});
       var kk=el("div","k");kk.innerHTML=ICO[x[0]];kk.appendChild(el("span",null,x[1]));
       var vv=el("div","v");vv.appendChild(document.createTextNode(String(x[2])));
       if(x[3]){var u=el("span","u",x[3]);vv.appendChild(u);}
@@ -2821,47 +3004,10 @@ function openDetail(k){
     b.appendChild(d);
   }
 
-  // coaching
-  var cc=el("div","card");
-  cc.appendChild(el("div","eyebrow","Coaching"));
-  var pp2=el("p","coach-b",detailCoaching(k,e));pp2.style.fontSize="15.5px";
-  cc.appendChild(pp2);
-  b.appendChild(cc);
-
-  if(k==="sleep"&&e&&e.sleepStart)b.appendChild(sleepClockCard(e));
-  if(k==="energy")b.appendChild(energyUsageCard(e));
-
-  // timeline
-  if(k==="sleep"||k==="recovery"||k==="strain"){
-    b.appendChild(Object.assign(el("div","sec"),{textContent:"Timeline"}));
-    if(k==="strain"){
-      b.appendChild(workoutsBlock(e));
-    }else{
-      var host=el("div");
-      if(e&&e.sessions&&e.sessions.length){
-        e.sessions.slice().sort(function(x,y){return y.s-x.s;}).forEach(function(s2){
-          var row=el("div","tl");
-          var ic=el("div","ic");ic.innerHTML=s2.primary?ICO.moonstar:ICO.moon;
-          if(s2.primary){var sl=sleepScore(e);
-            if(sl){var bd=el("div","badge",String(sl.value));ic.appendChild(bd);}}
-          var bb=el("div","b");
-          bb.appendChild(el("div","n",s2.primary?"Primary sleep":"Nap"));
-          bb.appendChild(el("div","d",(s2.sd?pday(s2.sd).toLocaleDateString(undefined,{month:"numeric",day:"numeric",year:"2-digit"}):"")+
-            " at "+(has(s2.sw)?todLabel(s2.sw):clockOf(s2.s))+" · "+hm(s2.asleep)));
-          row.appendChild(ic);row.appendChild(bb);
-          var ar2=sv("svg",{viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":"2.4",
-            "stroke-linecap":"round","stroke-linejoin":"round",class:"arrow"});
-          ar2.appendChild(sv("path",{d:"M9 6l6 6-6 6"}));row.appendChild(ar2);
-          host.appendChild(row);
-        });
-      }else{
-        var c2=el("div","card");c2.appendChild(el("div","empty","No sleep sessions recorded."));host.appendChild(c2);
-      }
-      b.appendChild(host);
-    }
-  }
+  if(k==="sleep"||k==="strain"||k==="recovery")b.appendChild(dailyTimeline(e,k));
+  if(k==="strain"){b.appendChild(el("div","sec","Heart Rate Zones"));b.appendChild(zonesBlock(e));}
   if(k==="stress")b.appendChild(stressBandsCard(e));
-  if(k==="energy")b.appendChild(energyChartCard(e));
+  if(k==="energy"){b.appendChild(energyChartCard(e));b.appendChild(energyUsageCard(e));}
 
   b.appendChild(Object.assign(el("div","sec"),{textContent:"Trends"}));
   cfg.trends.forEach(function(t){b.appendChild(trendRow(t,cfg.trends));});
@@ -2869,44 +3015,27 @@ function openDetail(k){
   var why=el("button","btn sec wide");why.textContent="How "+cfg.title+" is worked out";
   why.style.margin="16px 0 26px";
   why.addEventListener("click",function(){explainSheet(k==="energy"?"energy":k);});
+  b.appendChild(why);
   var CALK={recovery:"recoveryScore",sleep:"sleepScore",strain:"strainScore",energy:"energy"};
   if(CALK[k]){
     var cb=el("button","btn sec wide","Bevel shows a different number?");cb.style.margin="-16px 0 26px";
     cb.addEventListener("click",function(){openCalibrate(viewDateStr(),CALK[k]);});
-    setTimeout(function(){if(why.parentNode)why.parentNode.insertBefore(cb,why.nextSibling);},0);
+    b.appendChild(cb);
   }
-  b.appendChild(why);
-
-  $("detailPage").classList.add("on");
-  $("detailPage").scrollTop=0;
+  page.classList.add("on");
+  page.scrollTop=position;
+  lockBackground();
 }
-$("detailBack").addEventListener("click",function(){$("detailPage").classList.remove("on");});
+function closeDetail(){
+  $("detailPage").classList.remove("on");
+  lockBackground();
+}
+$("detailBack").addEventListener("click",closeDetail);
 
 function prettyWorkout(t){
   var map={TraditionalStrengthTraining:"Strength Training",FunctionalStrengthTraining:"Functional Strength",
     HighIntensityIntervalTraining:"HIIT",MixedCardio:"Mixed Cardio",CardioDance:"Dance",StairClimbing:"Stair Climbing"};
   return map[t]||String(t||"Workout").replace(/([a-z])([A-Z])/g,"$1 $2");
-}
-function workoutsBlock(e){
-  var c=el("div","card");c.style.padding="4px 15px";
-  var ws=e&&e.workouts?e.workouts.slice().sort(function(a,b){return (b.sw||0)-(a.sw||0);}):[];
-  if(!ws.length){
-    var em=el("div","empty","No activities\nThere were no workouts recorded this day."+
-      (e&&e.zoneMin&&strainScore(e)&&strainScore(e).value>=10?" Your Strain comes from heart rate through the day.":""));
-    em.style.whiteSpace="pre-line";c.appendChild(em);return c;
-  }
-  ws.forEach(function(w){
-    var r=el("div","lrow");
-    var ic=el("div");ic.style.cssText="width:44px;height:44px;border-radius:13px;background:var(--card2);display:grid;place-items:center";
-    ic.innerHTML=ICO.flame;ic.firstChild.style.width="22px";ic.firstChild.style.height="22px";ic.firstChild.style.color="var(--strain)";
-    var bd=el("div","b");
-    bd.appendChild(el("div","t",prettyWorkout(w.type)));
-    bd.appendChild(el("div","s",(has(w.sw)?todLabel(w.sw):"")+" · "+hm(w.dur||0)+(w.src?" · "+w.src:"")));
-    var v=el("div");v.style.cssText="font-size:15px;font-weight:650;color:var(--strain);text-align:right";
-    v.textContent=w.avgHR?w.avgHR+" bpm avg":"";
-    r.appendChild(ic);r.appendChild(bd);r.appendChild(v);c.appendChild(r);
-  });
-  return c;
 }
 var ZCOL=["#B9BAC2","#6686F3","#7BC390","#F2A842","#EB4B46","#C93A7A"];
 function zonesBlock(e){
@@ -2932,7 +3061,7 @@ function zonesBlock(e){
 }
 // Stress through the night and day, drawn like Bevel: a line coloured by level, the sleep
 // part shaded with the moon above it, 0–100 on the right.
-var STRESS_STOPS=[[0,"#33B88A"],[22,"#7CC95A"],[40,"#D9CB3A"],[60,"#F2A23C"],[80,"#EF6B4A"],[100,"#E5484D"]];
+var STRESS_STOPS=[[0,"#60C2B3"],[12,"#60C2B3"],[28,"#A5E23B"],[45,"#FFDB12"],[65,"#FF962E"],[100,"#EF2433"]];
 function stressColor(v){
   for(var i=1;i<STRESS_STOPS.length;i++)if(v<=STRESS_STOPS[i][0]){
     var a=STRESS_STOPS[i-1],b=STRESS_STOPS[i],f=(v-a[0])/(b[0]-a[0]);
@@ -2975,7 +3104,10 @@ function stressLine(w){
   s.appendChild(sv("path",{d:d,fill:"none",stroke:"url(#"+gid+")","stroke-width":2.2,"stroke-linejoin":"round","stroke-linecap":"round"}));
   var lp=w.pts[w.pts.length-1];
   s.appendChild(sv("circle",{cx:X(lp.k+0.5),cy:Y(lp.v),r:5.5,fill:stressColor(lp.v),stroke:"var(--card)","stroke-width":2.5}));
-  return s;
+  var readings={};w.pts.forEach(function(p){readings[p.k]=p.v;});
+  return dayCursor(s,W,pl,pl+iw,pt,Y(0),span,function(i){
+    var k=w.k0+i,v=readings[k];return {x:X(k+.5),time:minLabel(k*5),label:has(v)?"Stress  "+Math.round(v):"No data",points:[has(v)?{y:Y(v),c:stressColor(v)}:null]};
+  });
 }
 function hms(min){var t=Math.round(min*60),h=Math.floor(t/3600),m=Math.floor(t%3600/60),sec=t%60;
   return h+":"+pad2(m)+":"+pad2(sec);}
@@ -2986,42 +3118,112 @@ function stressBandsCard(e){
   hd.appendChild(el("div","eyebrow",vds===today()?"TODAY'S STRESS":"DAY'S STRESS"));
   host.appendChild(hd);
   if(!ss){var c=el("div","card");c.appendChild(el("div","empty","Not enough heart data."));host.appendChild(c);return host;}
-  var cc=el("div","card");cc.style.padding="12px 10px 8px";cc.appendChild(stressLine(ss.w));host.appendChild(cc);
+  host.appendChild(stressLine(ss.w));
   var tot=ss.w.n*5;
   var du=el("div","sdur");du.appendChild(el("span",null,"Duration: "));du.appendChild(el("b",null,hms(tot)));host.appendChild(du);
   [["High",2,"#EF7A6A","#FBE3DF"],["Med",1,"#F5D34A","#FCF5D6"],["Low",0,"#6CC3B5","#E4F4F1"]].forEach(function(x){
     var cnt=ss.w.bands[x[1]],pc=Math.round(cnt/ss.w.n*100);
     var r=el("div","card sband");
     r.appendChild(el("div","n",x[0]));
-    var bar=el("div","bar");bar.style.background=x[3];var f=el("i");f.style.width=pc+"%";f.style.background=x[2];bar.appendChild(f);
+    var bar=el("div","bar");bar.style.background=x[2]+"22";var f=el("i");f.style.width=pc+"%";f.style.background=x[2];bar.appendChild(f);
     r.appendChild(bar);
     var p=el("div","p");p.appendChild(el("b",null,pc+"%"));p.appendChild(el("span",null,hms(cnt*5)));r.appendChild(p);
     host.appendChild(r);
   });
   return host;
 }
+// One cursor for both panels. Keep the actual sampling intervals and gaps.
+function dayCursor(svg,width,left,right,top,bottom,count,describe){
+  var host=el("div","dayPlot"),tip=el("div","readout"),guide=sv("line",{y1:top,y2:bottom,stroke:"var(--ink3)","stroke-dasharray":"2 3"}),
+      dot=sv("circle",{r:4}),other=sv("circle",{r:4}),active=-1,timer=null;
+  host.appendChild(svg);host.appendChild(tip);
+  [guide,dot,other].forEach(function(x){svg.appendChild(x);});
+  host.tabIndex=0;host.setAttribute("role","slider");host.setAttribute("aria-label","Time of day");
+  host.setAttribute("aria-valuemin","0");host.setAttribute("aria-valuemax",count-1);
+  function hide(){active=-1;tip.style.display="none";guide.style.display=dot.style.display=other.style.display="none";}
+  function show(i){
+    clearTimeout(timer);i=clamp(i,0,count-1);if(i===active)return;active=i;
+    var m=describe(i),x=m.x;
+    guide.style.display="";guide.setAttribute("x1",x);guide.setAttribute("x2",x);
+    [dot,other].forEach(function(d,j){var p=m.points[j];d.style.display=p?"":"none";
+      if(p){d.setAttribute("cx",x);d.setAttribute("cy",p.y);d.setAttribute("fill",p.c);}});
+    tip.style.display="block";tip.textContent=m.label;tip.appendChild(el("small",null,m.time));
+    tip.style.left=clamp(x/width*host.clientWidth-tip.offsetWidth/2,0,Math.max(0,host.clientWidth-tip.offsetWidth))+"px";
+    host.setAttribute("aria-valuenow",i);host.setAttribute("aria-valuetext",m.time+", "+m.label);
+  }
+  function pick(e){
+    var box=svg.getBoundingClientRect();if(!box.width)return;
+    show(Math.floor(((e.clientX-box.left)*width/box.width-left)/(right-left)*count));
+  }
+  hide();host.setAttribute("aria-valuenow","0");
+  svg.addEventListener("pointerdown",function(e){if(svg.setPointerCapture)svg.setPointerCapture(e.pointerId);pick(e);});
+  svg.addEventListener("pointermove",function(e){if(e.pointerType==="mouse"||e.buttons||e.pressure>0)pick(e);});
+  svg.addEventListener("pointerup",function(){timer=setTimeout(hide,1800);});
+  svg.addEventListener("pointercancel",hide);
+  svg.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"&&!e.buttons)hide();});
+  host.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();show(active+(e.key==="ArrowRight"?1:-1));}
+  });
+  host.addEventListener("blur",hide);
+  return host;
+}
 function energyChartCard(e){
-  var host=el("div");
-  var eb=energyBank(e);
-  host.appendChild(Object.assign(el("div","sec"),{textContent:"Energy through the day"}));
-  var c=el("div","card");host.appendChild(c);
-  if(!eb){c.appendChild(el("div","empty","Not enough data."));return host;}
-  var W=320,H=110,s=sv("svg",{viewBox:"0 0 "+W+" "+H,class:"schart"}),bw=W/96,ih=H-16;
-  [0,50,100].forEach(function(p){var y=4+(ih-4)*(1-p/100);
-    s.appendChild(sv("line",{x1:0,x2:W,y1:y,y2:y,stroke:"var(--hair)","stroke-width":1}));});
-  [0,6,12,18,24].forEach(function(h){var x=h*4*bw;
-    var t=sv("text",{x:x,y:H-2,"text-anchor":h===0?"start":h===24?"end":"middle","font-size":9,fill:"var(--ink3)"});
-    t.textContent=h===0||h===24?"12AM":h===12?"12PM":(h%12)+(h<12?"AM":"PM");s.appendChild(t);});
-  var m=sleepMask(e.date);
-  for(var k=0;k<96;k++)if(m[k])s.appendChild(sv("rect",{x:k*bw,y:4,width:bw+0.2,height:ih-4,fill:"var(--sleep-lo)",opacity:.14}));
-  var pts=[],se=eb.track.series,lastK=-1;
-  var y0=4+(ih-4)*(1-eb.track.shownStart/100);pts.push("0,"+y0);
-  for(k=0;k<96;k++){if(se[k]===null)break;pts.push(((k+1)*bw)+","+(4+(ih-4)*(1-se[k]/100)));lastK=k;}
-  s.appendChild(sv("polyline",{points:pts.join(" "),fill:"none",stroke:energyColor(eb.value),"stroke-width":2.4,
-    "stroke-linejoin":"round","stroke-linecap":"round"}));
-  if(lastK>=0){var lx=(lastK+1)*bw,ly=4+(ih-4)*(1-se[lastK]/100);
-    s.appendChild(sv("circle",{cx:lx,cy:ly,r:4,fill:energyColor(eb.value),stroke:"var(--card)","stroke-width":2}));}
-  c.appendChild(s);
+  var host=el("div"),eb=energyBank(e);
+  host.appendChild(el("div","sec",dlong(viewDateStr())));
+  host.appendChild(el("div","eyebrow","ENERGY LEVEL"));
+  if(!eb){host.appendChild(el("div","empty","Not enough data."));return host;}
+  var W=348,H=330,right=311,s=sv("svg",{viewBox:"0 0 348 330",class:"schart"}),
+      tr=eb.track,values=tr.series,mask=sleepMask(e.date),sd=stressDay(e),ref=sd?sd.ref:null,
+      base=baseline("hrSleep",e.date),day=dnum(e.date),stress=[],j,defs=sv("defs");
+  if(!ref)ref=base?base.mean:e.hrSleep;
+  function X(i){return right*i/288;}
+  function Y(v){return 188-1.57*v;}
+  function Z(v){return 303-.69*v;}
+  function textAt(x,y,v,anchor){
+    var t=sv("text",{x:x,y:y,"text-anchor":anchor||"end",fill:"var(--ink3)","font-size":10});t.textContent=v;s.appendChild(t);
+  }
+  function gradient(a,b,stops){
+    var id="energy"+(++gradSeq),g=sv("linearGradient",{id:id,x1:0,y1:a,x2:0,y2:b,gradientUnits:"userSpaceOnUse"});
+    stops.forEach(function(q){g.appendChild(sv("stop",{offset:q[0]/100,"stop-color":q[1]}));});
+    defs.appendChild(g);return "url(#"+id+")";
+  }
+  s.appendChild(defs);
+  var eg=gradient(Y(0),Y(100),[[0,"#f43a4f"],[24,"#ffc338"],[49,"#ffd144"],[52,"#90e641"],[100,"#47d44a"]]),
+      sg=gradient(Z(0),Z(100),STRESS_STOPS);
+  for(j=0;j<288;j++){
+    var h=hr5At(day,j);
+    stress[j]=h>0&&ref&&has(values[Math.floor(j/3)])?slotStressW(h,ref):null;
+  }
+  function axis(v,y){s.appendChild(sv("line",{x1:0,x2:right,y1:y,y2:y,stroke:"var(--hair2)","stroke-dasharray":"2 3"}));textAt(W-2,y+3,v);}
+  [0,25,50,75,100].forEach(function(v){axis(v,Y(v));});
+  [0,50,100].forEach(function(v){axis(v,Z(v));});
+  var path="M0 "+Y(tr.shownStart),end=0,prev=tr.shownStart,low="",gap=true;
+  for(j=0;j<96&&has(values[j]);j++){
+    var val=values[j],x=X(3*j),x2=X(3*j+3),missing=!mask[j]&&!stress.slice(j*3,j*3+3).some(has);
+    if(mask[j]){
+      s.appendChild(sv("rect",{x:x,y:31,width:x2-x+.1,height:272,fill:"var(--sleep)",opacity:.1}));
+      s.appendChild(sv("line",{x1:x,x2:x2,y1:31,y2:31,stroke:"var(--sleep)","stroke-width":2}));
+      if(!mask[j-1])textAt(x+9,21,"☾","middle");
+    }
+    s.appendChild(sv("line",{x1:x,x2:x2,y1:200,y2:200,stroke:val>prev?"#7bdd45":"var(--hair2)","stroke-width":5}));
+    s.appendChild(sv("line",{x1:x,y1:Y(prev),x2:x2,y2:Y(val),stroke:missing?"var(--ink3)":eg,"stroke-width":2,"stroke-dasharray":missing?"2 4":"none","stroke-linecap":"round"}));
+    path+=" L"+x2+" "+Y(val);end=x2;prev=val;
+  }
+  s.appendChild(sv("path",{d:path+" L"+end+" 188 L0 188 Z",fill:eg,opacity:.10}));
+  s.appendChild(sv("circle",{cx:end,cy:Y(prev),r:4,fill:energyColor(prev)}));
+  stress.forEach(function(v,i){if(v===null){gap=true;return;}
+    low+=(gap?"M":"L")+X(i+.5)+" "+Z(v);gap=false;
+    if(!has(stress[i-1])&&!has(stress[i+1]))s.appendChild(sv("circle",{cx:X(i+.5),cy:Z(v),r:2,fill:stressColor(v)}));
+  });
+  s.appendChild(sv("path",{d:low,stroke:sg,"stroke-width":1.8,fill:"none","stroke-linejoin":"round"}));
+  [0,6,12,18].forEach(function(n){textAt(X(n*12),321,minLabel(n*60),"start");});
+  host.appendChild(dayCursor(s,W,0,right,31,303,288,function(i){
+    var ix=Math.floor(i/3),v=values[ix],q=stress[i],a=ix?values[ix-1]:tr.shownStart;
+    var level=has(v)?a+(v-a)*(i%3+.5)/3:null;
+    return {x:X(i+.5),label:"Energy  "+(has(level)?Math.round(level)+"%":"—")+"   ·   Stress  "+(has(q)?Math.round(q):"No data"),
+      time:minLabel(i*5)+" – "+minLabel(i*5+5),points:[has(level)?{y:Y(level),c:energyColor(level)}:null,has(q)?{y:Z(q),c:stressColor(q)}:null]};
+  }));
+  host.appendChild(el("div","eyebrow","Energy is interpolated between 15-minute estimates. Dotted sections lack heart-rate data."));
   return host;
 }
 function energyUsageCard(e){
@@ -3041,7 +3243,8 @@ function energyUsageCard(e){
       var v=el("div");v.style.cssText="font-size:16px;font-weight:650;color:var(--recovery)";
       v.textContent="+"+Math.round(x.amt)+"%";
       r.appendChild(ic);r.appendChild(bd);r.appendChild(v);
-      c.appendChild(r);
+      r.addEventListener("click",function(){openTrend("energyIn",DETAIL.energy.trends);});
+      r.style.cursor="pointer";c.appendChild(r);
     });
   }
   if(eb){
@@ -3051,18 +3254,19 @@ function energyUsageCard(e){
     var bd2=el("div","b");bd2.appendChild(el("div","t","Awake hours"));
     var sd=stressDay(e);bd2.appendChild(el("div","s",sd?"Average stress "+Math.round(sd.avg):"No heart data — assumed low stress"));
     var v2=el("div");v2.style.cssText="font-size:16px;font-weight:650;color:var(--strain)";v2.textContent="−"+eb.drained+"%";
-    r2.appendChild(ic2);r2.appendChild(bd2);r2.appendChild(v2);c.appendChild(r2);
+    r2.appendChild(ic2);r2.appendChild(bd2);r2.appendChild(v2);
+    r2.style.cursor="pointer";r2.addEventListener("click",function(){openTrend("energyOut",DETAIL.energy.trends);});c.appendChild(r2);
   }else c.appendChild(el("div","empty","No sleep sessions recorded."));
   host.appendChild(c);return host;
 }
 function sleepClockCard(e){
-  var need=S.settings.sleepNeedMin||481;
-  var wake=(S.settings.wakeTarget||"07:00").split(":");
-  var wakeMin=Number(wake[0])*60+Number(wake[1]);
-  var bedMin=(wakeMin-need+1440)%1440, windMin=(bedMin-30+1440)%1440;
+  var session=primaryOf(e);
+  var bedMin=session&&has(session.sw)?session.sw:has(e.sleepStartWall)?e.sleepStartWall:tod(e.sleepStart);
+  var wakeMin=session&&has(session.ew)?session.ew:has(e.wakeEndWall)?e.wakeEndWall:e.wakeEnd?tod(e.wakeEnd):null;
+  if(wakeMin===null||!isFinite(bedMin)||!isFinite(wakeMin))return el("div","empty","Sleep times unavailable.");
   var c=el("div","card");
   var wd=el("div","winddown");
-  [["Wind down",todLabel(windMin)],["Target bedtime",todLabel(bedMin)]].forEach(function(x){
+  [["Sleep start",todLabel(bedMin)],["Wake time",todLabel(wakeMin)]].forEach(function(x){
     var d=el("div");d.appendChild(el("div","k",x[0]));d.appendChild(el("div","v",x[1]));wd.appendChild(d);
   });
   c.appendChild(wd);
@@ -3097,21 +3301,62 @@ function sleepClockCard(e){
   s.appendChild(sv("circle",{cx:bp[0],cy:bp[1],r:13,fill:"var(--sleep)"}));
   s.appendChild(sv("circle",{cx:wp[0],cy:wp[1],r:13,fill:"#fff"}));
   box.appendChild(s);c.appendChild(box);
-  var wk=el("div");wk.style.cssText="text-align:center;font-size:16px;color:var(--ink3);margin-top:4px";
-  wk.textContent="Wake up at "+todLabel(wakeMin);
-  c.appendChild(wk);
-  var need2=el("div");need2.style.cssText="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair);font-size:16px";
-  need2.appendChild(el("div",null,"Tonight's sleep needed"));
-  var nv=el("div");nv.style.fontWeight="650";nv.textContent=hm(need);
-  need2.appendChild(nv);c.appendChild(need2);
+  var duration=session?session.asleep:e.asleepMin;
+  if(has(duration))c.appendChild(el("div","disc","Time asleep · "+hm(duration)));
   return c;
 }
 /* ======================= SHEETS ======================= */
 var backdrop=$("backdrop"),sheetBody=$("sheetBody");
-function openSheet(build){sheetBody.innerHTML="";build(sheetBody);backdrop.classList.add("on");}
-function closeSheet(){backdrop.classList.remove("on");$("tip").style.display="none";}
+function lockBackground(){
+  var detail=$("detailPage"),trend=$("trendPage"),sheet=backdrop.classList.contains("on");
+  var above=sheet||trend.classList.contains("on"),locked=above||detail.classList.contains("on");
+  document.body.classList.toggle("noscroll",locked);
+  document.documentElement.classList.toggle("noscroll",locked);
+  detail.classList.toggle("covered",above);
+  $("trendScroll").classList.toggle("covered",sheet);
+}
+function openSheet(build){
+  sheetBody.innerHTML="";build(sheetBody);backdrop.classList.add("on");
+  $("sheet").scrollTop=0;lockBackground();
+}
+function closeSheet(){
+  backdrop.classList.remove("on");$("tip").style.display="none";lockBackground();
+}
 backdrop.addEventListener("click",function(e){if(e.target===backdrop)closeSheet();});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(TV){closeTrend();return;}closeSheet();$("detailPage").classList.remove("on");}});
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Escape")return;
+  if(backdrop.classList.contains("on"))closeSheet();
+  else if($("trendPage").classList.contains("on"))closeTrend();
+  else closeDetail();
+});
+// Only the handles drag. Charts and long forms retain normal horizontal and vertical gestures.
+function bindSheetDrag(handle,panel,dismiss){
+  var id=null,start=0,dy=0;
+  handle.addEventListener("pointerdown",function(e){
+    if(id!==null||e.button!==0||e.target.closest("button,input,select,textarea,a"))return;
+    if(!handle.setPointerCapture)return;
+    handle.setPointerCapture(e.pointerId);
+    id=e.pointerId;start=e.clientY;dy=0;panel.style.transition="none";
+  });
+  handle.addEventListener("pointermove",function(e){
+    if(e.pointerId!==id)return;
+    dy=Math.max(0,e.clientY-start);
+    panel.style.transform="translate3d(0,"+dy+"px,0)";
+  });
+  function end(e){
+    if(e.pointerId!==id)return;
+    id=null;
+    var close=e.type==="pointerup"&&dy>Math.min(90,panel.offsetHeight*.22);
+    panel.style.transition=close?"":"transform .18s ease-out";
+    panel.style.transform="";
+    if(close)dismiss();
+  }
+  handle.addEventListener("pointerup",end);
+  handle.addEventListener("pointercancel",end);
+  handle.addEventListener("lostpointercapture",end);
+}
+bindSheetDrag(document.querySelector("#sheet .grab"),$("sheet"),closeSheet);
+bindSheetDrag(document.querySelector("#trendPage .tv-nav"),document.querySelector("#trendPage .tsheet"),closeTrend);
 function sheetTitle(host,t,s){host.appendChild(Object.assign(el("h3"),{textContent:t}));
   if(s)host.appendChild(el("p","ssub",s));}
 function closeBtn(host){var b=el("button","btn sec wide","Close");b.style.marginTop="16px";
@@ -3141,23 +3386,23 @@ function explainSheet(k){
 /* ======================= TREND SHEET: Bevel's metric view =======================
    Tap any trend: a full-height sheet with the metric's chart (normal band, average line,
    scrub to read any day), 30D / 3M / 6M / 1Y or a date you pick, the breakdown of score
-   bands, Trends Analysis on 7-day rolling averages, and what the metric means. */
+   bands, Changes over time on 7-day rolling averages, and what the metric means. */
 var SPANS=[["30D",30],["3M",91],["6M",182],["1Y",365]];
 var CAT_OF={};
 function catOf(key){
   if(!CAT_OF._b){CAT_OF._b=1;
-    ["strain","recovery","sleep","stress"].forEach(function(k){DETAIL[k].trends.forEach(function(t){if(!CAT_OF[t])CAT_OF[t]=k;});});}
-  return CAT_OF[key]||"bio";
+    ["strain","recovery","sleep","stress","energy"].forEach(function(k){DETAIL[k].trends.forEach(function(t){if(!CAT_OF[t])CAT_OF[t]=k;});});}
+  return key==="inBedMin"?"sleep":CAT_OF[key]||"bio";
 }
 // score bands: the Breakdown section and the colour of the line
 var BANDS={
   strainScore:{cuts:[34,67],names:["Low","Normal","High"],cols:["#F8D748","#F2A842","#EB4F27"],title:"Strain Breakdown"},
   recoveryScore:{cuts:[34,67],names:["Poor","Normal","Optimal"],cols:["#FF3D00","#FDD600","#00D03A"],title:"Recovery Breakdown"},
   sleepScore:{cuts:[70,85],names:["Low","Normal","Optimal"],cols:["#A3B7F9","#848ED3","#A485F0"],line:["#A3B7F9","#A3B7F9","#A485F0"],title:"Sleep Breakdown"},
-  stressScore:{cuts:[30,60],names:["Low","Medium","High"],cols:["#3DC77E","#E8C93A","#EF6B4A"],title:"Stress Breakdown"}
+  stressScore:{cuts:[30,60],names:["Low","Medium","High"],cols:["#60C2B3","#FFDB12","#EF2433"],title:"Stress Breakdown"}
 };
 function bandCol(B,v){var c=B.line||B.cols;return v<B.cuts[0]?c[0]:v<=B.cuts[1]?c[1]:c[2];}
-// what "good" means for the arrows in Trends Analysis
+// what "good" means for the arrows in Changes over time
 function goodDir(key){var m=M[key];return m.tgood||m.better;}
 function kindOf(m){return m.kind||"num";}
 function valTxt(m,v){return String(m.fmt(v));}
@@ -3222,11 +3467,11 @@ function openTrend(key,group){
   var end=lastDataDate(key,viewDateStr())||viewDateStr();
   TV={key:key,group:group,span:30,end:end};HSV=null;
   var pg=$("trendPage");
-  pg.classList.add("on");document.body.classList.add("noscroll");
+  pg.classList.add("on");lockBackground();
   renderTrend();
   $("trendScroll").scrollTop=0;
 }
-function closeTrend(){$("trendPage").classList.remove("on");document.body.classList.remove("noscroll");TV=null;HSV=null;}
+function closeTrend(){$("trendPage").classList.remove("on");lockBackground();TV=null;HSV=null;}
 $("trendClose").addEventListener("click",closeTrend);
 
 function renderTrend(){
@@ -3324,7 +3569,7 @@ function renderTrend(){
     low.appendChild(lg);
   }
   low.appendChild(trendsAnalysis(key));
-  low.appendChild(el("div","tv-foot","Based on 7-day rolling averages for the select period."));
+  low.appendChild(el("div","tv-foot","Based on 7-day rolling averages for the selected period."));
   if(calField(key)){var cbt=el("button","btn sec wide","Bevel shows a different number?");cbt.style.marginTop="18px";
     cbt.addEventListener("click",function(){openCalibrate(lastP?lastP.date:TV.end,key);});low.appendChild(cbt);}
 
@@ -3335,7 +3580,6 @@ function renderTrend(){
   if(D){
     def.appendChild(el("p",null,D.d));
     if(D.how){var p1=el("p");p1.appendChild(el("b",null,"How it's calculated. "));p1.appendChild(document.createTextNode(D.how));def.appendChild(p1);}
-    if(D.imp){var p2=el("p");p2.appendChild(el("b",null,"How to improve it. "));p2.appendChild(document.createTextNode(D.imp));def.appendChild(p2);}
   }
   host.appendChild(def);
 }
@@ -3451,27 +3695,30 @@ function drawTrendChart(host,key,days,pts,showDay,lastP,opt){
   var ring=sv("circle",{r:7,fill:"var(--sheet)"});ring.style.display="none";
   var dot=sv("circle",{r:4.6});dot.style.display="none";
   s.appendChild(guide);s.appendChild(halo);s.appendChild(ring);s.appendChild(dot);
+  var selectedIndex=null,resetTimer=null;
   function pick(clientX){
+    clearTimeout(resetTimer);
     var box=s.getBoundingClientRect(),rx=(clientX-box.left)/box.width*W,best=null,bd=1e9;
     days.forEach(function(p,i){if(p.v===null)return;var dd=Math.abs(X(i)-rx);if(dd<bd){bd=dd;best=i;}});
-    if(best===null)return;
+    if(best===null||best===selectedIndex)return;
+    selectedIndex=best;
     var p=days[best],c=bio?bcol:B?bandCol(B,p.v):"var(--acc)";
     guide.setAttribute("x1",X(best));guide.setAttribute("x2",X(best));guide.style.display="";
     [halo,ring,dot].forEach(function(o){o.setAttribute("cx",X(best));o.setAttribute("cy",Y(p.v));o.style.display="";});
     halo.setAttribute("fill",c);dot.setAttribute("fill",c);
     showDay(p);
   }
-  function release(){guide.style.display="none";halo.style.display="none";ring.style.display="none";dot.style.display="none";showDay(lastP);}
+  function release(){clearTimeout(resetTimer);selectedIndex=null;guide.style.display="none";halo.style.display="none";ring.style.display="none";dot.style.display="none";showDay(lastP);}
   s.addEventListener("pointerdown",function(ev){pick(ev.clientX);});
   s.addEventListener("pointermove",function(ev){if(ev.pointerType==="mouse"||ev.buttons||ev.pressure>0)pick(ev.clientX);});
-  s.addEventListener("pointerleave",release);s.addEventListener("pointercancel",release);
-  s.addEventListener("pointerup",function(ev){if(ev.pointerType!=="mouse")setTimeout(release,1200);});
+  s.addEventListener("pointerleave",function(ev){if(ev.pointerType==="mouse")release();});s.addEventListener("pointercancel",release);
+  s.addEventListener("pointerup",function(ev){if(ev.pointerType!=="mouse")resetTimer=setTimeout(release,1200);});
   host.appendChild(s);
 }
 
 function trendsAnalysis(key){
   var m=M[key],box=el("div");
-  box.appendChild(el("div","tv-h","Trends Analysis"));
+  box.appendChild(el("div","tv-h","Changes over time"));
   var ld=lastDataDate(key,TV.end);
   box.appendChild(el("div","tv-sub",ld?"Last data point on "+dlong(ld):"No data yet"));
   var card=el("div","tv-ta");
@@ -3895,7 +4142,7 @@ function openPaceSheet(){
 /* ======================= HEALTHSPAN: Bevel-style metric pages =======================
    Each metric opens a full page laid out like Bevel's: the number and the years it adds, a
    week-by-week chart of 28-day averages, a range bar, Younger / Stable / Older ranges worked
-   out from this site's own scoring curves, then what it is and how to improve it. */
+   out from this site's own scoring curves, then its definition and units. */
 var HS_COL={young:"#1FC7A4",stable:"var(--ink3)",old:"#FFA31A"};
 var HS_WORD={young:"Younger",stable:"Stable",old:"Older"};
 var HSPAN=[["3M",13],["6M",26],["1Y",52]];
@@ -3951,86 +4198,32 @@ function hsMin(v){v=Math.round(v);return v>=60?(v%60?hm(v):(v/60)+"h"):v+"m";}
 var HSI={
   sleepH:{g:[5,11],cap:"Daily average over the last 28 days.",
     big:function(v){return [hm(v*60),""];},ax:function(v){return hm(v*60);},bd:function(v){return hm(v*60);},
-    what:"Your total time asleep each night across core, REM and deep sleep, naps included.",
-    imp:"Around 7–9 hours a night goes with the lowest long-term risk. Regularly sleeping much less, or much more, is linked to higher mortality, more inflammation and slower recovery.",
-    how:[["moon","Protect your sleep window","Give yourself enough time in bed to actually get 7 hours or more."],
-      ["clock","Wind down 30–60 min before bed","Dim the screens and slow down so you fall asleep sooner."],
-      ["bed","Keep the room cool, dark and quiet","Fewer disruptions means longer, unbroken sleep."],
-      ["zzz","Go easy on late alcohol and caffeine","Both cut into your deep and REM sleep."]],
-    fast:"Within days once your schedule is steady. It lasts as long as the habit does."},
+    what:"Your total time asleep each night across core, REM and deep sleep, naps included."},
   sleepC:{g:[30,100],cap:"Each day scores the 7 nights before it. Points are 28-day averages.",
     big:function(v){return [String(Math.round(v)),"%"];},ax:function(v){return Math.round(v)+"%";},bd:function(v){return Math.round(v)+"%";},
-    what:"How steady your bedtime and wake time are across the last 7 nights. 100% would mean exactly the same times every night.",
-    imp:"Regular sleep timing predicts lower mortality even after accounting for how long you sleep. It keeps your body clock, hormones and recovery in sync.",
-    how:[["sprout","Keep your wake time steady","Waking at the same time every day, weekends included, sets your rhythm."],
-      ["moon","Anchor your bedtime","A familiar routine at the same time tells your body it's time to sleep."],
-      ["clock","Wind down on a schedule","Late work and screens push sleep later than you planned."],
-      ["gauge","Shift in small steps","Move times by 15–30 minutes at a time instead of all at once."]],
-    fast:"Your score can move within 1–2 weeks. The health benefit comes from keeping it regular over time."},
+    what:"How steady your bedtime and wake time are across the last 7 nights. 100% would mean exactly the same times every night."},
   z13:{g:[0,300],cap:"Weekly average over the last 28 days.",
     big:function(v){return [hsMin(v),""];},ax:function(v){return hsMin(v);},bd:function(v){return Math.round(v)+"m/week";},
-    what:"Moderate effort where your heart rate is up but you can still talk: 60–80% of your max heart rate.",
-    imp:"Regular moderate aerobic activity is strongly tied to better heart and metabolic health. The biggest drop in risk comes from going from little activity to about 150 minutes a week, with smaller gains past 300.",
-    how:[["steps","Walk briskly","A brisk walk counts as long as your heart rate is up."],
-      ["timer","Make it a routine","Three or four 30–40 minute sessions a week covers it."],
-      ["heart","Easy cardio","Cycling, swimming or rowing at a pace you could chat at."],
-      ["flame","Stack short bouts","Even 10-minute blocks add up over a week."]],
-    fast:"Minutes count straight away. Fitness gains show after 4–8 weeks."},
+    what:"Moderate effort where your heart rate is up but you can still talk: 60–80% of your max heart rate."},
   z45:{g:[0,60],cap:"Weekly average over the last 28 days.",
     big:function(v){return [hsMin(v),""];},ax:function(v){return hsMin(v);},bd:function(v){return Math.round(v)+"m/week";},
-    what:"Hard effort near your maximum, where talking is difficult: above 80% of your max heart rate.",
-    imp:"Vigorous minutes carry roughly twice the benefit of moderate ones. Most of the gain comes in the first 40–75 minutes a week, with smaller gains after that.",
-    how:[["bolt","Add intervals","A few 1–3 minute hard efforts with easy recovery in between."],
-      ["steps","Use hills and stairs","They push your heart rate up quickly."],
-      ["flame","Finish fast","Speed up for the last few minutes of a walk, run or ride."],
-      ["zzz","Recover between","One or two hard days a week is plenty."]],
-    fast:"Minutes count straight away. VO₂ max and resting heart rate respond over 4–8 weeks."},
+    what:"Hard effort near your maximum, where talking is difficult: above 80% of your max heart rate."},
   str:{g:[0,120],cap:"Weekly average over the last 28 days.",
     big:function(v){return [hsMin(v),""];},ax:function(v){return hsMin(v);},bd:function(v){return Math.round(v)+"m/week";},
-    what:"Resistance work like weights, bodyweight moves or bands. Counted from strength or core workouts on your watch, or ones you log here.",
-    imp:"Regular strength training is linked to a longer life and better heart health. Even small amounts help: risk is lowest around 40 minutes a week, and it works best combined with cardio.",
-    how:[["dumbbell","Two sessions a week","Two 20-minute sessions reach the target."],
-      ["timer","Start a workout on your watch","Pick Functional or Traditional Strength Training so it's recorded."],
-      ["gauge","Progress slowly","Add a little weight or a few reps each week."],
-      ["heart","Work the big muscles","Legs, back, chest and core give the most benefit."]],
-    fast:"Each logged minute counts right away. Strength itself builds over 4–8 weeks."},
+    what:"Resistance work like weights, bodyweight moves or bands. Counted from strength or core workouts on your watch, or ones you log here."},
   steps:{g:[0,16000],cap:"Daily average over the last 28 days.",
     big:function(v){return [Math.round(v).toLocaleString(),""];},ax:function(v){return v>=1000?(v/1000).toFixed(1)+"k":String(Math.round(v));},
     bd:function(v){return (v/1000).toFixed(2).replace(/0$/,"")+"k";},
-    what:"How many steps you take each day, including during workouts.",
-    imp:"Higher daily step counts go with lower long-term risk and better heart and metabolic health. The largest gains come from moving from about 4,000 to 6,000–8,000 a day, with smaller gains above that.",
-    how:[["steps","Take walking breaks","Five minutes every hour adds about 3,000 steps a day."],
-      ["timer","Add one 20-minute walk","That's about 2,000 steps."],
-      ["flame","Take the stairs","Small choices add up across a day."],
-      ["heart","Walk while you talk","Take phone calls on your feet."]],
-    fast:"Your count changes within days. The health benefit builds over months."},
+    what:"How many steps you take each day, including during workouts."},
   vo2:{g:[15,65],cap:"Each point is one VO₂ max reading from your watch, which records one after an outdoor walk, run or hike. The years on the right use the average of your readings from the last 28 days.",
     big:function(v){return [v.toFixed(1),""];},ax:function(v){return v.toFixed(1);},bd:function(v){return v.toFixed(1);},
-    what:"The most oxygen your body can take in, carry and use during hard exercise. It's a direct measure of cardio fitness.",
-    imp:"Higher VO₂ max is one of the strongest predictors of long-term health. As fitness rises, the risk of early death falls, and the fittest people have the lowest risk.",
-    how:[["steps","Build your aerobic base","Regular moderate cardio improves how well your body uses oxygen."],
-      ["bolt","Add high-intensity intervals","Short, structured hard efforts raise it further."],
-      ["timer","Make it weekly","Regular sessions beat occasional all-out efforts."],
-      ["moon","Prioritize recovery","Sleep and rest let the adaptations happen."]],
-    fast:"It can improve within 4–6 weeks of structured aerobic training, with gains for months if you keep going."},
+    what:"The most oxygen your body can take in, carry and use during hard exercise. It's a direct measure of cardio fitness."},
   rhr:{g:[40,100],cap:"Average across your sleep, over the last 28 days.",
     big:function(v){return [v.toFixed(1)," bpm"];},ax:function(v){return v.toFixed(1);},bd:function(v){return v.toFixed(1);},
-    what:"Your average heart rate while you sleep. It shows how hard your heart works when your body is at rest.",
-    imp:"A lower resting heart rate goes with longer life and usually means a fitter, more efficient heart. Risk rises noticeably at higher levels.",
-    how:[["steps","Build aerobic fitness","Regular cardio is one of the best ways to lower it over time."],
-      ["gauge","Manage stress","Breathing exercises and downtime ease sustained highs."],
-      ["moon","Sleep and recover","Consistent rest supports your heart's regulation."],
-      ["clock","Watch late stimulants","Caffeine, alcohol and late meals raise it for the night."]],
-    fast:"It can start dropping within 2–4 weeks of steady aerobic training. Bigger drops take a few months."},
+    what:"Your average heart rate while you sleep. It shows how hard your heart works when your body is at rest."},
   lean:{g:[40,100],cap:"Latest body fat reading, as 100 − body fat %.",
     big:function(v){return [v.toFixed(1)," %"];},ax:function(v){return v.toFixed(1)+"%";},bd:function(v){return v.toFixed(1)+"%";},
-    what:"The share of your body that isn't fat: 100 minus your body fat %.",
-    imp:"More lean mass and less body fat are linked to lower mortality and better metabolic health.",
-    how:[["dumbbell","Strength train","Building muscle raises lean mass directly."],
-      ["sprout","Eat enough protein","It helps keep muscle while you lose fat."],
-      ["heart","Keep up cardio","It helps bring body fat down."],
-      ["moon","Sleep well","Poor sleep makes it harder to keep muscle."]],
-    fast:"It changes over months. Use the same scale or scan each time so readings compare."}
+    what:"The share of your body that isn't fat: 100 minus your body fat %."}
 };
 ICO.bolt=ICO.bolt||'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.8h-5.6L13.5 2z"/></svg>';
 function hsStd(k,age){
@@ -4076,7 +4269,7 @@ function metricChanges(now,then){
     return {m:r.m,r:r,o:o,dAge:dAge,d30:d30,dPace:2*(d30-dAge)};
   });
 }
-function chgWord(c){var t=c.d30;return t<-0.05?["Improving","var(--recovery)"]:t>0.05?["Worsening","var(--warn)"]:["Steady","var(--ink3)"];}
+function chgWord(c){var t=c.d30;return t<-0.05?["Decreasing","var(--recovery)"]:t>0.05?["Increasing","var(--warn)"]:["Steady","var(--ink3)"];}
 function paceDeltaTxt(d){return Math.abs(d)<0.05?"±0.0x":(d>0?"+":"−")+Math.abs(d).toFixed(1)+"x";}
 
 /* ---- the Biology list: one card per group, each row a metric ---- */
@@ -4099,7 +4292,7 @@ function renderHealthspan(b){
       var bd=el("div","hs-b");bd.appendChild(el("div","hs-t",m.n));
       var s=el("div","hs-s");
       if(rw.x){var I=HSI[m.k],lv=m.k==="vo2"?latestWithin("vo2max",b.end,365):null,bg=I.big(lv?lv.v:rw.x.v);s.appendChild(document.createTextNode(bg[0]+bg[1]));
-        var c2=ch[m.k];if(c2&&!c2.missing){var w=chgWord(c2);if(w[0]!=="Steady"){var t=el("span",null,(w[0]==="Improving"?" ▲ ":" ▼ ")+w[0].toLowerCase());t.style.color=w[1];s.appendChild(t);}}}
+        var c2=ch[m.k];if(c2&&!c2.missing){var w=chgWord(c2);if(w[0]!=="Steady"){var t=el("span",null,(w[0]==="Decreasing"?" ▼ ":" ▲ ")+w[0].toLowerCase());t.style.color=w[1];s.appendChild(t);}}}
       else s.textContent=m.k==="lean"?"Add your body fat %":"Not enough data yet";
       bd.appendChild(s);row.appendChild(bd);
       var y=el("div","hs-y",rw.x?yrsText(rw.years):"—");y.style.color=rw.x?yrsColor(rw.years):"var(--ink4)";row.appendChild(y);
@@ -4117,7 +4310,7 @@ var HSV=null;
 function openHsMetric(k){
   var b=whoopAge();if(!b||!b.rows)return;
   HSV={k:k};TV=null;
-  $("trendPage").classList.add("on");document.body.classList.add("noscroll");
+  $("trendPage").classList.add("on");lockBackground();
   renderHsMetric();$("trendScroll").scrollTop=0;
 }
 function renderHsMetric(){
@@ -4232,20 +4425,12 @@ function renderHsMetric(){
   var wc=el("div","hs-card");
   var w0=b.win;
   wc.appendChild(el("div","hs-p",I.what+(k==="z13"&&w0?" For you that's "+Math.round(w0.L1)+"–"+Math.round(w0.L4)+" bpm.":k==="z45"&&w0?" For you that's above "+Math.round(w0.L4)+" bpm.":"")));
-  wc.appendChild(el("div","hs-sub","Impact on Health"));wc.appendChild(el("div","hs-p",I.imp));
   wc.appendChild(el("div","hs-sub","Ranges for "+std));
   [["young",ICO2.arD],["stable",'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M7 12h10"/></svg>'],["old",ICO2.arU]].forEach(function(o){
     var t=hsBandText(ivs,o[0],I.g,I.bd);if(!t)return;
     var r=el("div","hs-band "+o[0]);var ic=el("span","hs-bi");ic.innerHTML=o[1];r.appendChild(ic);
     r.appendChild(el("span","hs-bn",HS_WORD[o[0]]));r.appendChild(el("span","hs-bv",t));wc.appendChild(r);});
   def.appendChild(wc);
-  def.appendChild(el("div","hs-h","How to improve"));
-  var hc=el("div","hs-card");
-  I.how.forEach(function(x){var r=el("div","hs-imp");var ic=el("div","hs-ii");ic.innerHTML=ICO[x[0]]||ICO.heart;r.appendChild(ic);
-    var bd=el("div");bd.appendChild(el("div","hs-it",x[1]));bd.appendChild(el("div","hs-p",x[2]));r.appendChild(bd);hc.appendChild(r);});
-  def.appendChild(hc);
-  var fc=el("div","hs-card");fc.appendChild(el("div","hs-sub","How fast can this change?"));fc.lastChild.style.marginTop="0";
-  fc.appendChild(el("div","hs-p",I.fast));def.appendChild(fc);
   var sc2=el("div","hs-card");sc2.appendChild(el("div","hs-sub","How it's scored"));sc2.lastChild.style.marginTop="0";
   sc2.appendChild(el("div","hs-p",m.how));def.appendChild(sc2);
 }
@@ -4383,6 +4568,12 @@ function renderBiomarkers(){
   if(!any){var c=el("div","card");
     c.appendChild(el("div","empty",S.entries.length?"Not enough history yet.":"Nothing yet. Import your Apple Health export from the menu."));
     host.appendChild(c);}
+  var panel=$("dataTable").closest("details");
+  panel.ontoggle=renderDataTable;
+  if(panel.open)renderDataTable();
+}
+function renderDataTable(){
+  if(!$("dataTable").closest("details").open)return;
   var tb=document.querySelector("#dataTable tbody");tb.innerHTML="";
   S.entries.slice().reverse().slice(0,400).forEach(function(e){
     var tr=el("tr");
@@ -4448,7 +4639,7 @@ function calRing(v,kind){
 }
 function monthKey(d){return d.getFullYear()+"-"+pad2(d.getMonth()+1);}
 function openCalendar(){
-  if(!S.calMonth){var v=pday(viewDateStr());S.calMonth=new Date(v.getFullYear(),v.getMonth(),1);}
+  var v=pday(viewDateStr());S.calMonth=new Date(v.getFullYear(),v.getMonth(),1);
   openSheet(function(h){drawCal(h);});
 }
 function drawCal(host){
@@ -4504,11 +4695,12 @@ function drawCal(host){
       cap.appendChild(calRing(v,metric.kind));
       var num=el("div","d"+(ds===tdy?" today":(v===null?" none":"")),String(d));
       cap.appendChild(num);cell.appendChild(cap);
+      cell.disabled=!e;
       if(e){
         cell.style.cursor="pointer";
         cell.addEventListener("click",function(){
-          S.viewDate=ds;S.calMonth=new Date(y,mo,1);
-          closeSheet();renderAll();go("home");
+          S.viewDate=ds===today()?null:ds;S.calMonth=new Date(y,mo,1);
+          closeSheet();var page=$("detailPage");page.scrollTop=0;renderAll(true);if(!page.classList.contains("on"))go("home");
         });
       }
       grid.appendChild(cell);
@@ -4522,7 +4714,7 @@ function drawCal(host){
   var tb=el("button",null,"Today");tb.type="button";
   tb.addEventListener("click",function(){
     S.viewDate=null;var n=new Date();S.calMonth=new Date(n.getFullYear(),n.getMonth(),1);
-    closeSheet();renderAll();go("home");
+    closeSheet();$("detailPage").scrollTop=0;renderAll(true);if(!$("detailPage").classList.contains("on"))go("home");
   });
   foot.appendChild(tb);
   var info=el("button");info.type="button";info.style.color="var(--ink3)";
@@ -4533,7 +4725,7 @@ function drawCal(host){
   info.addEventListener("click",function(){
     openSheet(function(h2){
       sheetTitle(h2,"Reading the calendar",
-        "Each day shows a ring for the metric you picked above. Green is a good day, yellow is middling, red is poor. Strain keeps its own amber because a high number there isn't automatically good — it's load. Days with no ring have no data.");
+        "Each day shows a ring for the metric you picked above. Green marks the upper range, yellow the middle and red the lower. Strain keeps its own amber because a high number there isn't automatically good — it's load. Days with no ring have no data.");
       var b=el("button","btn sec wide","Back to calendar");
       b.addEventListener("click",function(){openSheet(function(h3){drawCal(h3);});});
       h2.appendChild(b);closeBtn(h2);
@@ -4557,7 +4749,6 @@ $("menuBtn").addEventListener("click",function(){
   openSheet(function(h){
     sheetTitle(h,"Bevel Local",S.entries.length?S.entries.length+" days stored · "+span(S.entries[0].date,S.entries[S.entries.length-1].date):"No data stored yet");
     menuItem(h,"heart","Import Apple Health",openImport);
-    menuItem(h,"wave","AI Coach",openCoach);
     menuItem(h,"bed","Log an entry",openLog);
     menuItem(h,"up","Top 10 days",openTopDays);
     menuItem(h,"sprout","Calibrate to Bevel",function(){openCalibrate();});
@@ -4567,7 +4758,7 @@ $("menuBtn").addEventListener("click",function(){
   });
 });
 $("fab").addEventListener("click",openQuickLog);
-$("statusPill").addEventListener("click",function(){openDetail("energy");});
+
 $("energyBar").addEventListener("click",function(){openDetail("energy");});
 $("stressCard").addEventListener("click",function(){openDetail("stress");});
 
@@ -4705,13 +4896,10 @@ function restoreBackup(file,ctx){
         var em=d.calib.energy||{};Object.keys(em).forEach(function(dt){if(okD(dt)&&em[dt]&&isFinite(Number(em[dt].v))&&!S.calib.energy[dt])S.calib.energy[dt]={v:Number(em[dt].v),min:Number(em[dt].min)||0};});
         var mm=d.calib.m||{};Object.keys(mm).forEach(function(k){if(!calField(k))return;var st=calStore(k,true);
           Object.keys(mm[k]||{}).forEach(function(dt){if(okD(dt)&&isFinite(Number(mm[k][dt]))&&!has(st[dt]))st[dt]=Number(mm[k][dt]);});});
-        saveC();}
+        saveCalibration();}
       if(Array.isArray(d.labs)){var ids={};S.labs.forEach(function(t){ids[t.id]=1;});
         d.labs.forEach(function(t){if(t&&t.id&&!ids[t.id])S.labs.push(t);});saveL();}
-      if(d.settings){var keep=S.settings.apiKey;
-        S.settings=Object.assign({},DEF,S.settings,d.settings);
-        if(!d.settings.apiKey)S.settings.apiKey=keep;saveS();}
-      if(Array.isArray(d.chat)){S.chat=d.chat;saveC();}
+      if(d.settings){S.settings=Object.assign({},DEF,S.settings,preferences(d.settings));saveS();}
       applyTheme();renderAll();
       setStat(ctx,true,"Restored "+d.entries.length+" entries.");
     }catch(err){setStat(ctx,false,"Couldn't read that file: "+err.message+".");}
@@ -4748,13 +4936,13 @@ function consumeSync(){
   try{history.replaceState(null,"",window.location.pathname+window.location.search);}
   catch(err){try{window.location.hash="";}catch(e2){}}
 }
-// When the Shortcut opens the link while this page is already open in a Safari tab, only the #… part
-// changes and the old copy of the app would keep running. Reload instead, so a new version you've
-// uploaded to GitHub is picked up; the fresh page reads the #bl data as it starts.
+// An already open tab can ingest the new hash without reloading the whole page.
 window.addEventListener("hashchange",function(){var h=window.location.hash||"";
-  if(h.indexOf("#bl")===0){try{window.location.reload();}catch(err){consumeBl();}}
+  if(h.indexOf("#bl")===0){closeSheet();closeTrend();closeDetail();consumeBl();checkForUpdate();}
   else if(h.indexOf("#sync")===0)consumeSync();});
-function toast(m){var t=el("div","toast",m);document.body.appendChild(t);
+function toast(m){
+  var old=$("activeToast");if(old)old.remove();
+  var t=el("div","toast",m);t.id="activeToast";t.setAttribute("role","status");document.body.appendChild(t);
   setTimeout(function(){t.classList.add("show");},30);
   setTimeout(function(){t.classList.remove("show");setTimeout(function(){t.remove();},350);},3400);}
 function shortcutSheet(){
@@ -4907,106 +5095,16 @@ function openOneLog(field){
   });
 }
 
-/* ======================= COACH ======================= */
-function digest(){
-  var r=S.entries.slice(-30);
-  if(!r.length)return "The user has not logged any data yet.";
-  var lines=r.map(function(e){
-    var p=[e.date];
-    if(has(e.asleepMin))p.push("asleep "+hm(e.asleepMin));
-    if(has(e.primaryAsleepMin)&&e.sessions&&e.sessions.length>1)p.push("primary "+hm(e.primaryAsleepMin)+" + "+(e.sessions.length-1)+" nap(s)");
-    if(has(e.remMin))p.push("REM "+e.remMin+"m");
-    if(has(e.deepMin))p.push("deep "+e.deepMin+"m");
-    if(has(e.hrvSleep))p.push("HRV "+e.hrvSleep+"ms");
-    if(has(e.hrSleep))p.push("RHR "+e.hrSleep+"bpm");
-    if(has(e.respRate))p.push("RR "+e.respRate);
-    if(has(e.steps))p.push("steps "+e.steps);
-    if(has(e.exerciseMin))p.push("exercise "+e.exerciseMin+"m");
-    if(has(e.weight))p.push("weight "+e.weight+S.settings.weightUnit);
-    if(e.notes)p.push("notes: "+e.notes);
-    return p.join(", ");
-  });
-  var e2=last(),sc=[];
-  var a=energyBank(e2),b=recoveryScore(e2),c=sleepScore(e2),d=strainScore(e2),f=stressScore(e2);
-  if(a)sc.push("Energy "+a.value);if(b)sc.push("Recovery "+b.value);if(c)sc.push("Sleep "+c.value);
-  if(d)sc.push("Strain "+d.value);if(f)sc.push("Stress "+f.value);
-  return "Sleep need "+hm(S.settings.sleepNeedMin)+", step target "+(S.settings.stepGoal||10000)+".\n"+
-    (sc.length?"Latest scores: "+sc.join(", ")+"\n":"")+"Daily log, oldest first:\n"+lines.join("\n");
-}
-function openCoach(){
-  openSheet(function(h){
-    if(!S.settings.apiKey){
-      sheetTitle(h,"AI Coach","The coach reads only the data on this device. To run it you supply your own Anthropic API key — saved in this browser and sent only to Anthropic, directly from your device.");
-      var b=el("button","btn wide","Add API key in Settings");
-      b.addEventListener("click",openSettings);h.appendChild(b);closeBtn(h);return;
-    }
-    sheetTitle(h,"Coach",S.entries.length?"Reading your last "+Math.min(30,S.entries.length)+" days":"No data yet");
-    var box=el("div","chat");box.id="chatBox";h.appendChild(box);
-    var comp=el("div","comp");
-    var ta=el("textarea");ta.id="chatIn";ta.rows=1;ta.placeholder="Ask about your data…";
-    var sb=el("button","sendb");sb.id="chatSend";sb.setAttribute("aria-label","Send");
-    sb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-    comp.appendChild(ta);comp.appendChild(sb);h.appendChild(comp);
-    var chips=el("div","chips");chips.id="chatChips";h.appendChild(chips);
-    var clr=el("button","btn sec wide","Clear conversation");clr.style.marginTop="12px";
-    clr.addEventListener("click",function(){S.chat=[];saveC();drawChat();});
-    h.appendChild(clr);closeBtn(h);
-    drawChat();
-    sb.addEventListener("click",send);
-    ta.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&!ev.shiftKey){ev.preventDefault();send();}});
-    ta.addEventListener("input",function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,130)+"px";});
-  });
-  function drawChat(){
-    var box=$("chatBox");if(!box)return;box.innerHTML="";
-    if(!S.chat.length)box.appendChild(el("div","empty","Ask anything about the data you've logged. Your coach sees your entries and scores — nothing else."));
-    else S.chat.forEach(function(m){bub(m.role,m.text);});
-    var c=$("chatChips");c.innerHTML="";
-    if(!S.chat.length){
-      ["Why is my sleep score low?","How has my HRV trended?","What should I focus on this week?","Anything unusual in my data?"]
-      .forEach(function(t){var b=el("button","chip",t);b.type="button";
-        b.addEventListener("click",function(){$("chatIn").value=t;send();});c.appendChild(b);});
-    }
-  }
-  function bub(role,text){var b=el("div","bub "+role,text);$("chatBox").appendChild(b);
-    $("chatBox").scrollTop=$("chatBox").scrollHeight;return b;}
-  function send(){
-    var inp=$("chatIn"),t=inp.value.trim();
-    if(!t||!S.settings.apiKey)return;
-    inp.value="";inp.style.height="auto";
-    if(!S.chat.length)$("chatBox").innerHTML="";
-    S.chat.push({role:"user",text:t});saveC();bub("user",t);$("chatChips").innerHTML="";
-    var sb=$("chatSend");sb.disabled=true;
-    var th=el("div","bub assistant typing");th.innerHTML="<span></span><span></span><span></span>";
-    $("chatBox").appendChild(th);$("chatBox").scrollTop=$("chatBox").scrollHeight;
-    var sys="You are a warm, practical personal health coach inside a private tracking app. "+
-      "You know only the user's locally logged data below — never invent details. Ground observations in specific numbers. "+
-      "Keep replies short. Never diagnose; if something sounds medically concerning, say so plainly and suggest a clinician.\n\n"+digest();
-    fetch("https://api.anthropic.com/v1/messages",{method:"POST",
-      headers:{"content-type":"application/json","x-api-key":S.settings.apiKey,
-        "anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-      body:JSON.stringify({model:S.settings.model==="custom"?(S.settings.customModel||DEF.model):S.settings.model,
-        max_tokens:900,system:sys,
-        messages:S.chat.slice(-10).map(function(m){return {role:m.role==="user"?"user":"assistant",content:m.text};})})
-    }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
-    .then(function(r){th.remove();
-      if(!r.ok){bub("error","Coach couldn't answer: "+((r.d&&r.d.error&&r.d.error.message)||"the request was rejected."));return;}
-      var out=(r.d.content&&r.d.content[0]&&r.d.content[0].text)||"(empty response)";
-      S.chat.push({role:"assistant",text:out});saveC();bub("assistant",out);})
-    .catch(function(err){th.remove();
-      bub("error","Couldn't reach Anthropic's API from this browser. An extension, firewall or ad-blocker may be blocking it. ("+err.message+")");})
-    .finally(function(){sb.disabled=false;});
-  }
-}
-
 /* ======================= SETTINGS / BACKUP ======================= */
-var APP_BUILD=9,APP_VER="Dec 10 · build 9";
+var APP_BUILD=13,APP_VER="Dec 12 · build 13";
 /* Self-update: phones keep an old copy of this page (Safari tabs, the browser cache). On every open,
    fetch the live file from GitHub, skipping all caches; if it has a newer build number, reload into it.
    Your data lives in this browser's storage, not in the page, so nothing is lost. */
 function checkForUpdate(){
   if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
-  fetch(location.pathname+"?check="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";})
+  fetch(location.pathname+"?check="+Date.now(),{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"}).then(function(r){return r.ok?r.text():"";})
   .then(function(t){
+    if(Object.keys(unsaved).length)return;
     var m=/var APP_BUILD=(\d+)/.exec(t||"");if(!m||Number(m[1])<=APP_BUILD)return;
     var key="bevelLocal_updatedTo";
     try{if(sessionStorage.getItem(key)===m[1])return;sessionStorage.setItem(key,m[1]);}catch(e){}
@@ -5047,7 +5145,7 @@ function openTopDays(){
       if(sub){var sd=el("div",null,sub);sd.style.cssText="font-size:12.5px;color:var(--ink3);margin-top:1px";k.appendChild(sd);}
       var v=el("div","v",x.v+"%");v.style.color=col;v.style.fontSize="17px";
       r.appendChild(n);r.appendChild(k);r.appendChild(v);
-      r.addEventListener("click",function(){S.viewDate=e.date===today()?null:e.date;closeSheet();renderAll();go("home");});
+      r.addEventListener("click",function(){S.viewDate=e.date===today()?null:e.date;closeSheet();renderAll(true);go("home");});
       kv.appendChild(r);});
     h.appendChild(kv);closeBtn(h);
   });
@@ -5071,7 +5169,6 @@ function openSettings(){
     row("Max heart rate","se-maxhr","number",maxHR(),"Sets your heart-rate zones for Strain. Bevel uses 194 for you. Re-import after changing it.");
     row("Sleep you need","se-need","number",Math.round((S.settings.sleepNeedMin||481)),"In minutes. Bevel shows this as \"Tonight's sleep needed\" — 481 is 8h 1m.");
     row("Sleep goal","se-goal","number",sleepGoal(),"In minutes. Sleep Bank counts against this, like Bevel's Sleep Goal — yours is 7h 30m (450).");
-    row("Target wake time","se-wake","time",S.settings.wakeTarget||"07:00");
     row("Daily step target","se-steps","number",S.settings.stepGoal||10000);
     row("Weight unit","se-unit","select",S.settings.weightUnit,null,[["lb","Pounds (lb)"],["kg","Kilograms (kg)"]]);
     row("Appearance","se-theme","select",S.settings.theme,null,[["light","Light"],["dark","Dark"],["system","Match system"]]);
@@ -5083,7 +5180,6 @@ function openSettings(){
       var mh=parseInt($("se-maxhr").value,10);S.settings.maxHR=(mh>=120&&mh<=240)?mh:194;
       var nd=parseInt($("se-need").value,10);S.settings.sleepNeedMin=nd>0?nd:481;
       var gl=parseInt($("se-goal").value,10);S.settings.sleepGoalMin=gl>=180&&gl<=720?gl:450;
-      S.settings.wakeTarget=$("se-wake").value||"07:00";
       var sg=parseInt($("se-steps").value,10);S.settings.stepGoal=sg>0?sg:10000;
       S.settings.weightUnit=$("se-unit").value;S.settings.theme=$("se-theme").value;
       saveS();applyTheme();renderAll();
@@ -5101,35 +5197,6 @@ function openSettings(){
     var rb=el("button","btn sec wide","Refresh automatically on iPhone");rb.style.marginTop="10px";
     rb.addEventListener("click",shortcutSheet);cr.appendChild(rb);h.appendChild(cr);
 
-    var c2=el("div","card");
-    c2.appendChild(Object.assign(el("div","stept"),{textContent:"AI Coach"}));
-    var kd=el("div","fld");kd.appendChild(el("label",null,"Anthropic API key"));
-    var ki=el("input");ki.type="password";ki.id="se-key";ki.value=S.settings.apiKey||"";ki.placeholder="sk-ant-…";
-    kd.appendChild(ki);kd.appendChild(el("div","hint","Get one at console.anthropic.com. Saved only in this browser — treat it like a password."));
-    c2.appendChild(kd);
-    var md=el("div","fld");md.appendChild(el("label",null,"Model"));
-    var ms=el("select");ms.id="se-model";
-    [["claude-sonnet-5-5","Claude Sonnet 5.5 — balanced"],
-     ["claude-opus-5-5","Claude Opus 5.5 — most capable"],
-     ["claude-sonnet-4-5-20250929","Claude Sonnet 4.5"],
-     ["claude-opus-4-1-20250805","Claude Opus 4.1"],
-     ["claude-haiku-4-5-20251001","Claude Haiku 4.5 — fastest"],
-     ["custom","Other — type a model ID…"]].forEach(function(o){
-      var op=el("option",null,o[1]);op.value=o[0];ms.appendChild(op);});
-    ms.value=S.settings.model;md.appendChild(ms);
-    // newer models appear all the time, so any model ID can be typed in
-    var cm=el("input");cm.id="se-custom";cm.type="text";cm.placeholder="e.g. claude-sonnet-5-5";cm.value=S.settings.customModel||"";
-    cm.setAttribute("autocapitalize","off");cm.setAttribute("autocorrect","off");cm.spellcheck=false;cm.style.marginTop="8px";
-    function showCm(){cm.style.display=ms.value==="custom"?"block":"none";}
-    ms.addEventListener("change",showCm);showCm();md.appendChild(cm);c2.appendChild(md);
-    var kb=el("button","btn wide","Save key");
-    kb.addEventListener("click",function(){
-      S.settings.apiKey=$("se-key").value.trim();S.settings.model=$("se-model").value;
-      S.settings.customModel=$("se-custom").value.trim();saveS();
-      var s=$("keyStat");s.className="stat ok";s.textContent=S.settings.apiKey?"Coach is ready.":"Key cleared.";
-      setTimeout(function(){s.textContent="";s.className="";},2400);});
-    c2.appendChild(kb);var ks=el("div");ks.id="keyStat";c2.appendChild(ks);
-    h.appendChild(c2);
     var ver=el("div",null,"Bevel Local · version "+APP_VER);ver.style.cssText="text-align:center;font-size:12px;color:var(--ink3);margin-top:14px";
     h.appendChild(ver);closeBtn(h);
   });
@@ -5138,18 +5205,13 @@ function openBackup(){
   openSheet(function(h){
     sheetTitle(h,"Backup & privacy","Your data lives only in this browser. Clearing site data, switching browser or changing device means it's gone — export regularly.");
     var c=el("div","card");
-    var lr=el("div","lrow");var lb=el("div","b");
-    lb.appendChild(el("div","t","Include API key in backup"));
-    lb.appendChild(el("div","s","Off by default so the file is safe to store anywhere."));
-    lr.appendChild(lb);
-    var cb=el("input");cb.type="checkbox";cb.id="bkKey";cb.style.cssText="width:18px;height:18px;accent-color:var(--sleep)";
-    lr.appendChild(cb);c.appendChild(lr);
+    c.appendChild(el("div","disc","Backups contain your private records, preferences and calibration entries. Keep the file somewhere private."));
     var br=el("div","brow");br.style.marginTop="10px";
     var ex=el("button","btn sec","Export backup");ex.style.flex="1";
     ex.addEventListener("click",function(){
-      var out=Object.assign({},S.settings);if(!cb.checked)out.apiKey="";
+      var out=preferences(S.settings);
       var payload={app:"bevel-local",version:3,exportedAt:new Date().toISOString(),
-        entries:S.entries,settings:out,chat:S.chat,labs:S.labs,calib:S.calib};
+        entries:S.entries,settings:out,labs:S.labs,calib:S.calib};
       var url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
       var a=el("a");a.href=url;a.download="bevel-local-"+today()+".json";
       document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
@@ -5164,7 +5226,7 @@ function openBackup(){
 
     var pc=el("div","card");
     var p=el("p");p.style.cssText="margin:0;font-size:13.5px;color:var(--ink2);line-height:1.65";
-    p.textContent="Everything is written to this browser's local storage on this device. There is no account, no server and no analytics. The only time data leaves is when you send a coach message: that request goes from your browser straight to Anthropic's API and nothing in between stores it.";
+    p.textContent="Health records stay in this browser. The app checks its own page for updates without sending your readings. Export creates a file on your device.";
     pc.appendChild(p);h.appendChild(pc);
 
     var dz=el("div","card");
@@ -5182,7 +5244,8 @@ function openBackup(){
     yes.addEventListener("click",function(){
       Object.keys(K).forEach(function(k){localStorage.removeItem(K[k]);});
       OLD.forEach(function(o){localStorage.removeItem(o.e);localStorage.removeItem(o.s);localStorage.removeItem(o.c);});
-      S.entries=[];S.chat=[];S.labs=[];S.calib={rec:{},sleep:{},m:{},energy:{}};S.settings=Object.assign({},DEF);
+      unsaved={};$("storageWarning").hidden=true;S.viewDate=null;closeTrend();closeDetail();
+      S.entries=[];S.labs=[];S.calib={rec:{},sleep:{},m:{},energy:{}};S.settings=Object.assign({},DEF);
       applyTheme();renderAll();closeSheet();toast("All local data erased.");});
     dz.appendChild(er);dz.appendChild(conf);h.appendChild(dz);
     h.appendChild(el("div","disc","Bevel Local is an independent personal project inspired by the Bevel health app. It isn't affiliated with, endorsed by or connected to Bevel or Finerpoint, Inc."));
@@ -5197,20 +5260,22 @@ function applyTheme(){
     document.documentElement.setAttribute("data-theme",d?"dark":"light");}
   else document.documentElement.setAttribute("data-theme",t);
   var m=document.querySelector('meta[name="theme-color"]');
-  if(m)m.setAttribute("content",document.documentElement.getAttribute("data-theme")==="dark"?"#0B0B0D":"#F2F2F7");
+  if(m)m.setAttribute("content",document.documentElement.getAttribute("data-theme")==="dark"?"#1c1d21":"#F6F6FA");
   $("menuBtn").textContent=S.settings.initials||"ME";
 }
 $("themeBtn").addEventListener("click",function(){
   S.settings.theme=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
-  saveS();applyTheme();renderAll();});
+  saveS();applyTheme();});
 function go(tab){
   S.tab=tab;
   document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("on",s.id==="s-"+(tab==="home"?"home":"bio"));});
   document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===tab);});
   if(tab==="bio"){renderBio();renderBiomarkers();}
-  window.scrollTo({top:0});
+  navMode(false);window.scrollTo({top:0});
 }
-$("tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-tab]");if(b)go(b.dataset.tab);});
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-tab]");if(!b)return;
+  if(!$("dock").classList.contains("expanded")&&!$("detailPage").classList.contains("on")){navMode(true);return;}
+  selectTab(b.dataset.tab);});
 // a nudge on Home when your last backup is over 2 weeks old (your data only lives in this browser)
 function backupNag(){
   var old=$("bkNag");if(old)old.remove();
@@ -5227,7 +5292,25 @@ function backupNag(){
   x.addEventListener("click",function(){S.settings.nagSnooze=addDays(today(),3);saveS();c.remove();});c.appendChild(x);
   var home=$("s-home");home.insertBefore(c,home.firstChild);
 }
-function renderAll(){bust();renderHome();backupNag();if(S.tab==="bio"){renderBio();renderBiomarkers();}if(HSV)renderHsMetric();}
+var renderedDay=null,renderedSlot=null;
+function renderAll(reuse){
+  var d=today(),slot=nowSlot();
+  if(!reuse||d!==renderedDay||slot!==renderedSlot)bust();
+  renderedDay=d;renderedSlot=slot;
+  renderHome();backupNag();
+  var page=$("detailPage");
+  if(page.classList.contains("on")){
+    if(waitingForSync())closeDetail();
+    else openDetail(page.dataset.metric,true);
+  }
+  if(S.tab==="bio"){renderBio();renderBiomarkers();}
+  if(HSV)renderHsMetric();else if(TV)renderTrend();
+}
+function refreshClock(){
+  if(document.visibilityState==="hidden")return;
+  if(renderedDay!==today()||renderedSlot!==nowSlot())renderAll();
+}
+setInterval(refreshClock,60000);
 
 try{
   var ic=$("appIcon").getAttribute("href");
@@ -5241,7 +5324,7 @@ try{
 
 applyTheme();if(!consumeBl()){consumeSync();renderAll();go("home");}
 setTimeout(checkForUpdate,600);
-document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")checkForUpdate();});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"){refreshClock();checkForUpdate();}});
 if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: dark)");
   if(mq.addEventListener)mq.addEventListener("change",function(){if(S.settings.theme==="system")applyTheme();});}
 // read-only hook for checking the numbers from the browser console
