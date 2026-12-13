@@ -606,7 +606,7 @@
   .nav{z-index:76;bottom:0;padding:20px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg))}
   .nav .in{align-items:center;gap:9px;max-width:390px;position:relative}
   .nav button{cursor:pointer}
-  .nav .tabs{border:1px solid var(--hair2);box-shadow:0 3px 12px #0002;background:color-mix(in srgb,var(--card3) 87%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+  .nav .tabs,.nav .quickAdd{border:1px solid var(--hair2);box-shadow:0 3px 12px #0002;background:color-mix(in srgb,var(--card3) 87%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
   .nav .tabs{flex:1;max-width:290px;height:58px;padding:4px}
   .nav .tabs button{justify-content:center;gap:2px;font-size:12px;color:var(--ink3)}
   .nav .tabs button.on{background:var(--hair2);color:var(--ink)}
@@ -695,6 +695,130 @@
   .dayPlot .schart{overflow:visible}.dayPlot .sline{height:auto}
   @media(max-width:360px){.zrow{padding:12px 7px;font-size:12px}.zrow .r{font-size:11px}.stress-gauge:not(.dial){width:74px;height:74px}.hmc{padding:10px}.trow .k{font-size:13px}.trow .s{font-size:12px}.duo .b .v{font-size:20px}}
 
+  /* Training */
+  .nav .tabs{max-width:355px}
+  .nav .quickAdd{pointer-events:auto;flex:0 0 56px;height:56px;padding:0;display:grid;place-items:center;
+    border-radius:50%;color:var(--ink);touch-action:manipulation}
+  .nav .quickAdd:active{background:var(--card2)}
+  .nav .quickAdd svg{width:26px;height:26px}
+  .ft{--ember:#b74815;--glow:#ff9354;--ocean:#147e76;--mint:#71d8c5;--soft:color-mix(in srgb,var(--glow) 15%,var(--card));font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  :root[data-theme="dark"] .ft{--ember:#ffad7a;--ocean:#7cdec9}
+  .ft button,.ft select{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ft button:not(.btn){color:inherit;font-size:14px;background:none;border:0;line-height:1.24;margin:0;padding:0;font-weight:550}
+  .ft button:active{opacity:.72}
+  .ft button:focus-visible,.ft input:focus,.ft select:focus{outline:2px solid var(--glow);outline-offset:1px}
+  .ft .ftitle{font-size:29px;font-weight:715;letter-spacing:-.045em;margin:4px 0 8px;line-height:1.2}
+  .ft .fline,.ft .factions,.ft .fchips,.ft .fplan,.ft .frun,.ft .frow{display:flex;align-items:center;gap:10px}
+  .ft .fline,.ft .fplan{justify-content:space-between}
+  .ft .fhead{font-size:20px;font-weight:670;letter-spacing:-.035em}
+  .ft .fname,.ft button.fmovename{font-size:16px;letter-spacing:-.024em;font-weight:620;text-align:left;line-height:1.35}
+  .ft button.fmovename{font-size:18px;min-height:32px}
+  .ft .fsub,.ft .fmuted{font-size:12.5px;line-height:1.45;color:var(--ink3);font-weight:450}
+  .ft .fmuted{margin:10px 1px 15px}
+  .ft .fgrow{flex:1;min-width:0}
+  .ft button.flink{color:var(--ember);min-height:43px;font-weight:580;flex-shrink:0;padding:0 3px}
+  .ft button.fred{display:block;color:var(--bad)}
+  .ft .fseg{display:flex;padding:3px;border-radius:22px;background:var(--seg-bg);margin:9px 0 15px}
+  .ft .fseg button{flex:1;border-radius:19px;font-size:13px;min-height:36px;letter-spacing:-.014em;color:var(--ink2)}
+  .ft .fseg button.fsel{background:var(--seg-on);color:var(--ink);box-shadow:0 1px 5px #0001;font-weight:610}
+  .ft .fweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:5px 0 18px}
+  .ft button.fday{border-radius:24px;display:grid;place-items:center;padding:8px 0 6px;font-size:11px;color:var(--ink3)}
+  .ft .fnum{font-weight:620;font-size:16px;color:var(--ink);margin:4px auto}
+  .ft .fdots{display:flex;gap:3px;height:5px}
+  .ft .fdots div{border-radius:5px;background:var(--glow);width:5px}
+  .ft .fdots .cardio{background:var(--ocean)}
+  .ft button.factive{color:var(--ember);background:var(--soft)}
+  .ft .factive .fnum{color:var(--ember)}
+  .ft .fcard{background:var(--card);box-shadow:var(--sh);padding:15px 16px;border-radius:21px;margin:10px 0 14px}
+  .ft .fhero{background-image:radial-gradient(ellipse at 5% -15%,color-mix(in srgb,var(--glow) 18%,transparent),transparent 65%)}
+  .ft .ftotals{display:grid;grid-template-columns:1fr 1fr 1.55fr;text-align:center;margin:14px 0 18px}
+  .ft .ftotals>div+div{border-left:1px solid var(--hair2)}
+  .ft .fbig{font-size:clamp(20px,6.4vw,28px);font-weight:630;letter-spacing:-.045em}
+  .ft .factions{margin-top:12px}
+  .ft button.fprimary{background:linear-gradient(112deg,#ffb876,#ff9366);color:#3e2014;flex:1;border-radius:25px;min-height:47px;font-weight:650;font-size:16px;width:100%}
+  .ft button.faqua{background:linear-gradient(112deg,#92e2ce,#5dd0bf);color:#103d39}
+  .ft .fspace,.ft button.fspace{margin-top:15px}
+  .ft .frows{padding:0 15px}
+  .ft .frow,.ft .fplan{min-height:64px}
+  .ft button.frow,.ft button.frun,.ft button.fmuscle{padding:13px 0;text-align:left;width:100%}
+  .ft button.frun{flex:1;min-width:0}
+  .ft .frow+.frow,.ft .fplan+.fplan,.ft .fmuscle+.fmuscle{border-top:1px solid var(--hair)}
+  .ft .fico{display:grid;place-items:center;flex:none;--tint:var(--ocean);width:39px;height:39px;background:color-mix(in srgb,var(--tint) 16%,transparent);color:var(--tint);border-radius:14px}
+  .ft .fico svg{width:23px;height:23px}
+  .ft .fchev{font-size:22px;color:var(--ink4)}
+  .ft .fin{border:1px solid var(--hair);border-radius:13px;padding:11px;width:100%;min-width:0;background:var(--card2);font-size:16px;color:var(--ink);min-height:44px}
+  .ft .fchips{gap:5px;flex-wrap:wrap}
+  .ft button.fchip,.ft button.fadd{background:var(--card2);border-radius:14px;padding:8px 11px;font-size:13px;min-height:37px}
+  .ft .fchoices{margin:10px 0}
+  .ft button.fchosen{background:var(--soft);color:var(--ember)}
+  .ft .fexercise{padding:15px 12px}
+  .ft .fgrid{display:grid;grid-template-columns:26px 1.18fr 1.3fr 1fr 1fr 39px;align-items:center;gap:4px;text-align:center;min-height:48px}
+  .ft .fcap{font-size:12px;color:var(--ink3);min-height:29px}
+  .ft .fgrid .fin{padding:4px 0;min-height:40px;text-align:center;border-radius:10px;font-weight:550;letter-spacing:-.04em}
+  .ft .fgrid .fin:focus{background:var(--card)}
+  .ft .fgrid button{min-height:40px;color:var(--ink2)}
+  .ft button.flast{font-size:11.5px;color:var(--ink3);opacity:1;letter-spacing:-.045em}
+  .ft button.fcheck{border-radius:13px;background:var(--card2);display:grid;place-items:center;color:var(--ink4)}
+  .ft .fcheck svg{width:21px;height:21px}
+  .ft .fchecked button.fcheck{background:var(--mint);color:#143f33}
+  .ft .fchecked .fin{background:color-mix(in srgb,var(--mint) 10%,transparent);color:var(--ocean);border-color:transparent}
+  .ft button.fadd{width:100%;margin-top:9px;min-height:39px}
+  .ft .fsummary{padding:9px 0;border-bottom:1px solid var(--hair);font-size:15px}
+  .ft .ffield{display:block;margin-top:10px;min-width:0}
+  .ft .ffield .fin{margin-top:4px}
+  .ft .ffields{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  .ft .ftimer{background-image:radial-gradient(ellipse at top center,#60dacc29,transparent 70%);text-align:center;padding:22px 16px 16px}
+  .ft .ftimer .fname{text-align:center;color:var(--ocean)}
+  .ft .fclock{font-size:clamp(42px,15vw,68px);font-weight:580;letter-spacing:-.06em;margin:6px 0 12px}
+  .ft .ftrack{display:flex;gap:3px;margin-bottom:10px}
+  .ft .ftrack>div,.ft .fmtrack{background:var(--track);border-radius:12px;overflow:hidden;height:8px}
+  .ft .ftrack>div>div,.ft .fmtrack>div{height:100%;border-radius:12px;background:var(--mint)}
+  .ft .ftrack .feasy>div{background:var(--glow)}
+  .ft .fmtrack{margin:8px 0}
+  .ft .fmuscle .fline{flex-wrap:wrap;gap:4px}
+  .ft .fchart{display:flex;align-items:stretch;gap:5px;height:125px;touch-action:pan-y;margin:7px 0 11px;background:repeating-linear-gradient(to top,var(--hair) 0 1px,transparent 1px 25%)}
+  .ft button.fbar{flex:1;display:flex;align-items:flex-end;justify-content:center;background:none}
+  .ft .fbar div{width:100%;max-width:29px;border-radius:8px 8px 3px 3px;background:var(--soft)}
+  .ft .fbar.fchosen div{background:linear-gradient(var(--glow),#ef7545)}
+  @media(max-width:360px){.ft .fexercise{padding:12px 7px}.ft .fgrid{grid-template-columns:21px 1fr 1.15fr 1fr 1fr 33px;gap:3px}.ft .fseg button{font-size:12px}.ft .fcard.fhero{padding:12px}}
+  .ft .ftarget{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:6px 0}
+  .ft .ftarget .fin{width:113px;text-align:center}
+  .ft .fguide{font-size:13px;color:var(--ink3);padding:7px 0 5px}
+  .ft .fguide summary{cursor:pointer}
+  .ft .fexercise{scroll-margin-top:calc(80px + env(safe-area-inset-top))}
+  .ft .fin:disabled{opacity:.74}
+  .ft .frows .fplan .flink{min-width:44px}
+
+  .ft{--rise:#11715c;--fall:#b84247;--dim:#6c6c74}
+  :root[data-theme="dark"] .ft{--rise:#76dac0;--fall:#ff9c96;--dim:#b0b0bc}
+  .ft .fsub,.ft .fmuted,.ft .fcap,.ft button.flast{color:var(--dim)}
+  .ft .fhero{background-image:none}
+  .ft button.fprimary{background:var(--ink);color:var(--card);font-size:15px}
+  .ft button.faqua{background:var(--card2);border:1px solid var(--hair);color:var(--ink)}
+  .ft .fplan .fico{background:var(--card2);color:var(--ink2);border-radius:50%;width:34px;height:34px}
+  .ft .fplan .fico svg{width:19px}
+  .ft .fperiod .ftotals{grid-template-columns:1fr 1.3fr 1.6fr;margin:17px 0 13px}
+  .ft .fperiod .fbig{font-size:clamp(19px,5.4vw,24px);margin:2px 0}
+  .ft .fdelta{font-size:12px;color:var(--ink2)}
+  .ft .fperiod>.fsub{font-size:11.5px}
+  .ft .fpairs{padding:12px 14px}
+  .ft .fpairs .fseg{margin:0 0 10px;background:var(--card3)}
+  .ft .fpairs>.fsub{font-size:12px}
+  .ft button.fpair{width:100%;text-align:left;display:flex;align-items:center;gap:8px;padding:14px 0}
+  .ft button.fpair+.fpair,.ft .fpairs .fguide{border-top:1px solid var(--hair)}
+  .ft .fpairend{text-align:right;max-width:39%}
+  .ft .fpoints{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .ft .fpoints .fsub,.ft .fcurrent{font-size:14px;letter-spacing:-.02em}
+  .ft .fcurrent,.ft .fstatus{font-size:14px;font-weight:600}
+  .ft .fstatus{color:var(--ink2)}
+  .ft .f-up{color:var(--rise)}.ft .f-down{color:var(--fall)}
+  .ft .fpairend .fsub,.ft .fpoints{margin-top:4px}
+  .ft .fguide,.ft .flogbook summary{padding:13px 0 5px;color:var(--dim);font-size:13px;cursor:pointer}
+  .ft .flogbook summary{font-size:16px;font-weight:580;padding:10px 0;color:var(--ink2)}
+  .ft .fchart .fbar div{background:var(--hair2)}
+  .ft .fchart .fbar.fchosen div{background:var(--ember)}
+  .ft .fcompare{font-size:13px;margin:9px 0;line-height:1.4}
+  .ft .fcompare strong{font-weight:600}
 </style>
 </head>
 <body>
@@ -746,6 +870,7 @@
     <p class="disc">Bevel Local is a personal tracking tool, not a medical device. Scores are estimates from your own data — see any score's explanation for exactly how it's worked out.</p>
   </section>
 
+  <section class="screen ft" id="s-fitness" aria-label="Fitness"></section>
   <!-- ============ BIOLOGY ============ -->
   <section class="screen" id="s-bio">
     <div class="card" style="padding-bottom:8px">
@@ -796,9 +921,13 @@
   <div class="tabs" id="tabs">
     <button data-tab="home" class="on" aria-label="Home" aria-current="page">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 3 10.6V21h6v-6h6v6h6V10.6z"/></svg>Home</button>
+    <button data-tab="fitness" aria-label="Fitness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6.5v11M3 9v6M18 6.5v11M21 9v6M6 12h12"/></svg>Fitness</button>
     <button data-tab="bio" aria-label="Biology">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8.5-5.3-8.5-11A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 20.5 10c0 5.7-8.5 11-8.5 11z"/></svg>Biology</button>
   </div>
+  <button type="button" class="quickAdd" id="quickAdd" aria-label="Log weight, body fat or a strength workout" aria-haspopup="dialog">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
+  </button>
 </div></nav>
 
 <div class="backdrop" id="backdrop"><div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div></div>
@@ -896,8 +1025,14 @@ function dstrN(n){var d=new Date(n*86400000);return d.getUTCFullYear()+"-"+pad2(
 function addDays(s,k){return dstrN(dnum(s)+k);}
 function nowSlot(){var d=new Date();return Math.floor((d.getHours()*60+d.getMinutes())/15);}
 
+// Keep measurements available in Biology without treating them as a watch sync.
+function manualMeasurementsOnly(e){
+  return !!e&&(has(e.weight)||has(e.bodyFat)||e.strLog)&&!e.syncAt&&!e.hs&&!e.h5&&!e.hb&&!e.zoneMin&&
+    !(e.sessions&&e.sessions.length)&&!(e.workouts&&e.workouts.length)&&!has(e.asleepMin)&&!has(e.hrSleep)&&
+    !has(e.hrDay)&&!has(e.hrvSleep)&&!has(e.hrvSDNN)&&!has(e.steps)&&!has(e.exerciseMin)&&!has(e.activeKJ);
+}
 function last(){for(var i=S.entries.length-1;i>=0;i--){var e=S.entries[i];
-  if(has(e.asleepMin)||has(e.steps)||has(e.hrvSleep)||has(e.weight)||e.hs)return e;}return null;}
+  if(has(e.asleepMin)||has(e.steps)||has(e.hrvSleep)||e.hs||e.syncAt||e.h5||e.zoneMin||e.hb||has(e.hrvSDNN)||has(e.hrDay)||has(e.hrSleep)||has(e.weight)&&!manualMeasurementsOnly(e))return e;}return null;}
 function entryFor(d){
   if(!CACHE.idx){CACHE.idx={};S.entries.forEach(function(e){CACHE.idx[e.date]=e;});}
   return CACHE.idx[d]||null;
@@ -1594,7 +1729,7 @@ function energyTracks(P,trace){
   S.entries.forEach(function(e){if(e.hs&&!first)first=e.date;if(e.hs||e.sessions)lastD=e.date;});
   if(!first)return T;
   if(P.from&&P.from>first)first=P.from;
-  var td=today();if(lastD<td&&entryFor(td))lastD=td;
+  var td=today();if(lastD<td&&entryFor(td)&&!manualMeasurementsOnly(entryFor(td)))lastD=td;
   // where each sleep session ends, in 15-minute slots
   var ends={},cover={};
   S.entries.forEach(function(x){(x.sessions||[]).forEach(function(s){
@@ -1631,7 +1766,7 @@ function energyTracks(P,trace){
   return T;
 }
 function energyBank(e){
-  if(!e)return null;
+  if(!e||manualMeasurementsOnly(e))return null;
   var tr=energyTracks()[e.date];if(!tr)return null;
   var v=Math.round(e.date===today()&&tr.series[nowSlot()]!==null&&tr.series[nowSlot()]!==undefined?tr.series[nowSlot()]:tr.end);
   return {value:v,charged:Math.round(tr.charged),drained:Math.round(tr.drained),track:tr,
@@ -2403,9 +2538,13 @@ function renderHome(){
   if(newDay){
     var wb=el("div","viewing");
     var wt=el("div");wt.innerHTML="<b>Waiting for today's data.</b> Open the Shortcut to sync.";
-    var wbtn=el("button",null,yd.date===addDays(today(),-1)?"See yesterday":"See "+sdate(yd.date));
-    wbtn.addEventListener("click",function(){S.viewDate=yd.date;S.calMonth=null;renderAll(true);});
-    wb.appendChild(wt);wb.appendChild(wbtn);vb.appendChild(wb);
+    wb.appendChild(wt);
+    if(yd){
+      var wbtn=el("button",null,yd.date===addDays(today(),-1)?"See yesterday":"See "+sdate(yd.date));
+      wbtn.addEventListener("click",function(){S.viewDate=yd.date;S.calMonth=null;renderAll(true);});
+      wb.appendChild(wbtn);
+    }
+    vb.appendChild(wb);
   }
   if(needsReimport()){
     var rb2=el("div","viewing");rb2.style.background="rgba(255,149,0,.12)";
@@ -2912,7 +3051,7 @@ function bigRing(val,c1,c2,label,zone,stops){
 
 function waitingForSync(){
   var e=!S.viewDate&&last();
-  return !!e&&e.date<today();
+  return !S.viewDate&&(e?e.date<today():!!manualMeasurementsOnly(entryFor(today())));
 }
 function syncHint(){
   toast("Waiting for today’s sync. Choose a past day to see its scores.");
@@ -4705,7 +4844,7 @@ function drawCal(host){
   });
   foot.appendChild(info);host.appendChild(foot);
 }
-$("hdrDate").addEventListener("click",openCalendar);
+$("hdrDate").addEventListener("click",function(){if(S.tab==="fitness")fitPickDay();else openCalendar();});
 
 /* ======================= MENU ======================= */
 function menuItem(host,icon,label,fn){
@@ -4869,6 +5008,7 @@ function restoreBackup(file,ctx){
         saveCalibration();}
       if(Array.isArray(d.labs)){var ids={};S.labs.forEach(function(t){ids[t.id]=1;});
         d.labs.forEach(function(t){if(t&&t.id&&!ids[t.id])S.labs.push(t);});saveL();}
+      if(d.fitness)fitRestore(d.fitness);
       if(d.settings){S.settings=Object.assign({},DEF,S.settings,preferences(d.settings));saveS();}
       applyTheme();renderAll();
       setStat(ctx,true,"Restored "+d.entries.length+" entries.");
@@ -4963,7 +5103,16 @@ function shortcutSheet(){
   });
 }
 
-/* ---- Biology measurements ---- */
+/* ---- Quick entry works before the first watch sync. ---- */
+$("quickAdd").addEventListener("click",function(){
+  openSheet(function(h){
+    sheetTitle(h,"Quick log");
+    menuItem(h,"scale","Weight",function(){openOneLog("weight");});
+    menuItem(h,"drop","Body Fat",function(){openOneLog("bodyFat");});
+    menuItem(h,"dumbbell","Strength Workout",function(){openStrengthLog();});
+    closeBtn(h);
+  });
+});
 function openOneLog(field){
   var isW=field==="weight",unit=isW?S.settings.weightUnit:"%";
   openSheet(function(h){
@@ -4971,21 +5120,27 @@ function openOneLog(field){
       :"From a smart scale, gym scan or DEXA. Biological Age uses it as lean body mass (100 − body fat %).");
     var f=el("form");
     var dd=el("div","fld");dd.appendChild(el("label",null,"Date"));
-    var di=el("input");di.type="date";di.max=today();di.value=today();dd.appendChild(di);f.appendChild(dd);
+    var di=el("input");di.type="date";di.required=true;di.max=today();di.value=today();di.setAttribute("aria-label","Date");dd.appendChild(di);f.appendChild(dd);
     var vd=el("div","fld");vd.appendChild(el("label",null,isW?"Weight":"Body fat"));
     var w=el("div","sfx"),inp=el("input");inp.type="number";inp.step="0.1";inp.setAttribute("inputmode","decimal");
+    inp.required=true;inp.min=String(SANE[field][0]);inp.max=String(SANE[field][1]);
+    inp.setAttribute("aria-label",(isW?"Weight":"Body fat")+" ("+unit+")");
     inp.placeholder=isW?(S.settings.weightUnit==="kg"?"75.0":"165.0"):"28.0";
     w.appendChild(inp);w.appendChild(el("span",null,unit));vd.appendChild(w);f.appendChild(vd);
     var save=el("button","btn wide","Save");save.type="submit";f.appendChild(save);
     var st=el("div");f.appendChild(st);h.appendChild(f);
-    function fill(){var ex=entryFor(di.value);inp.value=ex&&has(ex[field])?ex[field]:"";}
+    function fill(){var ex=entryFor(di.value);inp.value=ex&&has(ex[field])?ex[field]:"";st.textContent="";}
     fill();di.addEventListener("change",fill);
     setTimeout(function(){try{inp.focus();}catch(e){}},250);
     f.addEventListener("submit",function(ev){
       ev.preventDefault();
-      var d=di.value||today(),n=pnum(inp.value,field);
+      var d=di.value,n=Number(inp.value);
+      if(!d||d>today()){st.className="stat err";st.textContent="Select today or an earlier date.";return;}
+      if(!isFinite(n)||n<SANE[field][0]||n>SANE[field][1])n=undefined;
       if(n===undefined){st.className="stat err";st.textContent=isW?"Enter a weight.":"Enter a body fat % between 2 and 75.";return;}
-      var o={date:d};o[field]=Math.round(n*10)/10;upsert(o);renderAll();closeSheet();
+      var o={date:d};o[field]=Math.round(n*10)/10;upsert(o);renderAll();
+      if(unsaved[K.entries]){st.className="stat err";st.textContent="Could not save on this device. Export a backup before closing.";return;}
+      closeSheet();
       toast((isW?"Weight ":"Body fat ")+o[field]+(isW?" "+unit:"%")+" saved for "+sdate(d));
     });
     closeBtn(h);
@@ -4993,7 +5148,7 @@ function openOneLog(field){
 }
 
 /* ======================= SETTINGS / BACKUP ======================= */
-var APP_BUILD=14,APP_VER="Dec 12 · build 14";
+var APP_BUILD=17,APP_VER="Dec 13 · build 17";
 /* Self-update: phones keep an old copy of this page (Safari tabs, the browser cache). On every open,
    fetch the live file from GitHub, skipping all caches; if it has a newer build number, reload into it.
    Your data lives in this browser's storage, not in the page, so nothing is lost. */
@@ -5130,13 +5285,13 @@ function openBackup(){
   openSheet(function(h){
     sheetTitle(h,"Backup & privacy","Your data lives only in this browser. Clearing site data, switching browser or changing device means it's gone — export regularly.");
     var c=el("div","card");
-    c.appendChild(el("div","disc","Backups contain your private records, preferences and calibration entries. Keep the file somewhere private."));
+    c.appendChild(el("div","disc","Backups contain your private records, workouts, routines, preferences and calibration entries. Keep the file somewhere private."));
     var br=el("div","brow");br.style.marginTop="10px";
     var ex=el("button","btn sec","Export backup");ex.style.flex="1";
     ex.addEventListener("click",function(){
       var out=preferences(S.settings);
       var payload={app:"bevel-local",version:3,exportedAt:new Date().toISOString(),
-        entries:S.entries,settings:out,labs:S.labs,calib:S.calib};
+        entries:S.entries,settings:out,labs:S.labs,calib:S.calib,fitness:FT};
       var url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
       var a=el("a");a.href=url;a.download="bevel-local-"+today()+".json";
       document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
@@ -5170,12 +5325,845 @@ function openBackup(){
       Object.keys(K).forEach(function(k){localStorage.removeItem(K[k]);});
       OLD.forEach(function(o){localStorage.removeItem(o.e);localStorage.removeItem(o.s);localStorage.removeItem(o.c);});
       unsaved={};$("storageWarning").hidden=true;S.viewDate=null;closeTrend();closeDetail();
+      FT=fitDefaults();FU=fitState();fitStopClock();$("s-fitness").innerHTML="";sheetBody.innerHTML="";
       S.entries=[];S.labs=[];S.calib={rec:{},sleep:{},m:{},energy:{}};S.settings=Object.assign({},DEF);
       applyTheme();renderAll();closeSheet();toast("All local data erased.");});
     dz.appendChild(er);dz.appendChild(conf);h.appendChild(dz);
     h.appendChild(el("div","disc","Bevel Local is an independent personal project inspired by the Bevel health app. It isn't affiliated with, endorsed by or connected to Bevel or Finerpoint, Inc."));
     closeBtn(h);
   });
+}
+
+/* ======================= FITNESS =======================
+   This log is independent of Health samples, calibration and score calculations.
+   A routine is a list of required slots. Each slot has one selected exercise
+   and zero or more substitutes. Starting a session copies its definition. */
+K.fitness="bevelLocal_fitness_v1";
+var FCATALOG={
+  "Chest":["Chest Press","Pec Fly","Bench Press","Dumbbell Press","Cable Fly","Push-up","Chest Dip"],
+  "Upper chest":["Incline Press","Incline Dumbbell Press","Incline Smith Press","Low-to-high Cable Fly"],
+  "Back":["Seated Cable Row","Chest-supported Row","Machine Row","Dumbbell Row","Barbell Row","T-bar Row"],
+  "Lats":["Lat Pulldown","Pull-up","Single-arm Pulldown","Cable Pullover","Chin-up"],
+  "Front delts":["Shoulder Press","Overhead Press","Front Raise"],
+  "Side delts":["Lateral Raise","Cable Lateral Raise","Machine Lateral Raise"],
+  "Rear delts":["Reverse Pec Fly","Face Pull","Rear Delt Row"],
+  "Biceps":["Dumbbell Curl","Preacher Curl","Hammer Curl","Cable Curl","Incline Curl","Bayesian Curl","EZ Bar Curl"],
+  "Triceps":["Triceps Pushdown","Rope Pushdown","Close-grip Bench Press","Triceps Dip"],
+  "Long head":["Overhead Cable Extension","Overhead Dumbbell Extension","Skull Crusher"],
+  "Forearms":["Wrist Curl","Reverse Curl"],
+  "Traps":["Shrug"],
+  "Quads":["Leg Press","Squat","Hack Squat","Leg Extension","Split Squat","Front Squat","Goblet Squat"],
+  "Hamstrings":["Romanian Deadlift","Seated Leg Curl","Lying Leg Curl","Leg Curl"],
+  "Glutes":["Hip Thrust","Glute Bridge","Cable Kickback","Hip Abduction","Step-up","Reverse Lunge"],
+  "Adductors":["Hip Adduction"],
+  "Calves":["Calf Raise","Seated Calf Raise","Standing Calf Raise"],
+  "Lower back":["Back Extension","Deadlift"],
+  "Core":["Cable Crunch","Hanging Knee Raise","Ab Crunch","Reverse Crunch","Ab Wheel"],
+  "Other":[]
+};
+var FGROUP={"Upper chest":"Chest","Long head":"Triceps","Lats":"Back","Front delts":"Shoulders","Side delts":"Shoulders","Rear delts":"Shoulders"};
+var FCOLORS=["#ef965f","#9789f4","#57baa8","#649ded","#e484a1","#d7a348"];
+function fitCopy(o){return JSON.parse(JSON.stringify(o));}
+function fitId(){return "f"+Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
+function fitState(){return {date:null,page:0,session:"",draft:null,shown:"",span:7,metric:0,exercise:"",redraw:true};}
+function fitDefaults(){
+  function plan(id,title,groups){
+    return {id:id,name:title,items:groups.map(function(g){
+      var a=g[0],names=g.slice(1);
+      return {options:names.map(function(n){return {name:n,muscle:a};}),pick:0,count:3};
+    })};
+  }
+  return {plans:[
+    plan("ua","Upper A",[["Chest","Chest Press","Pec Fly"],["Upper chest","Incline Press"],["Back","Seated Cable Row","Chest-supported Row"],["Lats","Lat Pulldown","Pull-up"],["Side delts","Cable Lateral Raise"],["Long head","Overhead Cable Extension"],["Biceps","Preacher Curl","Dumbbell Curl"]]),
+    plan("la","Lower A",[["Quads","Squat","Hack Squat"],["Hamstrings","Romanian Deadlift"],["Quads","Leg Extension"],["Hamstrings","Seated Leg Curl","Lying Leg Curl"],["Calves","Calf Raise"],["Core","Cable Crunch"]]),
+    plan("ub","Upper B",[["Upper chest","Incline Press","Incline Dumbbell Press"],["Chest","Pec Fly","Chest Press"],["Lats","Lat Pulldown","Pull-up"],["Back","Machine Row","Dumbbell Row"],["Rear delts","Reverse Pec Fly"],["Long head","Overhead Cable Extension","Skull Crusher"],["Biceps","Hammer Curl","Cable Curl"]]),
+    plan("lb","Lower B",[["Glutes","Hip Thrust","Glute Bridge"],["Quads","Leg Press","Hack Squat"],["Hamstrings","Lying Leg Curl","Seated Leg Curl"],["Quads","Split Squat"],["Calves","Seated Calf Raise"],["Core","Hanging Knee Raise"]])
+  ],logs:[],custom:[]};
+}
+function fitOption(o){return o&&typeof o.name==="string"&&o.name.trim()&&Object.prototype.hasOwnProperty.call(FCATALOG,o.muscle);}
+function fitValid(o,plan){
+  if(!o||typeof o.id!=="string"||typeof o.name!=="string")return false;
+  if(!plan&&(!/^\d{4}-\d{2}-\d{2}$/.test(o.date)||["cardio","lift"].indexOf(o.kind)<0))return false;
+  if(!plan&&o.kind==="cardio")return [0,1,2].indexOf(o.mode)>=0&&typeof o.elapsed==="number"&&isFinite(o.elapsed)&&o.elapsed>=0;
+  return Array.isArray(o.items)&&o.items.every(function(i){
+    return i&&Array.isArray(i.options)&&i.options.every(fitOption)&&i.options[i.pick]&&
+      typeof i.count==="number"&&i.count>=1&&i.count<=99&&
+      (plan||Array.isArray(i.sets)&&i.sets.every(function(r){return r&&typeof r.w==="string"&&typeof r.r==="string"&&typeof r.p==="string";}));
+  });
+}
+function fitRead(d){
+  if(!d||!Array.isArray(d.plans)||!Array.isArray(d.logs))return fitDefaults();
+  return {plans:d.plans.filter(function(p){return fitValid(p,true);}),logs:d.logs.filter(function(l){return fitValid(l,false);}),custom:Array.isArray(d.custom)?d.custom.filter(fitOption):[]};
+}
+var FT=fitRead(ld(K.fitness,null)),FU=fitState(),FClock=0;
+function fitSave(){sd(K.fitness,FT);}
+function fitRestore(d){
+  if(!Array.isArray(d.plans)||!Array.isArray(d.logs))return;
+  var other=fitRead(d),fresh=localStorage.getItem(K.fitness)===null;
+  if(fresh)FT=other;
+  else{
+    ["plans","logs"].forEach(function(k){other[k].forEach(function(x){
+      if(!FT[k].some(function(l){return l.id===x.id;}))FT[k].push(x);
+    });});
+    other.custom.forEach(function(x){if(!FT.custom.some(function(m){return fitKey(m)===fitKey(x);}))FT.custom.push(x);});
+  }
+  FU=fitState();fitSave();
+}
+function fitDate(){return FU.date||today();}
+function fitHeader(d){
+  $("hdrDateText").textContent=sdate(d);
+  $("relativeDate").textContent=d===today()?"Today":d===addDays(today(),-1)?"Yesterday":pday(d).toLocaleDateString(undefined,{weekday:"long"});
+}
+function fitGo(d){if(d>today())return;FU.date=d===today()?null:d;FU.session="";FU.draft=null;FU.page=0;closeSheet();fitRender(true);}
+function fitBtn(host,txt,fn,cls,aria){
+  var b=el("button",cls||"flink",txt);b.type="button";if(aria)b.setAttribute("aria-label",aria);
+  b.addEventListener("click",fn);host.appendChild(b);return b;
+}
+function fitIcon(k){var a=el("span","fico");a.setAttribute("aria-hidden","true");a.innerHTML=ICO[k];return a;}
+function fitBox(h,c,t){var b=el("div",c,t);h.appendChild(b);return b;}
+function fitRow(h,title,label,fn,icon){
+  var b=fitBtn(h,"",fn,"frow");if(icon)b.appendChild(fitIcon(icon));
+  var a=fitBox(b,"fgrow");fitBox(a,"fname",title);if(label)fitBox(a,"fsub",label);
+  fitBox(b,"fchev","›");return b;
+}
+function fitSheet(title,sub,build){
+  openSheet(function(h){var a=fitBox(h,"ft");sheetTitle(a,title,sub);build(a);closeBtn(a);});
+}
+function fitConfirm(title,sub,label,fn){
+  fitSheet(title,sub,function(a){fitBtn(a,label,function(){closeSheet();fn();},"btn danger wide");});
+}
+function fitInput(h,v,ph,aria,fn,text){
+  var t=el("input","fin");t.type="text";t.value=v==null?"":v;t.placeholder=ph;t.setAttribute("aria-label",aria);t.autocomplete="off";
+  t.maxLength=text?64:8;if(!text)t.setAttribute("inputmode","decimal");
+  t.addEventListener("input",function(){fn(t.value);});t.addEventListener("focus",function(){t.select();});h.appendChild(t);return t;
+}
+function fitSeg(h,labels,on,fn){
+  var seg=fitBox(h,"fseg");
+  labels.forEach(function(t,i){var b=fitBtn(seg,t,function(){fn(i);},i===on?"fsel":"fplain");b.setAttribute("aria-pressed",String(i===on));});
+}
+function fitPickDay(){
+  if(FU.draft){toast("Save or cancel the routine first.");return;}
+  fitSheet("Training date","Choose a day to log or review.",function(h){
+    var date=el("input","fin");date.type="date";date.value=fitDate();date.max=today();date.setAttribute("aria-label","Training date");
+    date.addEventListener("change",function(){if(date.value)fitGo(date.value);});h.appendChild(date);
+    fitBtn(h,"Today",function(){fitGo(today());},"btn wide fspace");
+  });
+}
+function fitKey(x){return x.name.trim().toLowerCase();}
+function fitMove(i){return i.options[i.pick];}
+function fitUnit(){return S.settings.weightUnit==="kg"?"kg":"lb";}
+function fitNum(s){return Number(String(s).trim().replace(",","."));}
+function fitFmt(v){return (Math.round(v*100)/100).toLocaleString(undefined,{maximumFractionDigits:2});}
+function fitWeight(s,a,b){return fitNum(s)*(a===b?1:a==="kg"?2.20462262185:0.45359237);}
+function fitLiftStats(logs,unit){
+  var total={sets:0,reps:0,vol:0,minutes:0,groups:[],moves:[]};
+  function bucket(arr,name){
+    var z=arr.filter(function(x){return x.name===name;})[0];
+    if(!z){z={name:name,sets:0,reps:0,vol:0,parts:[],moves:[],peak:0,topReps:0,effort:0,ratings:0};arr.push(z);}return z;
+  }
+  logs.forEach(function(l){
+    if(l.kind==="cardio"){if(l.done)total.minutes+=Number(l.actual)||0;return;}
+    l.items.forEach(function(i){var x=fitMove(i);
+      i.sets.forEach(function(r){
+        if(!r.ok||r.warm)return;
+        var reps=fitNum(r.r),w=fitWeight(r.w,l.unit,unit);
+        var g=bucket(total.groups,FGROUP[x.muscle]||x.muscle),part=bucket(g.parts,x.muscle),m=bucket(total.moves,x.name);
+        [total,g,part,m,bucket(g.moves,x.name)].forEach(function(z){z.sets++;z.reps+=reps;z.vol+=reps*w;});
+        m.peak=Math.max(m.peak,w);m.topReps=Math.max(m.topReps,reps);
+        if(r.p!==""){m.effort+=fitNum(r.p);m.ratings++;}
+      });
+    });
+  });
+  total.groups.sort(function(a,b){return b.sets-a.sets||b.vol-a.vol;});return total;
+}
+function fitLogs(date,n){
+  var from=addDays(date,1-n);return FT.logs.filter(function(l){return l.date>=from&&l.date<=date;}).sort(function(a,b){return b.date.localeCompare(a.date);});
+}
+function fitTotals(h,s,u){
+  var row=fitBox(h,"ftotals");
+  [[s.sets,"Sets"],[s.reps,"Reps"],[fitFmt(s.vol),"Volume · "+u]].forEach(function(v){
+    var a=fitBox(row,"");fitBox(a,"fbig",v[0]);fitBox(a,"fsub",v[1]);
+  });return row;
+}
+function fitDescribe(l){
+  if(l.kind==="cardio")return (l.done?l.actual+" min":fitFmt(fitDuration(l)/60)+" min planned")+(l.zone?" · Zone "+l.zone:"")+(l.rpe?" · RPE "+l.rpe:"");
+  var t=fitLiftStats([l],l.unit);return t.sets+" sets · "+t.reps+" reps · "+fitFmt(t.vol)+" "+l.unit;
+}
+function fitOpen(l){FU.session=l.id;FU.page=0;FU.date=l.date===today()?null:l.date;closeSheet();fitRender(true);}
+function fitRemove(l){
+  fitConfirm("Delete workout?",l.name+" · "+ldate(l.date)+". This also removes its sets from your totals.","Delete workout",function(){
+    FT.logs=FT.logs.filter(function(x){return x.id!==l.id;});FU.session="";fitSave();fitRender(true);
+  });
+}
+function fitStopClock(){if(FClock){clearInterval(FClock);FClock=0;}}
+function fitRender(top){
+  fitStopClock();var h=$("s-fitness"),d=fitDate();FU.redraw=false;FU.shown=d;h.innerHTML="";fitHeader(d);
+  if(top)window.scrollTo({top:0});
+  if(FU.draft){fitEditor(h,FU.draft);return;}
+  var l=FT.logs.filter(function(x){return x.id===FU.session;})[0];
+  if(l){
+    fitHeader(l.date);
+    var nav=fitBox(h,"fline");
+    fitBtn(nav,"‹  Fitness",function(){FU.session="";fitRender(true);});
+    fitBox(nav,"fsub",ldate(l.date)+" · "+(unsaved[K.fitness]?"Unsaved":l.done?"Completed":"In progress"));
+    if(l.kind==="lift")fitWorkout(h,l);else fitCardio(h,l);
+    return;
+  }
+  var row=fitBox(h,"fline");fitBox(row,"ftitle","Fitness");
+  if(FU.date)fitBtn(row,"Today",function(){fitGo(today());});
+  else fitBox(row,"fsub",pday(d).toLocaleDateString(undefined,{weekday:"long"}));
+  fitSeg(h,["Workout","Muscles","Progress"],FU.page,function(i){FU.page=i;fitRender(true);});
+  if(FU.page===1){fitMuscles(h,d);return;}
+  if(FU.page===2){fitProgress(h,d);return;}
+  var week=fitBox(h,"fweek");
+  for(var j=-6;j<=0;j++)(function(day){
+    var b=fitBtn(week,"",function(){fitGo(day);},day===d?"fday factive":"fday",ldate(day));
+    fitBox(b,"",pday(day).toLocaleDateString(undefined,{weekday:"short"}).slice(0,1));fitBox(b,"fnum",pday(day).getDate());
+    var dots=fitBox(b,"fdots");
+    ["lift","cardio"].forEach(function(k){if(FT.logs.some(function(x){return x.date===day&&x.kind===k;}))fitBox(dots,k);});
+  })(addDays(d,j));
+  var dayLogs=fitLogs(d,1),hero=fitBox(h,"fcard fhero");
+  if(dayLogs.length){
+    var r=fitBox(hero,"fline");
+    fitBox(r,"fname",d===today()?"Today’s training":ldate(d));fitBtn(r,"Breakdown ›",function(){FU.page=1;FU.span=1;fitRender(true);});
+    var t=fitLiftStats(dayLogs,fitUnit());
+    if(t.sets)fitTotals(hero,t,fitUnit());
+  }else{
+    var recent=FT.logs.slice().reverse().filter(function(l){return l.done&&l.date<d;}).sort(function(a,b){return b.date.localeCompare(a.date);})[0];
+    if(recent)fitRow(hero,recent.name,"Last workout · "+sdate(recent.date)+" · "+fitDescribe(recent),function(){fitOpen(recent);});
+    else fitBox(hero,"fname","Start a workout");
+  }
+  dayLogs.forEach(function(x){fitRow(hero,x.name,(x.done?"":"Resume · ")+fitDescribe(x),function(){fitOpen(x);},x.kind==="lift"?"dumbbell":"timer");});
+  FT.logs.filter(function(x){return x.date!==d&&!x.done;}).reverse().slice(0,2).forEach(function(x){fitRow(hero,"Resume "+x.name,sdate(x.date)+" · "+fitDescribe(x),function(){fitOpen(x);},x.kind==="lift"?"dumbbell":"timer");});
+  var actions=fitBox(hero,"factions");
+  fitBtn(actions,"＋  Lift",function(){fitStart(null);},"fprimary");
+  fitBtn(actions,"＋  Cardio",fitCardioPicker,"fprimary faqua");
+  var header=fitBox(h,"fline fspace");fitBox(header,"fhead","Routines");fitBtn(header,"＋  New",function(){fitEditPlan();});
+  var list=fitBox(h,"fcard frows");
+  FT.plans.forEach(function(p,n){
+    var r=fitBox(list,"fplan"),b=fitBtn(r,"",function(){fitStart(p);},"frun","Start "+p.name);
+    var logo=fitIcon("dumbbell");logo.style.setProperty("--tint",FCOLORS[n%FCOLORS.length]);b.appendChild(logo);
+    var label=fitBox(b,"fgrow");fitBox(label,"fname",p.name);
+    fitBox(label,"fsub",p.items.length+" exercises · "+p.items.reduce(function(s,i){return s+i.count;},0)+" sets");
+    fitBtn(r,"Edit",function(){fitEditPlan(p);},"flink","Edit "+p.name);
+  });
+  if(!FT.plans.length)fitBox(list,"fmuted","Build a routine or start an empty lift.");
+  if(!FT.logs.length)fitBox(h,"fmuted","Tap a routine to start. Cardio includes 4 × 4 intervals and a Zone 2 incline walk.");
+}
+function fitEditPlan(p){
+  FU.draft=p?fitCopy(p):{id:fitId(),name:"",items:[]};closeSheet();fitRender(true);
+}
+function fitRecent(id,mode){
+  return FT.logs.filter(function(l){return l.date===fitDate()&&!l.done&&(mode!==undefined?l.kind==="cardio"&&l.mode===mode:l.kind==="lift"&&(l.planId||"")===id);})[0];
+}
+function fitResumeOrNew(l,fn){
+  if(!l){fn();return;}
+  fitSheet("Workout in progress",l.name+" · "+fitDescribe(l),function(h){
+    fitBtn(h,"Resume workout",function(){fitOpen(l);},"btn wide");
+    fitBtn(h,"Start a separate workout",function(){closeSheet();fn();},"flink");
+  });
+}
+function fitSwap(arr,i,j){if(j>=0&&j<arr.length){var a=arr.splice(i,1)[0];arr.splice(j,0,a);}fitRender();}
+function fitExercisePicker(title,chosen,done){
+  fitSheet(title,"Pick an exercise or add your own.",function(h){
+    var list=fitBox(h,"fpick");
+    var q=fitInput(list,"","Search exercises","Search exercises",fill,true);
+    fitBtn(list,"＋  Custom exercise",function(){
+      fitSheet("Custom exercise","Choose the main muscle for your totals.",function(a){
+        var txt=fitInput(a,q.value.trim(),"Exercise name","Exercise name",function(){},true);
+        var target=el("select","fin fspace");target.setAttribute("aria-label","Primary muscle");
+        Object.keys(FCATALOG).forEach(function(k){var opt=el("option",null,k==="Long head"?"Triceps · Long head":k);opt.value=k;target.appendChild(opt);});
+        a.appendChild(target);
+        fitBtn(a,"Add exercise",function(){
+          var x={name:txt.value.trim(),muscle:target.value};
+          if(!x.name){toast("Enter an exercise name.");return;}
+          if(all.some(function(v){return fitKey(v)===fitKey(x);})){toast("That exercise already exists. Use a distinct name.");return;}
+          FT.custom.push(x);fitSave();pick(x);
+        },"btn wide fspace");
+      });
+    });
+    var inside=fitBox(list,""),all=FT.custom.slice();
+    Object.keys(FCATALOG).forEach(function(k){FCATALOG[k].forEach(function(n){all.push({name:n,muscle:k});});});
+    function pick(x){if(chosen.some(function(v){return fitKey(v)===fitKey(x);})){toast("Already an option here.");return;}closeSheet();done(fitCopy(x));}
+    function fill(){
+      inside.innerHTML="";var key=q.value.trim().toLowerCase();
+      all.forEach(function(x){
+        if((x.name+" "+x.muscle+" "+(FGROUP[x.muscle]||"")).toLowerCase().indexOf(key)<0)return;
+        if(chosen.some(function(v){return fitKey(v)===fitKey(x);}))return;
+        fitRow(inside,x.name,x.muscle,function(){pick(x);});
+      });
+      if(!inside.children.length)fitBox(inside,"fmuted","No matching exercises.");
+    }
+    fill();
+  });
+}
+function fitSlot(x){return {options:[x],pick:0,count:3};}
+function fitEditor(h,p){
+  var existing=FT.plans.filter(function(a){return a.id===p.id;})[0];
+  var row=fitBox(h,"fline");
+  fitBtn(row,"Cancel",function(){FU.draft=null;fitRender(true);});
+  fitBox(row,"fname",existing?"Edit routine":"New routine");
+  fitBtn(row,"Save",function(){
+    if(!p.name.trim()||!p.items.length){toast("Add a name and at least one exercise.");return;}
+    p.name=p.name.trim();if(existing)FT.plans[FT.plans.indexOf(existing)]=p;else FT.plans.push(p);
+    FU.draft=null;fitSave();fitRender(true);
+  });
+  fitInput(h,p.name,"Routine name","Routine name",function(v){p.name=v;},true);
+  fitBox(h,"fmuted","Add an exercise for each movement you want to do. Add alternatives within a movement to choose just one.");
+  p.items.forEach(function(item,k){
+    var card=fitBox(h,"fcard"),line=fitBox(card,"fline");
+    fitBox(line,"fname","Exercise "+(k+1));
+    var ar=fitBox(line,"fchips");
+    if(k)fitBtn(ar,"↑",function(){fitSwap(p.items,k,k-1);},"fchip","Move up");
+    if(k<p.items.length-1)fitBtn(ar,"↓",function(){fitSwap(p.items,k,k+1);},"fchip","Move down");
+    item.options.forEach(function(x,j){
+      var r=fitBox(card,"fline");
+      fitBox(r,"fgrow fname",(j?"or  ":"")+x.name);
+      fitBtn(r,"×",function(){
+        if(item.pick>=j)item.pick=Math.max(0,item.pick-1);
+        item.options.splice(j,1);if(!item.options.length)p.items.splice(k,1);fitRender();
+      },"flink","Remove "+x.name);
+    });
+    var target=fitBox(card,"ftarget");
+    fitBox(target,"fsub","Target reps per set");
+    var ti=fitInput(target,item.target||"","e.g. 8–12","Target reps for exercise "+(k+1),function(v){item.target=v.trim();},true);ti.maxLength=15;
+    var bottom=fitBox(card,"fline");
+    fitBtn(bottom,"＋ Alternative",function(){fitExercisePicker("Add an alternative",item.options,function(x){item.options.push(x);fitRender();});});
+    var st=fitBox(bottom,"fchips");
+    fitBtn(st,"−",function(){item.count=Math.max(1,item.count-1);fitRender();},"fchip","Fewer sets");
+    fitBox(st,"fsub",item.count+" sets");fitBtn(st,"+",function(){item.count=Math.min(99,item.count+1);fitRender();},"fchip","More sets");
+  });
+  fitBtn(h,"＋  Add exercise",function(){fitExercisePicker("Add exercise",[],function(x){p.items.push(fitSlot(x));fitRender();});},"btn wide");
+  if(existing)fitBtn(h,"Delete routine",function(){fitConfirm("Delete routine?","Past workouts will stay in your history.","Delete routine",function(){
+    FT.plans.splice(FT.plans.indexOf(existing),1);FU.draft=null;fitSave();fitRender(true);
+  });},"flink fred");
+}
+function fitPrevious(l,i){
+  var key=fitKey(fitMove(i)),out=[],idx=FT.logs.indexOf(l);
+  FT.logs.forEach(function(a,j){
+    if(a.kind!=="lift"||!a.done||a===l||a.date>l.date||(a.date===l.date&&idx>=0&&j>=idx))return;
+    var sets=[];
+    a.items.forEach(function(b){
+      if(fitKey(fitMove(b))!==key)return;
+      b.sets.forEach(function(r){if(r.ok&&!r.warm)sets.push({w:String(Math.round(100*fitWeight(r.w,a.unit,l.unit))/100),r:r.r,p:r.p});});
+    });
+    if(sets.length)out.push({date:a.date,sets:sets,j:j});
+  });
+  out.sort(function(a,b){return b.date.localeCompare(a.date)||b.j-a.j;});return out[0];
+}
+function fitSet(old){return {w:old?old.w:"",r:old?old.r:"",p:"",warm:false,ok:false,edited:false};}
+function fitPopulate(l,i){
+  var prev=fitPrevious(l,i);i.sets=[];
+  for(var j=0;j<i.count;j++)i.sets.push(fitSet(prev&&prev.sets[j]));
+}
+function fitStart(p){
+  var id=p?p.id:"";
+  fitResumeOrNew(fitRecent(id),function(){fitCreateLift(p,id);});
+}
+function fitCreateLift(p,id){
+  var l={id:fitId(),planId:id,date:fitDate(),kind:"lift",unit:fitUnit(),name:p?p.name:"Strength training",items:p?fitCopy(p.items):[],done:false};
+  l.items.forEach(function(i){fitPopulate(l,i);});FT.logs.push(l);fitSave();fitOpen(l);
+  if(!p)fitAddMove(l);
+}
+function fitAddMove(l){fitExercisePicker("Add exercise",[],function(x){
+  var i=fitSlot(x);fitPopulate(l,i);l.items.push(i);fitSave();fitRender();
+  var cards=$("s-fitness").querySelectorAll(".fexercise");if(cards.length)cards[cards.length-1].scrollIntoView({block:"center"});
+});}
+function fitChange(l,i,x,idx){
+  function change(){
+    if(idx<0){i.options.push(x);idx=i.options.length-1;}
+    i.pick=idx;fitPopulate(l,i);fitSave();fitRender();
+  }
+  if(i.sets.some(function(r){return r.ok||r.edited;})){
+    fitSheet("Keep logged sets?","You have entries for "+fitMove(i).name+". You can keep them and do both movements.",function(h){
+      fitBtn(h,"Keep both exercises",function(){
+        var z=fitSlot(fitCopy(x));z.count=i.count;fitPopulate(l,z);l.items.splice(l.items.indexOf(i)+1,0,z);
+        closeSheet();fitSave();fitRender();
+      },"btn wide");
+      fitBtn(h,"Replace and discard these sets",function(){fitConfirm("Discard sets?",fitMove(i).name+" will be replaced by "+x.name+".","Replace exercise",change);},"flink fred");
+    });
+  }else change();
+}
+function fitSaveAs(l){
+  fitSheet("Save as a routine","Saves the exercises, alternatives and number of working sets. Your logged weights stay in history.",function(h){
+    var n=fitInput(h,l.name,"Routine name","Routine name",function(){},true);
+    fitBtn(h,"Save new routine",function(){
+      if(!n.value.trim()||!l.items.length){toast("Add a name and at least one exercise.");return;}
+      var p={name:n.value.trim(),id:fitId(),items:l.items.map(function(i){
+        return {options:fitCopy(i.options),target:i.target||"",pick:i.pick,count:Math.max(1,i.sets.filter(function(x){return !x.warm;}).length)};
+      })};
+      FT.plans.push(p);fitSave();closeSheet();toast("Routine saved.");
+    },"btn wide fspace");
+  });
+}
+function fitWeightText(w){return fitNum(w)===0?"BW":fitFmt(fitNum(w));}
+function fitSetText(r){return fitWeightText(r.w)+" × "+r.r+(r.p!==""?" · RPE "+r.p:"");}
+function fitRpe(s){return s===""||(/^\d{1,2}([.,]\d+)?$/.test(s)&&fitNum(s)>=1&&fitNum(s)<=10);}
+function fitToggle(l,i,r){
+  if(!r.ok){
+    if(!/^\d+([.,]\d+)?$/.test(r.w)||!isFinite(fitNum(r.w))){toast("Enter weight or 0 for bodyweight.");return;}
+    if(!/^\d+$/.test(r.r)||fitNum(r.r)<1){toast("Enter whole reps above zero.");return;}
+    if(!fitRpe(r.p)){toast("RPE is optional. Use 1–10.");return;}
+    r.ok=true;
+    var next=i.sets[i.sets.indexOf(r)+1];
+    if(!r.warm&&next&&!next.edited&&!next.ok&&!next.warm&&!next.r&&!next.w){next.w=r.w;next.r=r.r;}
+  }else r.ok=false;
+  fitSave();fitRender();
+}
+function fitSetMenu(l,i,r,k){
+  fitSheet("Set "+(k+1),fitMove(i).name,function(h){
+    fitRow(h,r.warm?"Make working set":"Make warm-up",r.warm?"Include in totals":"Exclude from working totals",function(){r.warm=!r.warm;closeSheet();fitSave();fitRender();});
+    if(k>0&&!r.ok)fitRow(h,"Copy previous set","Weight and reps",function(){var prev=i.sets[k-1];r.w=prev.w;r.r=prev.r;r.edited=true;closeSheet();fitSave();fitRender();});
+    fitBtn(h,"Remove set",function(){var remove=function(){i.sets.splice(k,1);fitSave();fitRender();};
+      if(r.ok)fitConfirm("Remove completed set?",fitSetText(r),"Remove set",remove);else{closeSheet();remove();}
+    },"flink fred");
+  });
+}
+function fitMoveMenu(l,i,k){
+  fitSheet(fitMove(i).name,fitMove(i).muscle,function(h){
+    fitRow(h,"Rep target",i.target?i.target+" reps per set":"Optional for this session",function(){
+      fitSheet("Rep target","For this exercise only. Leave blank to clear.",function(a){
+        var t=fitInput(a,i.target||"","e.g. 8–12","Rep target",function(){},true);t.maxLength=15;
+        fitBtn(a,"Save",function(){i.target=t.value.trim();fitSave();closeSheet();fitRender();},"btn wide fspace");
+      });
+    });
+    fitRow(h,"Swap exercise","Choose any movement",function(){fitExercisePicker("Swap exercise",i.options,function(x){fitChange(l,i,x,-1);});});
+    fitRow(h,"View progress","History for this exercise",function(){fitHistorySheet(fitMove(i).name,l.date);});
+    function move(j){closeSheet();fitSwap(l.items,k,j);fitSave();}
+    if(k)fitRow(h,"Move up","",function(){move(k-1);});
+    if(k+1<l.items.length)fitRow(h,"Move down","",function(){move(k+1);});
+    fitBtn(h,"Remove exercise",function(){fitConfirm("Remove exercise?","Also removes its sets from this workout.","Remove",function(){l.items.splice(k,1);fitSave();fitRender();});},"flink fred");
+  });
+}
+function fitExercise(h,l,i,k){
+  var x=fitMove(i),prev=fitPrevious(l,i),card=fitBox(h,"fcard fexercise"),r=fitBox(card,"fline");
+  var title=fitBox(r,"fgrow");
+  fitBox(title,"fsub",x.muscle+(i.target?" · "+i.target+" reps":"")+(prev?"  ·  Last "+sdate(prev.date):""));
+  fitBtn(title,x.name,function(){fitHistorySheet(x.name,l.date);},"fmovename");
+  if(l.done){
+    i.sets.forEach(function(z){if(z.ok)fitBox(card,"fsummary",(z.warm?"Warm-up · ":"")+fitSetText(z));});return;
+  }
+  fitBtn(r,"•••",function(){fitMoveMenu(l,i,k);},"flink","Options for "+x.name);
+  if(i.options.length>1){
+    var opts=fitBox(card,"fchips fchoices");
+    i.options.forEach(function(v,j){
+      if(j)fitBox(opts,"fsub","or");
+      var b=fitBtn(opts,v.name,function(){if(j!==i.pick)fitChange(l,i,v,j);},j===i.pick?"fchip fchosen":"fchip");
+      b.setAttribute("aria-pressed",String(j===i.pick));
+    });
+  }
+  if(prev){
+    var current=fitBest16(i.sets,l.unit);
+    if(current){
+      var matched=prev.sets.filter(function(s){return fitRound16(fitWeight(s.w,l.unit,fitUnit()))===current.w;});
+      if(matched.length){
+        var prevReps=Math.max.apply(null,matched.map(function(s){return fitNum(s.r);}));
+        fitBox(card,"fcompare", (current.w?fitFmt(current.w)+" "+fitUnit():"BW")+" · "+prevReps+" → "+current.r+" reps at this load");
+      }
+    }
+  }
+  var cap=fitBox(card,"fgrid fcap");["Set","Last",l.unit,"Reps","RPE",""].forEach(function(a){fitBox(cap,"",a);});
+  var work=0;
+  i.sets.forEach(function(z,j){
+    var old=!z.warm&&prev&&prev.sets[work],row=fitBox(card,"fgrid"+(z.ok?" fchecked":""));
+    if(!z.warm)work++;
+    var desc=x.name+" set "+(j+1);
+    fitBtn(row,z.warm?"W":String(work),function(){fitSetMenu(l,i,z,j);},"findex",desc+" options");
+    var last=fitBtn(row,old?fitWeightText(old.w)+"×"+old.r:"—",function(){if(!old||z.ok)return;z.w=old.w;z.r=old.r;z.edited=true;fitSave();fitRender();},"flast","Copy last "+desc);
+    last.disabled=!old||z.ok;
+    ["w","r","p"].forEach(function(a,n){
+      var input=fitInput(row,z[a],n===2?"–":"",desc+" "+[l.unit,"reps","RPE"][n],function(v){z[a]=v.trim();z.edited=true;fitSave();});
+      if(a==="r")input.setAttribute("inputmode","numeric");input.readOnly=z.ok;
+    });
+    var b=fitBtn(row,"",function(){fitToggle(l,i,z);},"fcheck",(z.ok?"Unlock ":"Complete ")+desc);
+    b.setAttribute("aria-pressed",String(z.ok));b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>';
+  });
+  fitBtn(card,"＋  Add set",function(){
+    if(i.sets.length>=99)return;
+    var last=i.sets[i.sets.length-1];i.sets.push(fitSet(last));fitSave();fitRender();
+  },"fadd");
+}
+function fitWorkout(h,l){
+  var r=fitBox(h,"fline");fitBox(r,"ftitle",l.name);
+  if(!l.done)fitBtn(r,"Rename",function(){fitSheet("Workout name","",function(a){
+    var inp=fitInput(a,l.name,"Workout name","Workout name",function(){},true);
+    fitBtn(a,"Save",function(){if(inp.value.trim())l.name=inp.value.trim();closeSheet();fitSave();fitRender();},"btn wide fspace");
+  });});
+  fitTotals(h,fitLiftStats([l],l.unit),l.unit);
+  if(!l.done){
+    var sum=0,checked=0,next=-1;
+    l.items.forEach(function(i,k){i.sets.forEach(function(r){if(!r.warm){sum++;if(r.ok)checked++;else if(next<0)next=k;}});});
+    if(sum){
+      var head=fitBox(h,"fline");
+      fitBox(head,"fsub",checked+" of "+sum+" working sets");
+      if(next>=0)fitBtn(head,"Next exercise ↓",function(){
+        var nextCard=h.querySelectorAll(".fexercise")[next];if(nextCard)nextCard.scrollIntoView({block:"start"});
+      });
+      var progress=fitBox(h,"fmtrack");fitBox(progress,"").style.width=(100*checked/sum)+"%";
+    }
+    var help=el("details","fguide");help.appendChild(el("summary",null,"Set controls and RPE"));
+    fitBox(help,"fmuted","Check a set to count it. Uncheck to edit. Tap the set number to mark a warm-up, copy or remove it. Last shows the previous workout. Use 0 for bodyweight and total load for both sides. RPE is an optional 1–10 effort rating.");
+    h.appendChild(help);
+  }
+  l.items.forEach(function(i,k){if(!l.done||i.sets.some(function(r){return r.ok;}))fitExercise(h,l,i,k);});
+  if(!l.done){
+    fitBtn(h,"＋  Add exercise",function(){fitAddMove(l);},"btn wide sec");
+    fitBtn(h,"Finish workout",function(){
+      var checked=0,pending=0;l.items.forEach(function(i){i.sets.forEach(function(r){if(r.ok)checked++;else if(r.edited)pending++;});});
+      if(!checked){toast("Check at least one set first.");return;}
+      function finish(){l.done=true;fitSave();FU.session="";fitRender(true);}
+      if(pending)fitSheet("Unchecked sets",pending+" edited sets will stay in the workout but won’t count.",function(a){
+        fitBtn(a,"Finish with checked sets",function(){closeSheet();finish();},"btn wide");
+      });else finish();
+    },"btn wide fspace");
+  }else fitBtn(h,"Edit workout",function(){l.done=false;fitSave();fitRender();},"btn wide fspace");
+  fitBtn(h,"Save as a routine",function(){fitSaveAs(l);},"flink");
+  fitBtn(h,"Delete workout",function(){fitRemove(l);},"flink fred");
+}
+/* Cardio uses elapsed wall time so a missed screen update cannot extend an interval. */
+function fitCardioPicker(){
+  fitSheet("Cardio","Start a timer or record a completed session.",function(h){
+    ["4 × 4 intervals","Zone 2 incline walk","Custom cardio"].forEach(function(t,k){
+      fitRow(h,t,["Four efforts with three recoveries","60 minutes","Choose activity, zone and duration"][k],function(){fitNewCardio(k);},k?"wave":"timer");
+    });
+  });
+}
+function fitNewCardio(mode){
+  fitResumeOrNew(fitRecent(null,mode),function(){fitCreateCardio(mode);});
+}
+function fitCreateCardio(mode){
+  var l={id:fitId(),kind:"cardio",mode:mode,name:["4 × 4 intervals","Zone 2 incline walk","Cardio"][mode],date:fitDate(),
+    unit:fitUnit(),count:"4",work:"4",rest:"3",warm:"0",cool:"0",goal:mode===1?"60":"30",zone:mode===1?"2":"",
+    speed:"",grade:"",rpe:"",actual:"",elapsed:0,since:0,done:false};
+  FT.logs.push(l);fitSave();fitOpen(l);
+}
+function fitPhases(l){
+  var list=[],rounds=Math.min(30,Math.floor(fitNum(l.count)));
+  function phase(label,min,easy){var n=fitNum(min);if(isFinite(n)&&n>0&&n<=1440)list.push({label:label,sec:Math.round(n*60),easy:easy});}
+  if(l.mode===0){
+    phase("Warm-up",l.warm,true);
+    for(var n=1;n<=rounds;n++){
+      phase("Work "+n+" of "+rounds,l.work,false);
+      if(n<rounds)phase("Recovery "+n+" of "+(rounds-1),l.rest,true);
+    }
+    phase("Cool-down",l.cool,true);
+  }else phase(l.zone?"Zone "+l.zone:"Steady",l.goal,false);
+  return list;
+}
+function fitDuration(l){return fitPhases(l).reduce(function(s,x){return s+x.sec;},0);}
+function fitTime(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+pad2(s%60);}
+function fitElapsed(l){return Math.min(fitDuration(l),l.elapsed+(l.since?Math.max(0,Date.now()-l.since)/1000:0));}
+function fitValidTime(l){
+  function mins(k){var n=fitNum(l[k]);return /^\d+([.,]\d+)?$/.test(l[k])&&n>=0&&n<=1440;}
+  if(l.mode!==0)return mins("goal")&&fitNum(l.goal)>=0.1;
+  return /^\d+$/.test(l.count)&&+l.count>=1&&+l.count<=30&&["work","rest","warm","cool"].every(mins)&&fitNum(l.work)>=0.1&&fitDuration(l)<=86400;
+}
+function fitField(h,label,l,k,on,lock){
+  var w=el("label","ffield");w.appendChild(el("span","fsub",label));h.appendChild(w);
+  var input=fitInput(w,l[k],"–",label,function(v){l[k]=k==="name"?v:v.trim();fitSave();if(on)on();},k==="name");
+  input.disabled=!!lock;return input;
+}
+function fitCardio(h,l){
+  var title=fitBox(h,"ftitle",l.name||"Cardio");
+  var u=l.unit==="kg"?"km/h":"mph",locked=!!(l.since||l.elapsed),c=fitBox(h,"fcard ftimer");
+  if(l.done){
+    fitBox(c,"fclock",l.actual+" min");
+    fitBox(c,"fname",[l.zone?"Zone "+l.zone:"",l.speed?l.speed+" "+u:"",l.grade?l.grade+"% incline":"",l.rpe?"RPE "+l.rpe:""].filter(Boolean).join(" · "));
+    if(l.mode===0)fitBox(c,"fmuted","Plan · "+l.count+" × "+l.work+" min · "+l.rest+" min recovery");
+    fitBtn(h,"Edit cardio",function(){l.done=false;fitSave();fitRender();},"btn wide");
+    fitBtn(h,"Delete workout",function(){fitRemove(l);},"flink fred");return;
+  }
+  var label=fitBox(c,"fname"),clock=fitBox(c,"fclock"),track=fitBox(c,"ftrack"),info=fitBox(c,"fsub");
+  label.setAttribute("aria-live","polite");
+  var buttons=fitBox(c,"factions"),start=fitBtn(buttons,"Start timer",function(){
+    if(!fitValidTime(l)){toast("Check the duration and interval settings.");return;}
+    if(l.since){l.elapsed=fitElapsed(l);l.since=0;}
+    else{if(fitElapsed(l)>=fitDuration(l))l.elapsed=0;l.since=Date.now();}
+    fitSave();fitRender();
+  },"fprimary faqua");
+  if(locked)fitBtn(buttons,"Reset",function(){
+    fitConfirm("Reset timer?","Clears elapsed time and unlocks the plan. Your other entries stay here.","Reset timer",function(){l.since=0;l.elapsed=0;fitSave();fitRender();});
+  },"fchip");
+  function tick(){
+    var secs=fitElapsed(l),total=fitDuration(l),left=secs,p=fitPhases(l),index=0,complete=total>0&&secs>=total;
+    if(complete&&l.since){l.elapsed=total;l.since=0;fitSave();fitStopClock();}
+    while(index<p.length&&left>=p[index].sec){left-=p[index].sec;index++;}
+    var a=p[index],name=complete?"Complete":a?a.label:"Check plan";
+    if(label.textContent!==name)label.textContent=name;
+    clock.textContent=fitTime(a?a.sec-left:0);
+    info.textContent=fitTime(Math.floor(secs))+" elapsed · "+fitTime(total)+" total";
+    start.textContent=l.since?"Pause":complete?"Restart":l.elapsed?"Resume":"Start timer";
+    track.innerHTML="";
+    p.forEach(function(step,j){
+      var bar=fitBox(track,step.easy?"feasy":"fwork");bar.style.flex=String(step.sec);
+      var fill=fitBox(bar,"");fill.style.width=(j<index?100:j>index?0:100*left/step.sec)+"%";
+    });
+  }
+  tick();
+  if(l.since)FClock=setInterval(function(){if(S.tab!=="fitness"||FU.session!==l.id){fitStopClock();return;}tick();},500);
+  fitBox(h,"fmuted","Visual timer. It catches up when you return. No lock-screen alerts.");
+  var plan=fitBox(h,"fcard");fitBox(plan,"fname","Plan");
+  fitField(plan,"Activity",l,"name",function(){title.textContent=l.name||"Cardio";});
+  var g=fitBox(plan,"ffields");
+  if(l.mode===0){
+    [["Rounds","count"],["Work · min","work"],["Recovery · min","rest"],["Warm-up · min","warm"],["Cool-down · min","cool"]].forEach(function(x){fitField(g,x[0],l,x[1],tick,locked);});
+    fitBox(plan,"fmuted","Recovery goes between efforts. Warm-up and cool-down are optional. Enter 0 to skip.");
+  }else{
+    fitField(g,"Minutes",l,"goal",tick,locked);fitField(g,"Target zone · 1–5",l,"zone",tick,locked);
+  }
+  var log=fitBox(h,"fcard");fitBox(log,"fname","Log cardio");
+  fitBox(log,"fmuted","Enter actual minutes or use the timer. Speed, incline and RPE are optional.");
+  var fields=fitBox(log,"ffields");
+  fitField(fields,"Actual minutes",l,"actual");fitField(fields,"RPE · 1–10",l,"rpe");
+  fitField(fields,"Speed · "+u,l,"speed");fitField(fields,"Incline · %",l,"grade");
+  function finish(minutes){
+    l.elapsed=fitElapsed(l);l.since=0;l.done=true;l.name=l.name.trim();l.actual=String(Math.round(minutes*100)/100);
+    fitSave();FU.session="";closeSheet();fitRender(true);
+  }
+  function check(){
+    if(!l.name.trim()||!fitValidTime(l)){toast("Enter the activity and check the plan.");return false;}
+    if(l.zone&&!/^[1-5]$/.test(l.zone)){toast("Choose a zone from 1 to 5.");return false;}
+    if(!fitRpe(l.rpe)||l.speed&&!/^\d+([.,]\d+)?$/.test(l.speed)||l.grade&&!/^-?\d+([.,]\d+)?$/.test(l.grade)){
+      toast("Check speed, incline and RPE (1–10).");return false;
+    }
+    return true;
+  }
+  fitBtn(log,"Save cardio",function(){
+    if(!check())return;
+    if(l.mode===0&&l.name==="4 × 4 intervals")l.name=l.count+" × "+l.work+" intervals";
+    if(l.mode===1&&l.name==="Zone 2 incline walk"&&l.zone!=="2")l.name=(l.zone?"Zone "+l.zone+" ":"")+"incline walk";
+    var mins=l.actual?fitNum(l.actual):fitElapsed(l)/60;
+    if(!l.actual&&!mins){
+      fitSheet("Log the full plan?",fitFmt(fitDuration(l)/60)+" minutes · "+l.name,function(a){
+        fitBtn(a,"Log as completed",function(){finish(fitDuration(l)/60);},"btn wide");
+      });return;
+    }
+    if(!isFinite(mins)||mins<0.01||mins>1440||l.actual&&!/^\d+([.,]\d+)?$/.test(l.actual)){toast("Check actual minutes.");return;}
+    finish(mins);
+  },"fprimary faqua fspace");
+  fitBtn(h,"Delete workout",function(){fitRemove(l);},"flink fred");
+}
+function fitMuscles(h,d){
+  var spans=[1,7,28,90],n=FU.span,u=fitUnit(),logs=fitLogs(d,n),t=fitLiftStats(logs,u);
+  fitSeg(h,["Day","7 days","28 days","90 days"],spans.indexOf(n),function(j){FU.span=spans[j];fitRender();});
+  var c=fitBox(h,"fcard fhero");
+  fitBox(c,"fname",n===1?ldate(d):sdate(addDays(d,1-n))+" – "+ldate(d));fitTotals(c,t,u);
+  fitBox(c,"fsub",fitFmt(t.minutes)+" min cardio · "+logs.filter(function(a){return a.done;}).length+" completed workouts");
+  fitBox(h,"fhead fspace","Working sets by muscle");
+  var list=fitBox(h,"fcard frows");
+  if(!t.groups.length)fitBox(list,"fmuted","Check off working sets to see them here.");
+  t.groups.forEach(function(g,j){
+    var b=fitBtn(list,"",function(){
+      fitSheet(g.name,"Working sets · "+(n===1?ldate(d):"Last "+n+" days through "+sdate(d)),function(a){
+        fitTotals(a,g,u);
+        g.moves.forEach(function(m){fitRow(a,m.name,m.sets+" sets · "+m.reps+" reps · "+fitFmt(m.vol)+" "+u,function(){fitHistorySheet(m.name,d);});});
+      });
+    },"fmuscle");
+    var first=fitBox(b,"fline");fitBox(first,"fname",g.name);fitBox(first,"fsub",g.sets+" sets · "+g.reps+" reps · "+fitFmt(g.vol)+" "+u+"  ›");
+    var track=fitBox(b,"fmtrack");var bar=fitBox(track,"");bar.style.backgroundColor="var(--ocean)";bar.style.width=(100*g.sets/t.groups[0].sets)+"%";
+    if(g.parts.length>1||g.parts[0].name!==g.name){
+      g.parts.forEach(function(p){fitBox(b,"fsub",(p.name===g.name?"General":p.name)+" · "+p.sets+" sets · "+p.reps+" reps · "+fitFmt(p.vol)+" "+u);});
+    }
+  });
+  var note=el("details","fguide");note.appendChild(el("summary",null,"How volume is counted"));
+  fitBox(note,"fmuted","Each working set counts once toward its primary muscle. Subgroups are included above. Volume is total external load × reps. Bodyweight counts for reps and sets, with zero added load.");h.appendChild(note);
+  var cardio=logs.filter(function(l){return l.kind==="cardio"&&l.done;});
+  if(cardio.length){
+    fitBox(h,"fhead fspace","Cardio · "+fitFmt(t.minutes)+" min");var card=fitBox(h,"fcard frows");
+    cardio.forEach(function(l){fitRow(card,l.name,sdate(l.date)+" · "+fitDescribe(l),function(){fitOpen(l);},"timer");});
+  }
+}
+function fitSeries(name,d,completed){
+  var u=fitUnit(),rows=[];
+  FT.logs.forEach(function(l){
+    if(l.kind!=="lift"||l.date>d||completed&&!l.done)return;
+    var matching=l.items.filter(function(i){return fitMove(i).name===name;});
+    if(!matching.length)return;
+    var data=fitLiftStats([{kind:"lift",items:matching,unit:l.unit}],u).moves[0];
+    if(!data)return;
+    var sets=[],actual=[];
+    matching.forEach(function(i){i.sets.forEach(function(r){if(r.ok&&!r.warm){sets.push(fitSetText(r));actual.push(r);}});});
+    rows.push({log:l,best:fitBest16(actual,l.unit),values:[data.peak,data.topReps,data.vol,data.ratings?data.effort/data.ratings:null],sets:sets});
+  });
+  return rows.reverse().sort(function(a,b){return b.log.date.localeCompare(a.log.date);});
+}
+function fitChart(h,name,d,completed){
+  var rows=fitSeries(name,d,completed),u=fitUnit(),chart=fitBox(h,"fcard"),metric=FU.metric;
+  fitBox(chart,"fname",name);
+  if(!rows.length){fitBox(chart,"fmuted","Your first checked working set will appear here.");return;}
+  var pane=fitBox(chart,"");
+  function draw(){
+    pane.innerHTML="";
+    fitSeg(pane,["Top "+u,"Reps","Volume","RPE"],metric,function(i){metric=FU.metric=i;draw();});
+    var samples=rows.filter(function(r){return r.values[metric]!==null;}).slice(0,12).reverse();
+    if(!samples.length){fitBox(pane,"fmuted","No effort ratings logged yet.");return;}
+    var high=Math.max.apply(null,samples.map(function(x){return x.values[metric];}).concat([1]));
+    var value=fitBox(pane,"fline"),v=fitBox(value,"fbig"),label=fitBox(value,"fsub");
+    var change=fitBox(pane,"fsub");
+    var bars=fitBox(pane,"fchart"),detail=fitBox(pane,"fsub"),btns=[];
+    function show(index){
+      var r=samples[index];v.textContent=fitFmt(r.values[metric])+[" "+u," reps"," "+u," RPE"][metric];
+      if(metric===0)v.textContent=fitPairText(r.best)+(r.best.w?" · "+u:"");
+      label.textContent=ldate(r.log.date)+(r.log.done?"":" · Active");
+      var prior=samples[index-1];
+      if(prior){
+        var delta=Math.round((r.values[metric]-prior.values[metric])*100)/100;
+        change.textContent=(delta>0?"+":"")+fitFmt(delta)+[" "+u," reps"," "+u," RPE"][metric]+" vs. "+sdate(prior.log.date);
+        if(metric===0)change.textContent="Previous · "+fitPairText(prior.best)+" on "+sdate(prior.log.date);
+      }else change.textContent="";
+      btns.forEach(function(b,k){b.classList.toggle("fchosen",k===index);b.setAttribute("aria-pressed",String(k===index));});
+      detail.textContent=r.log.unit+" · "+r.sets.join(" / ");
+    }
+    samples.forEach(function(r,j){
+      var b=fitBtn(bars,"",function(){show(j);},"fbar",ldate(r.log.date)+" · "+fitFmt(r.values[metric]));
+      fitBox(b,"").style.height=Math.max(3,100*r.values[metric]/high)+"%";btns.push(b);
+    });
+    function scrub(e){
+      var r=bars.getBoundingClientRect();
+      show(clamp(Math.floor((e.clientX-r.left)/r.width*samples.length),0,samples.length-1));
+    }
+    bars.addEventListener("pointerdown",function(e){if(bars.setPointerCapture)bars.setPointerCapture(e.pointerId);scrub(e);});
+    bars.addEventListener("pointermove",function(e){if(e.buttons||e.pointerType==="touch")scrub(e);});
+    show(samples.length-1);
+    fitBox(pane,"fmuted",["Heaviest working set","Most reps in one set","Total working volume","Average of rated working sets"][metric]+" · Last "+samples.length+(samples.length===1?" session":" sessions"));
+  }
+  draw();
+}
+function fitHistorySheet(name,d,completed){
+  fitSheet("Exercise history","Through "+ldate(d),function(h){
+    fitChart(h,name,d,completed);
+    fitSeries(name,d,completed).forEach(function(r){
+      var card=fitBox(h,"fcard");fitBox(card,"fname",ldate(r.log.date)+" · "+r.log.unit+(r.log.done?"":" · Active"));
+      r.sets.forEach(function(s){fitBox(card,"fsummary",s);});
+    });
+  });
+}
+/* Progress compares two completed occurrences of each exercise. Use a real
+   set, with reps breaking ties at the heaviest load. Never combine separate
+   weight and rep records or treat effort as a measure of improvement. */
+function fitRound16(v){return Math.round(v*100)/100;}
+function fitCompareSet(a,b){
+  if(!b)return {dir:"new",label:"First log"};
+  var w=fitRound16(a.w-b.w),r=a.r-b.r;
+  if(w*r<0)return {dir:"mix",label:"Mixed"};
+  if(!w&&!r)return {dir:"flat",label:"Same"};
+  var up=(w||r)>0;
+  return {dir:up?"up":"down",label:(up?"↑ ":"↓ ")+(w&&r?"Both":w?fitFmt(Math.abs(w))+" "+fitUnit():Math.abs(r)+(Math.abs(r)===1?" rep":" reps"))};
+}
+function fitBest16(sets,unit){
+  var best=null;
+  sets.forEach(function(z){
+    if(!z.ok||z.warm)return;
+    var pt={w:fitRound16(fitWeight(z.w,unit,fitUnit())),r:fitNum(z.r),p:z.p};
+    if(!best||pt.w>best.w||pt.w===best.w&&pt.r>best.r)best=pt;
+  });
+  return best;
+}
+function fitPairText(pt){return (pt.w===0?"BW":fitFmt(pt.w))+" × "+pt.r;}
+function fitRecentPairs(logs){
+  var by=Object.create(null),out=[];
+  logs.forEach(function(l){
+    if(!l.done||l.kind!=="lift")return;
+    l.items.forEach(function(i){
+      var x=fitMove(i),k=fitKey(x),rec=by[k];
+      if(rec&&rec.points.length===2&&rec.points[1].log!==l)return;
+      var best=fitBest16(i.sets,l.unit);
+      if(!best)return;
+      if(!rec){rec=by[k]={name:x.name,points:[]};out.push(rec);}
+      var p=rec.points[rec.points.length-1];
+      if(!p||p.log!==l){p={log:l,best:best,vol:0,effort:0,rated:0};rec.points.push(p);}
+      if(best.w>p.best.w||best.w===p.best.w&&best.r>p.best.r)p.best=best;
+      i.sets.forEach(function(s){
+        if(!s.ok||s.warm)return;
+        p.vol+=fitWeight(s.w,l.unit,fitUnit())*fitNum(s.r);
+        if(s.p!==""){p.effort+=fitNum(s.p);p.rated++;}
+      });
+    });
+  });
+  return out;
+}
+function fitDiff16(delta,suffix){
+  var v=fitRound16(delta);
+  return v?(v>0?"+":"−")+fitFmt(Math.abs(v))+(suffix||""):"Same";
+}
+function fitPeriod16(host,d,n){
+  var now=fitLogs(d,n).filter(function(l){return l.done;});
+  var prev=fitLogs(addDays(d,-n),n).filter(function(l){return l.done;});
+  var a=fitLiftStats(now,fitUnit()),b=fitLiftStats(prev,fitUnit());
+  var c=fitBox(host,"fcard fperiod"),head=fitBox(c,"fline");
+  fitBox(head,"fname","Last "+n+" days");
+  fitBox(head,"fsub",sdate(addDays(d,1-n))+" – "+sdate(d));
+  var row=fitBox(c,"ftotals");
+  [["Sets",a.sets,b.sets],["Cardio · min",a.minutes,b.minutes],["Volume · "+fitUnit(),a.vol,b.vol]].forEach(function(x){
+    var col=fitBox(row,"");fitBox(col,"fsub",x[0]);fitBox(col,"fbig",fitFmt(x[1]));
+    if(prev.length)fitBox(col,"fdelta",fitDiff16(x[1]-x[2],""));
+  });
+  fitBox(c,"fsub",prev.length?"Change vs. "+sdate(addDays(d,1-2*n))+" – "+sdate(addDays(d,-n))+" · Completed only":"Completed workouts · No prior week logged");
+}
+function fitPairRows(h,pairs,d){
+  var box=fitBox(h,"fcard fpairs"),mode=FU.compare||0;
+  function paint(){
+    box.innerHTML="";
+    fitSeg(box,["Top set","Volume","RPE"],mode,function(k){mode=FU.compare=k;paint();});
+    fitBox(box,"fsub",["Heaviest set · "+fitUnit()+" × reps","Working volume · "+fitUnit(),"Average effort · Rated sets only"][mode]);
+    var list=fitBox(box,"fcomparelist"),older=0;
+    function point(p){
+      if(!mode)return fitPairText(p.best);
+      if(mode===1)return fitFmt(p.vol);
+      return p.rated?fitFmt(p.effort/p.rated):"—";
+    }
+    function addRow(rec){
+      var a=rec.points[0],b=rec.points[1],status=fitCompareSet(a.best,b&&b.best);
+      if(mode&&b){
+        var missing=mode===2&&(!a.rated||!b.rated);
+        var delta=mode===1?a.vol-b.vol:missing?0:a.effort/a.rated-b.effort/b.rated;
+        status={dir:"flat",label:missing?"No pair":fitDiff16(delta,mode===1?" "+fitUnit():"")};
+      }
+      if(mode===2&&!a.rated)status={dir:"flat",label:"Unrated"};
+      var btn=fitBtn(list,"",function(){
+        FU.metric=mode===1?2:mode===2?3:0;fitHistorySheet(rec.name,d,true);
+      },"fpair");
+      var left=fitBox(btn,"fgrow");fitBox(left,"fname",rec.name);
+      var line=fitBox(left,"fpoints");
+      if(b)fitBox(line,"fsub",point(b)+"  →");
+      fitBox(line,"fcurrent",point(a));
+      var right=fitBox(btn,"fpairend");
+      fitBox(right,"fstatus f-"+status.dir,status.label);fitBox(right,"fsub",sdate(a.log.date));
+    }
+    pairs.forEach(function(rec,j){if(j<10)addRow(rec);else older++;});
+    if(older){
+      var more=fitBtn(box,"Show "+older+" more",function(){more.remove();pairs.slice(10).forEach(addRow);});
+    }
+    var guide=el("details","fguide");guide.appendChild(el("summary",null,"How comparisons work"));
+    fitBox(guide,"fmuted","The last two completed workouts for each exercise, earlier → latest. Top set uses the most reps at the heaviest weight. Mixed means weight and reps moved in opposite directions. Warm-ups are excluded. BW is bodyweight. Volume and effort changes are shown without a rating.");
+    box.appendChild(guide);
+  }
+  paint();
+}
+function fitProgress(h,d){
+  var logs=FT.logs.slice().reverse().filter(function(x){return x.date<=d;}).sort(function(a,b){return b.date.localeCompare(a.date);});
+  var pairs=fitRecentPairs(logs);
+  if(logs.some(function(l){return l.done;}))fitPeriod16(h,d,7);
+  if(pairs.length){
+    fitBox(h,"fhead fspace","Exercise changes");
+    fitPairRows(h,pairs,d);
+  }else if(!logs.length||logs.some(function(l){return l.kind==="lift";})){
+    var intro=fitBox(h,"fcard");
+    fitBox(intro,"fname","Your first lift sets the baseline");
+    fitBox(intro,"fmuted","Finish two workouts with the same exercise to compare sets, volume and RPE.");
+    fitBtn(intro,"Go to workout",function(){FU.page=0;fitRender(true);});
+  }
+  if(!logs.length)return;
+  var panel=el("details","flogbook"),summary=el("summary",null,"Workout history · "+logs.length);
+  panel.appendChild(summary);h.appendChild(panel);
+  var list=fitBox(panel,"fcard frows"),pos=0;
+  function more(){
+    logs.slice(pos,pos+20).forEach(function(l){fitRow(list,l.name+" · "+ldate(l.date),(l.done?"":"In progress · ")+fitDescribe(l),function(){fitOpen(l);},l.kind==="cardio"?"timer":"dumbbell");});
+    pos+=20;
+    if(logs.length>pos){var b=fitBtn(list,"Older workouts",function(){b.remove();more();});}
+  }
+  panel.addEventListener("toggle",function(){if(panel.open&&!pos)more();});
+  if(!pairs.length){panel.open=true;more();}
 }
 
 /* ======================= NAV / BOOT ======================= */
@@ -5192,8 +6180,11 @@ $("themeBtn").addEventListener("click",function(){
   S.settings.theme=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
   saveS();applyTheme();});
 function go(tab){
+  var leavingFitness=S.tab==="fitness"&&tab!=="fitness";
   S.tab=tab;
-  document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("on",s.id==="s-"+(tab==="home"?"home":"bio"));});
+  if(leavingFitness){fitStopClock();fitHeader(viewDateStr());}
+  if(tab==="fitness")fitRender();
+  document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("on",s.id==="s-"+tab);});
   document.querySelectorAll("#tabs button").forEach(function(b){var on=b.dataset.tab===tab;b.classList.toggle("on",on);b.setAttribute("aria-current",on?"page":"false");});
   if(tab==="bio"){renderBio();renderBiomarkers();}
   window.scrollTo({top:0});
@@ -5228,6 +6219,10 @@ function renderAll(reuse){
     else openDetail(page.dataset.metric,true);
   }
   if(S.tab==="bio"){renderBio();renderBiomarkers();}
+  if(S.tab==="fitness"){
+    if(FU.shown!==fitDate()||FU.redraw)fitRender();
+    else fitHeader(fitDate());
+  }
   if(HSV)renderHsMetric();else if(TV)renderTrend();
 }
 function refreshClock(){
