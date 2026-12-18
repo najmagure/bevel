@@ -402,6 +402,8 @@
     padding:6px 10px;font-size:12px;white-space:nowrap;display:none;transform:translate(-50%,-125%);box-shadow:var(--sh2)}
   .tip .tv{font-weight:700;font-size:13px} .tip .tl{opacity:.7;font-size:11px;margin-top:1px}
   /* ---------- trend sheet (Bevel's metric view) ---------- */
+  :root{--bio-up:#187740;--bio-down:#ad4b09}
+  :root[data-theme="dark"]{--bio-up:#6ed794;--bio-down:#ff9b57}
   :root{--sheet:#FFFFFF;--sheet2:#F7F7FB;--st-good:#699AF8;--st-bad:#EF8F55;--st-ok:#7BC390;
     --ta-good:#699AF8;--ta-bad:#E3744D;--ta-flat:#B9BABF;--tv-grid:#E8E8EC;--tv-axis:#DDDDE2;
     --pill-bg:#F2F2F5;--pill-fg:#8B8C8E;--pill-on-bg:#222325;--pill-on-fg:#FFFFFF;--seg-bg:#F2F2F5;--seg-on:#FFFFFF;
@@ -2496,7 +2498,6 @@ var ICO={
   heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8.5-5.3-8.5-11A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 20.5 10c0 5.7-8.5 11-8.5 11z"/></svg>',
   wave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3.5l2-6.5 4 13 2.5-6.5H22"/></svg>',
   drop:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-3 4-6 6.8-6 10a6 6 0 0 0 12 0c0-3.2-3-6-6-10z"/></svg>',
-  temp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z" transform="translate(-2)"/></svg>',
   bed:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8a1 1 0 0 1 2 0v4h14a3 3 0 0 1 3 3v3a1 1 0 0 1-2 0v-1H4v1a1 1 0 0 1-2 0zm5 0a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 8 8z"/></svg>',
   moon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 3a7.5 7.5 0 1 0 8.5 9.6A6.5 6.5 0 0 1 12.5 3z"/></svg>',
   moonstar:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 3a7.5 7.5 0 1 0 8.5 9.6A6.5 6.5 0 0 1 11.5 3z"/><path d="M18.5 2l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg>',
@@ -2667,10 +2668,6 @@ function renderHM(e){
      fmt:function(v){return Number(v).toFixed(1);},onClick:function(){openTrend("hrSleep",DETAIL.recovery.trends);}},
     {icon:"wave",label:"HRV",field:"hrvSleep",unit:"ms",good:"high",base:B("hrvSleep",3,{mean:40,sd:12}),
      fmt:function(v){return Number(v).toFixed(1);},onClick:function(){openTrend("hrvSleep",DETAIL.recovery.trends);}},
-    {icon:"drop",label:"SpO₂",field:"spo2",unit:"%",good:"high",base:B("spo2",1,{mean:98,sd:1}),
-     fmt:function(v){return v.toFixed(1);},onClick:function(){openTrend("spo2",DETAIL.recovery.trends);}},
-    {icon:"temp",label:"Temp",field:"wristTemp",unit:"°C",good:"none",base:B("wristTemp",0.2,{mean:35,sd:1}),
-     fmt:function(v){return v.toFixed(1);},onClick:function(){openTrend("wristTemp",DETAIL.recovery.trends);}},
     {icon:"bed",label:"Sleep",field:"asleepMin",unit:"",good:"high",base:B("asleepMin",30,{mean:450,sd:60}),
      fmt:function(v){return hm(v);},onClick:function(){openTrend("asleepMin",DETAIL.sleep.trends);}}
   ];
@@ -2704,8 +2701,6 @@ var M={
   strainScore:{n:"Strain Score",i:"gauge",c:"var(--strain)",better:"none",tgood:"high",
     get:function(e){var s=strainScore(e);return s?s.value:null;},fmt:function(v){return Math.round(v);},u:"%"},
   inBedMin:{n:"Time in Bed",i:"bed",c:"var(--sleep)",better:"none",kind:"dur",get:function(e){return has(e.inBedMin)?e.inBedMin:null;},fmt:hm,u:""},
-  spo2:{n:"Oxygen Saturation",i:"drop",c:"var(--recovery)",better:"none",get:function(e){return has(e.spo2)?Number(e.spo2):null;},fmt:function(v){return v.toFixed(1);},u:"%"},
-  wristTemp:{n:"Wrist Temperature",i:"temp",c:"var(--recovery)",better:"none",get:function(e){return has(e.wristTemp)?Number(e.wristTemp):null;},fmt:function(v){return v.toFixed(1);},u:"°C"},
   energyLevel:{n:"Energy Bank",i:"bank",c:"var(--battery)",better:"high",get:function(e){var v=e.hs&&energyBank(e);return v?v.value:null;},fmt:Math.round,u:"%"},
   energyIn:{n:"Total Charged",i:"moon",c:"var(--battery)",better:"high",get:function(e){var v=e.hs&&energyBank(e);return v?v.charged:null;},fmt:Math.round,u:"%"},
   energyOut:{n:"Total Drained",i:"flame",c:"var(--strain)",better:"none",get:function(e){var v=e.hs&&energyBank(e);return v?v.drained:null;},fmt:Math.round,u:"%"},
@@ -2841,17 +2836,21 @@ function bioRange(key){
 }
 function rangeIdx(cuts,v){var i=0;while(i<cuts.length&&v>=cuts[i])i++;return i;}
 function catCol(nm){return nm==="Poor"?"#EF8F55":nm==="Fair"?"#F2A842":"#7BC390";}
+// Trend colors indicate direction. Age contributions and reference bands keep their own scales.
+function bioDirection(dir){
+  return dir==="up"?{word:"Increasing",dir:dir,col:"var(--bio-up)"}:
+    dir==="down"?{word:"Decreasing",dir:dir,col:"var(--bio-down)"}:
+    {word:"Steady",dir:null,col:"var(--ink3)"};
+}
 // status beside a biology value: your band when Bevel has one, otherwise the direction over ~6 months
 function bioStatus(key,ds,v){
   var R=bioRange(key);
   if(R){var i=rangeIdx(R.cuts,v),nm=R.names[i];return {word:nm,col:catCol(nm),range:R,idx:i};}
-  var m=M[key],b=null;
+  var b=null;
   for(var k=182;k>=30&&b===null;k--)b=dayVal(key,addDays(ds,-k));
-  if(b===null||!b)return {word:"Steady",col:"var(--ink3)",dir:null};
+  if(b===null||!b)return bioDirection(null);
   var r=(v-b)/Math.abs(b),dir=r>0.02?"up":r<-0.02?"down":null;
-  if(!dir)return {word:"Steady",col:"var(--ink3)",dir:null};
-  var good=m.better==="high"?dir==="up":m.better==="low"?dir==="down":null;
-  return {word:dir==="up"?"Increasing":"Decreasing",dir:dir,col:good===true?"var(--st-good)":good===false?"var(--st-bad)":"var(--ink3)"};
+  return bioDirection(dir);
 }
 Object.keys(M).forEach(function(k){if(CAL_INTERNAL[k])return;var m=M[k];
   if(m.get&&!m.rawGet){var g=m.get;m.rawGet=g;m.get=function(e){var v=g(e);return v===null||v===undefined?v:calApply(k,Number(v));};}
@@ -2994,7 +2993,7 @@ var DETAIL={
   strain:{title:"Strain",c1:"var(--strain)",c2:"var(--strain-lo)",label:"Strain",
     trends:["strainScore","exerciseMin","hrDay","totalKJ","steps"]},
   recovery:{title:"Recovery",c1:"var(--recovery)",c2:"var(--recovery-lo)",label:"Recovered",
-    trends:["recoveryScore","hrvSleep","hrSleep","respRate","spo2","wristTemp"]},
+    trends:["recoveryScore","hrvSleep","hrSleep","respRate"]},
   sleep:{title:"Sleep",c1:"var(--sleep)",c2:"var(--sleep-lo)",label:"Quality",
     trends:["sleepScore","asleepMin","remMin","deepMin","hrDip","sleepBank","sleepTime","wakeTime"]},
   stress:{title:"Stress",c1:"var(--recovery)",c2:"var(--recovery-lo)",label:"Stress",
@@ -4380,7 +4379,10 @@ function metricChanges(now,then){
     return {m:r.m,r:r,o:o,dAge:dAge,d30:d30,dPace:2*(d30-dAge)};
   });
 }
-function chgWord(c){var t=c.d30;return t<-0.05?["Decreasing","var(--recovery)"]:t>0.05?["Increasing","var(--warn)"]:["Steady","var(--ink3)"];}
+function chgWord(c){
+  var status=bioDirection(c.d30>0.05?"up":c.d30<-0.05?"down":null);
+  return [status.word,status.col];
+}
 function paceDeltaTxt(d){return Math.abs(d)<0.05?"±0.0x":(d>0?"+":"−")+Math.abs(d).toFixed(1)+"x";}
 
 /* ---- the Biology list: one card per group, each row a metric ---- */
@@ -5148,7 +5150,7 @@ function openOneLog(field){
 }
 
 /* ======================= SETTINGS / BACKUP ======================= */
-var APP_BUILD=17,APP_VER="Dec 13 · build 17";
+var APP_BUILD=18,APP_VER="Dec 18 · build 18";
 /* Self-update: phones keep an old copy of this page (Safari tabs, the browser cache). On every open,
    fetch the live file from GitHub, skipping all caches; if it has a newer build number, reload into it.
    Your data lives in this browser's storage, not in the page, so nothing is lost. */
