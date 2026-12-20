@@ -2846,6 +2846,10 @@ function bioDirection(dir){
 function bioStatus(key,ds,v){
   var R=bioRange(key);
   if(R){var i=rangeIdx(R.cuts,v),nm=R.names[i];return {word:nm,col:catCol(nm),range:R,idx:i};}
+  if(key==="vo2max"){
+    var prior=previousVo2(ds);
+    return prior?readingDirection("vo2",prior.v,v,false):{word:"First reading",dir:null,col:"var(--ink3)"};
+  }
   var b=null;
   for(var k=182;k>=30&&b===null;k--)b=dayVal(key,addDays(ds,-k));
   if(b===null||!b)return bioDirection(null);
@@ -4325,7 +4329,7 @@ var HSI={
     big:function(v){return [Math.round(v).toLocaleString(),""];},ax:function(v){return v>=1000?(v/1000).toFixed(1)+"k":String(Math.round(v));},
     bd:function(v){return (v/1000).toFixed(2).replace(/0$/,"")+"k";},
     what:"How many steps you take each day, including during workouts."},
-  vo2:{g:[15,65],cap:"Each point is one VO₂ max reading from your watch, which records one after an outdoor walk, run or hike. The years on the right use the average of your readings from the last 28 days.",
+  vo2:{g:[15,65],cap:"Each point is a recorded VO₂ Max reading. The Biology arrow compares the latest two readings. The age adjustment uses your six-month average.",
     big:function(v){return [v.toFixed(1),""];},ax:function(v){return v.toFixed(1);},bd:function(v){return v.toFixed(1);},
     what:"The most oxygen your body can take in, carry and use during hard exercise. It's a direct measure of cardio fitness."},
   rhr:{g:[40,100],cap:"Average across your sleep, over the last 28 days.",
@@ -4379,9 +4383,15 @@ function metricChanges(now,then){
     return {m:r.m,r:r,o:o,dAge:dAge,d30:d30,dPace:2*(d30-dAge)};
   });
 }
-function chgWord(c){
-  var status=bioDirection(c.d30>0.05?"up":c.d30<-0.05?"down":null);
-  return [status.word,status.col];
+// Compare the measured values at the same precision used by the label.
+// d30 tracks years added to biological age and may move in the opposite direction.
+function readingDirection(key,from,to,detail){
+  if(!has(from)||!has(to)||!isFinite(from)||!isFinite(to))return bioDirection(null);
+  var fmt=HSI[key],same=detail?fmt.bd(from)===fmt.bd(to):fmt.big(from).join("")===fmt.big(to).join("");
+  return bioDirection(same?null:to>from?"up":"down");
+}
+function previousVo2(date){
+  return latestWithin("vo2max",addDays(date,-1),365);
 }
 function paceDeltaTxt(d){return Math.abs(d)<0.05?"±0.0x":(d>0?"+":"−")+Math.abs(d).toFixed(1)+"x";}
 
@@ -4404,8 +4414,22 @@ function renderHealthspan(b){
       row.appendChild(ic);
       var bd=el("div","hs-b");bd.appendChild(el("div","hs-t",m.n));
       var s=el("div","hs-s");
-      if(rw.x){var I=HSI[m.k],lv=m.k==="vo2"?latestWithin("vo2max",b.end,365):null,bg=I.big(lv?lv.v:rw.x.v);s.appendChild(document.createTextNode(bg[0]+bg[1]));
-        var c2=ch[m.k];if(c2&&!c2.missing){var w=chgWord(c2);if(w[0]!=="Steady"){var t=el("span",null,(w[0]==="Decreasing"?" ▼ ":" ▲ ")+w[0].toLowerCase());t.style.color=w[1];s.appendChild(t);}}}
+      if(rw.x){
+        var I=HSI[m.k],lv=m.k==="vo2"?latestWithin("vo2max",b.end||bioEnd(),365):null;
+        var current=lv?lv.v:rw.x.v,bg=I.big(current),c2=ch[m.k],previous=null;
+        s.appendChild(document.createTextNode(bg[0]+bg[1]));
+        if(lv)previous=previousVo2(lv.date);
+        else if(m.k!=="vo2"&&c2&&!c2.missing)previous=c2.o.x;
+        if(previous){
+          var status=readingDirection(m.k,previous.v,current,false);
+          if(status.dir){
+            var t=el("span",null,(status.dir==="down"?" ▼ ":" ▲ ")+status.word.toLowerCase());
+            t.style.color=status.col;
+            t.title="Compared with "+I.big(previous.v).join("")+" on "+ldate(lv?previous.date:wk.end||addDays(b.end,-7));
+            s.appendChild(t);
+          }
+        }
+      }
       else s.textContent=m.k==="lean"?"Add your body fat %":"Not enough data yet";
       bd.appendChild(s);row.appendChild(bd);
       var y=el("div","hs-y",rw.x?yrsText(rw.years):"—");y.style.color=rw.x?yrsColor(rw.years):"var(--ink4)";row.appendChild(y);
@@ -4486,6 +4510,15 @@ function renderHsMetric(){
   if(std!=="all ages and genders"){var rf=el("div","hs-ref");rf.innerHTML=ICO2.info;
     rf.appendChild(document.createTextNode("Reference range: "));rf.appendChild(el("b",null,std));
     rf.appendChild(document.createTextNode(" as of "+dshort(b.end)));host.appendChild(rf);}
+  if(k==="vo2"&&lr){
+    var prevVo=previousVo2(lr.date);
+    if(prevVo){
+      var trend=readingDirection(k,prevVo.v,lr.v,false);
+      var line=el("div","hs-cap");
+      line.appendChild(document.createTextNode(sdate(prevVo.date)+" · "+I.bd(prevVo.v)+" → "+sdate(lr.date)+" · "+I.bd(lr.v)+"  "));
+      var direction=el("b",null,trend.word);direction.style.color=trend.col;line.appendChild(direction);host.appendChild(line);
+    }
+  }
   host.appendChild(el("div","hs-cap",zk?zoneCap(k):I.cap));
 
   // lower part
@@ -4501,11 +4534,13 @@ function renderHsMetric(){
   if(chg.length){
     low.appendChild(el("div","hs-h","What changed"));
     var cc=el("div","hs-card");cc.style.padding="6px 20px";
-    chg.forEach(function(x){var c=x[1],w=chgWord(c),r=el("div","hs-chg");
+    chg.forEach(function(x){var c=x[1],r=el("div","hs-chg");
       var bd=el("div");bd.appendChild(el("div","hs-ct",x[0]));
       var a=c.o.y30||c.o.x,z=c.r.y30||c.r.x;
-      bd.appendChild(el("div","hs-cs","Last 30 days: "+I.bd(a.v)+" → "+I.bd(z.v)));r.appendChild(bd);
-      var rr=el("div","hs-cr");var ww=el("div","hs-cw",w[0]);ww.style.color=w[1];rr.appendChild(ww);
+      var w=readingDirection(k,a.v,z.v,true);
+      var windowLabel=c.o.y30===c.o.x||c.r.y30===c.r.x?"Values":"30-day averages";
+      bd.appendChild(el("div","hs-cs",windowLabel+" · "+I.bd(a.v)+" → "+I.bd(z.v)));r.appendChild(bd);
+      var rr=el("div","hs-cr");var ww=el("div","hs-cw",w.word);ww.style.color=w.col;rr.appendChild(ww);
       rr.appendChild(el("div","hs-cs","age "+yrsText(c.dAge).replace(" yrs","")+" · pace "+paceDeltaTxt(c.dPace)));r.appendChild(rr);
       cc.appendChild(r);});
     low.appendChild(cc);
@@ -5150,7 +5185,7 @@ function openOneLog(field){
 }
 
 /* ======================= SETTINGS / BACKUP ======================= */
-var APP_BUILD=18,APP_VER="Dec 18 · build 18";
+var APP_BUILD=19,APP_VER="Dec 20 · build 19";
 /* Self-update: phones keep an old copy of this page (Safari tabs, the browser cache). On every open,
    fetch the live file from GitHub, skipping all caches; if it has a newer build number, reload into it.
    Your data lives in this browser's storage, not in the page, so nothing is lost. */
