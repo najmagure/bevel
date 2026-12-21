@@ -305,12 +305,12 @@
   .hs-p{font-size:16px;line-height:1.55;color:var(--ink3)}
   .hs-sub{font-size:17px;font-weight:650;color:var(--ink);margin:16px 0 4px}
   .hs-band{display:flex;align-items:center;gap:12px;border-radius:18px;padding:14px 16px;margin-top:10px;font-size:16.5px;font-weight:600}
-  .hs-band.young{background:rgba(31,199,164,.13);color:#1FC7A4}.hs-band.stable{background:var(--card2);color:var(--ink2)}.hs-band.old{background:rgba(255,163,26,.14);color:#FFA31A}
+  .hs-band.young{background:rgba(114,207,81,.13);color:var(--recovery)}.hs-band.stable{background:var(--card2);color:var(--ink2)}.hs-band.old{background:rgba(255,149,0,.14);color:var(--warn)}
   .hs-bi{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:currentColor}
   .hs-bi svg{width:13px;height:13px}.hs-band.stable .hs-bi{background:var(--ink4)}
   .hs-bn{flex:1}.hs-bv{text-align:right;font-variant-numeric:tabular-nums}
   .hs-imp{display:flex;gap:14px;padding:10px 0}
-  .hs-ii{width:32px;height:32px;flex-shrink:0;color:#1FC7A4;display:grid;place-items:center}.hs-ii svg{width:28px;height:28px}
+  .hs-ii{width:32px;height:32px;flex-shrink:0;color:var(--recovery);display:grid;place-items:center}.hs-ii svg{width:28px;height:28px}
   .hs-it{font-size:16.5px;font-weight:650;margin-bottom:2px}
   .hs-gsvg{width:100%;height:auto;display:block}
   .hs-gt{font-size:22px;font-weight:650;letter-spacing:-.02em;margin-top:12px}
@@ -402,8 +402,6 @@
     padding:6px 10px;font-size:12px;white-space:nowrap;display:none;transform:translate(-50%,-125%);box-shadow:var(--sh2)}
   .tip .tv{font-weight:700;font-size:13px} .tip .tl{opacity:.7;font-size:11px;margin-top:1px}
   /* ---------- trend sheet (Bevel's metric view) ---------- */
-  :root{--bio-up:#187740;--bio-down:#ad4b09}
-  :root[data-theme="dark"]{--bio-up:#6ed794;--bio-down:#ff9b57}
   :root{--sheet:#FFFFFF;--sheet2:#F7F7FB;--st-good:#699AF8;--st-bad:#EF8F55;--st-ok:#7BC390;
     --ta-good:#699AF8;--ta-bad:#E3744D;--ta-flat:#B9BABF;--tv-grid:#E8E8EC;--tv-axis:#DDDDE2;
     --pill-bg:#F2F2F5;--pill-fg:#8B8C8E;--pill-on-bg:#222325;--pill-on-fg:#FFFFFF;--seg-bg:#F2F2F5;--seg-on:#FFFFFF;
@@ -2835,12 +2833,12 @@ function bioRange(key){
   return {cuts:g.cuts,names:R.names,age:g.age,sex:sx};
 }
 function rangeIdx(cuts,v){var i=0;while(i<cuts.length&&v>=cuts[i])i++;return i;}
-function catCol(nm){return nm==="Poor"?"#EF8F55":nm==="Fair"?"#F2A842":"#7BC390";}
-// Trend colors indicate direction. Age contributions and reference bands keep their own scales.
-function bioDirection(dir){
-  return dir==="up"?{word:"Increasing",dir:dir,col:"var(--bio-up)"}:
-    dir==="down"?{word:"Decreasing",dir:dir,col:"var(--bio-down)"}:
-    {word:"Steady",dir:null,col:"var(--ink3)"};
+function catCol(nm){return (nm==="Poor"||nm==="Fair")?"var(--warn)":"var(--recovery)";}
+// The arrow tracks the reading. Only RHR uses green for a decrease.
+function bioDirection(dir,key){
+  if(!dir)return {word:"Steady",dir:null,col:"var(--ink3)"};
+  var rising=dir==="up",green=(key==="rhr"||key==="rhrBase")?!rising:rising;
+  return {word:rising?"Increasing":"Decreasing",dir:dir,col:green?"var(--recovery)":"var(--warn)"};
 }
 // status beside a biology value: your band when Bevel has one, otherwise the direction over ~6 months
 function bioStatus(key,ds,v){
@@ -2852,9 +2850,9 @@ function bioStatus(key,ds,v){
   }
   var b=null;
   for(var k=182;k>=30&&b===null;k--)b=dayVal(key,addDays(ds,-k));
-  if(b===null||!b)return bioDirection(null);
+  if(b===null||!b)return bioDirection(null,key);
   var r=(v-b)/Math.abs(b),dir=r>0.02?"up":r<-0.02?"down":null;
-  return bioDirection(dir);
+  return bioDirection(dir,key);
 }
 Object.keys(M).forEach(function(k){if(CAL_INTERNAL[k])return;var m=M[k];
   if(m.get&&!m.rawGet){var g=m.get;m.rawGet=g;m.get=function(e){var v=g(e);return v===null||v===undefined?v:calApply(k,Number(v));};}
@@ -4257,7 +4255,7 @@ function openPaceSheet(){
    Each metric opens a full page laid out like Bevel's: the number and the years it adds, a
    week-by-week chart of 28-day averages, a range bar, Younger / Stable / Older ranges worked
    out from this site's own scoring curves, then its definition and units. */
-var HS_COL={young:"#1FC7A4",stable:"var(--ink3)",old:"#FFA31A"};
+var HS_COL={young:"var(--recovery)",stable:"var(--ink3)",old:"var(--warn)"};
 var HS_WORD={young:"Younger",stable:"Stable",old:"Older"};
 var HSPAN=[["3M",13],["6M",26],["1Y",52]];
 var HS_WEEKS=13;
@@ -4386,9 +4384,9 @@ function metricChanges(now,then){
 // Compare the measured values at the same precision used by the label.
 // d30 tracks years added to biological age and may move in the opposite direction.
 function readingDirection(key,from,to,detail){
-  if(!has(from)||!has(to)||!isFinite(from)||!isFinite(to))return bioDirection(null);
+  if(!has(from)||!has(to)||!isFinite(from)||!isFinite(to))return bioDirection(null,key);
   var fmt=HSI[key],same=detail?fmt.bd(from)===fmt.bd(to):fmt.big(from).join("")===fmt.big(to).join("");
-  return bioDirection(same?null:to>from?"up":"down");
+  return bioDirection(same?null:to>from?"up":"down",key);
 }
 function previousVo2(date){
   return latestWithin("vo2max",addDays(date,-1),365);
@@ -4410,7 +4408,7 @@ function renderHealthspan(b){
     rows.forEach(function(rw){
       var m=rw.m,cls=rw.x?hsCls(rw.years):null,row=el("button","hs-row");row.type="button";
       var ic=el("div","hs-ic");ic.innerHTML=ICO[m.i]||ICO.heart;
-      ic.style.color=cls?HS_COL[cls]:"var(--ink4)";ic.style.background=cls==="young"?"rgba(31,199,164,.14)":cls==="old"?"rgba(255,163,26,.14)":"var(--card2)";
+      ic.style.color=cls?HS_COL[cls]:"var(--ink4)";ic.style.background=cls==="young"?"rgba(114,207,81,.14)":cls==="old"?"rgba(255,149,0,.14)":"var(--card2)";
       row.appendChild(ic);
       var bd=el("div","hs-b");bd.appendChild(el("div","hs-t",m.n));
       var s=el("div","hs-s");
@@ -5185,7 +5183,7 @@ function openOneLog(field){
 }
 
 /* ======================= SETTINGS / BACKUP ======================= */
-var APP_BUILD=19,APP_VER="Dec 20 · build 19";
+var APP_BUILD=20,APP_VER="Dec 21 · build 20";
 /* Self-update: phones keep an old copy of this page (Safari tabs, the browser cache). On every open,
    fetch the live file from GitHub, skipping all caches; if it has a newer build number, reload into it.
    Your data lives in this browser's storage, not in the page, so nothing is lost. */
